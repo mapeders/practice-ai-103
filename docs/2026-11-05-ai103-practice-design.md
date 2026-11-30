@@ -47,6 +47,12 @@ per-question Learn attribution, localStorage progress (`ai103-practice-v1`), wro
 Additions over AI-102: "Unanswered only" mode, topic badge on each question, pass-line hint on results, placeholder
 cards for topics without questions.
 
+### Session resume (2026-11-30)
+The running session (mode, shuffled queue, cursor, score) is stored under `session` in the same localStorage entry as
+the results. Reopening the page lands on the question that was next; after "← Back" it lands on the home screen, which
+shows a "Continue where you left off" card. Only one session is kept: starting another mode replaces it, finishing or
+"Reset progress" clears it. Half-made selections on the current question are not stored.
+
 ## Score-report top-up (2026-11-17)
 The 13 November 2026 score report (687 / 700) named three weakest skills. Each got a focused top-up chunk, grounded in
 Learn pages fetched on the day; the new source URLs are in the `docs` arrays of `build/url-list.json`.

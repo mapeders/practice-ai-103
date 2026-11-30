@@ -58,8 +58,20 @@ const harness = `
     showView('home'); renderHome();
     document.querySelector('#view-home [data-mode="mixed"]').click();
     out.push('mixed-queue=' + session.queue.length);
+    // Answer two questions, then move on to the third without answering it.
+    for (let i = 0; i < 2; i++) { session.answered = true; session.score.right++; persistSession(false); advance(); }
+    const wantQueue = JSON.stringify(session.queue), wantCursor = session.cursor;
+    session = null;
+    const resumed = resumeSession();
+    out.push('resume=' + (resumed && JSON.stringify(session.queue) === wantQueue && session.cursor === wantCursor && session.score.right === 2
+      && document.getElementById('view-practice').textContent.includes('Question ' + (wantCursor + 1) + ' / ')
+      ? 'ok at question ' + (wantCursor + 1) : 'MISMATCH missing resume state'));
+    document.getElementById('btn-back').click();
+    out.push('resume-card=' + (document.querySelector('#view-home [data-mode="resume"]') ? 'ok' : 'missing'));
+    document.querySelector('#view-home [data-mode="resume"]').click();
     finishSession();
     out.push('results-rendered=' + !!document.querySelector('#view-results h2'));
+    session = null; persistSession(false);
   } catch (e) { out.push('HARNESS threw: ' + e.message + ' ' + e.stack); }
   const problems = out.filter(l => /WRONG|missing|threw|HARNESS/.test(l)).concat(errors.map(e => 'window.onerror: ' + e));
   document.body.innerHTML = '<pre id="smoke">' + JSON.stringify({ questions: QUESTIONS.length, problems, info: out.filter(l => !problems.includes(l)) }, null, 2) + '</pre>';
