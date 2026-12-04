@@ -1,0 +1,1645 @@
+[
+ {
+  "id": 236,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You build a Python application that calls a Foundry Agent Service prompt agent through the Responses API. The application runs in a zero-data-retention environment, so the service must not persist responses, but users still need multi-turn context. What should you do?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Create a conversation with openai.conversations.create() and pass its ID on every request."
+   },
+   {
+    "id": "B",
+    "text": "Pass previous_response_id on each follow-up request."
+   },
+   {
+    "id": "C",
+    "text": "Set store to false on each request and pass the previous output items as input to the next request."
+   },
+   {
+    "id": "D",
+    "text": "Set background to true on each request and poll for the response status."
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The runtime components page states that, by default, the service stores response history server-side so that you can reference previous_response_id. If you set store to false, the service doesn't persist the response and you must carry the conversation context forward yourself by passing previous output items as input to the next request, which suits zero-data-retention environments. Conversations and previous_response_id both depend on data that the service stores, and background mode only changes how the response is delivered.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service",
+   "unit": "Build with runtime components in Foundry Agent Service",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/runtime-components"
+  }
+ },
+ {
+  "id": 237,
+  "topic": "genai-agentic",
+  "type": "mc_multi",
+  "question": "Your Foundry project uses the basic agent setup. Support managers report that requests to resume conversations that are older than two months return 404. Conversation history must be available for one year. Which TWO actions meet the requirement? Each correct answer presents a complete solution.",
+  "options": [
+   {
+    "id": "A",
+    "text": "Move to the standard agent setup and change the TTL of the run-state-v1 container in your Azure Cosmos DB account."
+   },
+   {
+    "id": "B",
+    "text": "Call conversations.items.create after every turn to extend the conversation's expiry."
+   },
+   {
+    "id": "C",
+    "text": "Set store to true on every responses.create call."
+   },
+   {
+    "id": "D",
+    "text": "Keep a copy of the conversation history in your application's own data store."
+   }
+  ],
+  "correct": [
+   "A",
+   "D"
+  ],
+  "explanation": "In the basic setup, conversations, conversation items and responses are stored in Microsoft-managed Azure Cosmos DB for 60 days and then deleted, so requests for expired conversations return 404 as intended. The runtime components page gives two ways to keep history longer: keep a copy in your application, or use the standard setup, where data lives in the run-state-v1 container of your own Cosmos DB account (default TTL 60 days) and you can change the TTL. Storing responses is already the default, and the page doesn't describe adding items as a way to extend retention.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service",
+   "unit": "Build with runtime components in Foundry Agent Service",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/runtime-components"
+  }
+ },
+ {
+  "id": 238,
+  "topic": "genai-agentic",
+  "type": "hotspot",
+  "question": "You define a function tool for a Foundry prompt agent with the azure-ai-projects SDK. The model must always supply order_id, must not add properties that aren't in the schema, and its arguments must be strictly validated against the schema.\n\nfunc_tool = FunctionTool(\n    name=\"get_order_status\",\n    parameters={\n        \"type\": \"object\",\n        \"properties\": {\"order_id\": {\"type\": \"string\", \"description\": \"The order number\"}},\n        [B1]: [\"order_id\"],\n        \"additionalProperties\": [B2],\n    },\n    description=\"Get the shipping status of an order.\",\n    [B3],\n)",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1: key that lists the mandatory arguments",
+    "options": [
+     {
+      "id": "a",
+      "text": "\"enum\""
+     },
+     {
+      "id": "b",
+      "text": "\"required\""
+     },
+     {
+      "id": "c",
+      "text": "\"mandatory\""
+     },
+     {
+      "id": "d",
+      "text": "\"anyOf\""
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2: value that blocks extra properties",
+    "options": [
+     {
+      "id": "a",
+      "text": "True"
+     },
+     {
+      "id": "b",
+      "text": "False"
+     },
+     {
+      "id": "c",
+      "text": "\"strict\""
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3: setting for strict schema validation",
+    "options": [
+     {
+      "id": "a",
+      "text": "strict=True"
+     },
+     {
+      "id": "b",
+      "text": "tool_choice=\"required\""
+     },
+     {
+      "id": "c",
+      "text": "approval_mode=\"always_require\""
+     },
+     {
+      "id": "d",
+      "text": "strict=False"
+     }
+    ],
+    "correct": "a"
+   }
+  ],
+  "explanation": "The function calling sample defines the parameters schema with a \"required\" array and \"additionalProperties\": False, and creates the FunctionTool with strict=True. The troubleshooting table says that when required fields are missing you should add a \"required\": [...] array and, where supported, set strict: true for stricter validation. tool_choice is a request setting that controls whether the model calls tools at all, not how arguments are validated (and the Microsoft Copilot harness rejects strict: true, so omit it there).",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service tools",
+   "unit": "Use function calling with Microsoft Foundry agents",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/function-calling"
+  }
+ },
+ {
+  "id": 239,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You build an agent with Microsoft Agent Framework. Conversation history must be managed on the service side so that the agent session persists across turns without your code storing chat history. Which provider should you use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Foundry Agent Service"
+   },
+   {
+    "id": "B",
+    "text": "Anthropic Claude"
+   },
+   {
+    "id": "C",
+    "text": "Azure OpenAI Chat Completion"
+   },
+   {
+    "id": "D",
+    "text": "Ollama (OpenAI-compatible)"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "The provider matrix in the Agent Framework module lists service chat history support for Foundry Agent Service, Azure OpenAI Responses and OpenAI Responses only. Azure OpenAI Chat Completion, Anthropic Claude, Ollama and the other providers don't support service-side history. The module calls service-side history the key differentiator that makes Foundry the recommended provider for production scenarios where maintaining context matters.",
+  "source": {
+   "path": "Develop AI agents on Azure",
+   "module": "Develop an AI agent with Microsoft Agent Framework",
+   "unit": "Understand Microsoft Agent Framework AI agents",
+   "url": "https://learn.microsoft.com/en-us/training/modules/develop-ai-agent-with-semantic-kernel/2-understand-semantic-kernel-agents"
+  }
+ },
+ {
+  "id": 240,
+  "topic": "genai-agentic",
+  "type": "mc_multi",
+  "question": "You register a Python function as a custom function tool for an agent built with Microsoft Agent Framework. The model must receive a clear tool description and a description of every parameter. Which TWO approaches does the framework support? Each correct answer presents a complete solution.",
+  "options": [
+   {
+    "id": "A",
+    "text": "Annotate each parameter with Annotated and a Field description, and use the function's docstring as the tool description."
+   },
+   {
+    "id": "B",
+    "text": "Describe the parameters in the agent instructions so that the model infers the schema."
+   },
+   {
+    "id": "C",
+    "text": "Apply the @tool decorator and pass the tool name and description as decorator arguments."
+   },
+   {
+    "id": "D",
+    "text": "Write an OpenAPI 3.0 specification for the function and register it as an OpenApiTool."
+   }
+  ],
+  "correct": [
+   "A",
+   "C"
+  ],
+  "explanation": "The module states that the framework inspects the function signature to generate the tool schema, and supports two ways to describe it: Python Annotated types with a field description on each parameter (the docstring becomes the tool description), or the @tool decorator with an explicit name and description, optionally with a Pydantic model for the input schema. An OpenAPI specification is a separate Foundry tool type for calling external HTTP APIs, and describing parameters in the instructions doesn't produce a tool schema.",
+  "source": {
+   "path": "Develop AI agents on Azure",
+   "module": "Develop an AI agent with Microsoft Agent Framework",
+   "unit": "Add tools to Azure AI agent",
+   "url": "https://learn.microsoft.com/en-us/training/modules/develop-ai-agent-with-semantic-kernel/4-add-plugins-to-agent"
+  }
+ },
+ {
+  "id": 241,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "A Foundry agent has two tools: File Search over indexed internal policy documents, and web search. Testers find that the agent sometimes answers internal policy questions from the public web. You must fix this in the agent definition without forcing a tool call on every turn. What should you do?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Set tool_choice to required."
+   },
+   {
+    "id": "B",
+    "text": "Remove the description from the web search tool so that the model calls it less often."
+   },
+   {
+    "id": "C",
+    "text": "Set tool_choice to none."
+   },
+   {
+    "id": "D",
+    "text": "Add a decision rule to the agent instructions, for example: \"Use File Search before Web Search for internal content.\""
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "The tool best practices page recommends telling the model in the instructions what each tool is for and, when tools overlap, adding a decision rule such as \"Use File Search before Web Search for internal content.\" tool_choice gives deterministic control over whether tools are called at all: required forces one or more tool calls and none prevents them, so neither selects the right tool. Removing descriptions makes tool selection less reliable, not more.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service tools",
+   "unit": "Tool best practices for Microsoft Foundry Agent Service",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/tool-best-practice"
+  }
+ },
+ {
+  "id": 242,
+  "topic": "genai-agentic",
+  "type": "sequence",
+  "question": "You use the azure-ai-projects Python SDK to build a prompt agent that calls a local get_horoscope function. Arrange the steps in the order that the function calling pattern requires.",
+  "items": [
+   {
+    "id": "S1",
+    "text": "Call responses.create again in the same conversation with function_call_output items that carry the matching call_id, and read output_text."
+   },
+   {
+    "id": "S2",
+    "text": "Define a FunctionTool with the function name, a description and a JSON schema for its parameters."
+   },
+   {
+    "id": "S3",
+    "text": "Call responses.create with the user's prompt in a conversation."
+   },
+   {
+    "id": "S4",
+    "text": "Create an agent version with project.agents.create_version and a PromptAgentDefinition that includes the tool."
+   },
+   {
+    "id": "S5",
+    "text": "For each output item of type function_call, run the local function with the parsed arguments."
+   }
+  ],
+  "correct_order": [
+   "S2",
+   "S4",
+   "S3",
+   "S5",
+   "S1"
+  ],
+  "explanation": "The function calling page describes the pattern as: define function tools, create an agent with the definitions, send a prompt, execute the requested function and submit its output, then get the final response. The model only requests the call; your app runs the function and returns a function_call_output item whose call_id matches the function_call item. If you skip the second responses.create call, the agent returns a function call but no final answer.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service tools",
+   "unit": "Use function calling with Microsoft Foundry agents",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/function-calling"
+  }
+ },
+ {
+  "id": 243,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "A function tool on a Foundry prompt agent starts a report job that takes about 25 minutes. Your app waits for the job and then submits the function output, but the submission always fails. What should you do?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Set strict to false on the FunctionTool."
+   },
+   {
+    "id": "B",
+    "text": "Return a status from the function immediately, and poll for the job result separately."
+   },
+   {
+    "id": "C",
+    "text": "Run the function from the Foundry portal playground instead of from your app."
+   },
+   {
+    "id": "D",
+    "text": "Increase the timeout value in the FunctionTool definition."
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "Runs expire 10 minutes after creation, and the expiration applies to total elapsed time, not to individual function execution. For long-running operations, the function calling page says to return a status immediately and implement polling. FunctionTool has no timeout setting, strict only affects schema validation, and the portal doesn't execute function calls.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service tools",
+   "unit": "Use function calling with Microsoft Foundry agents",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/function-calling"
+  }
+ },
+ {
+  "id": 244,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "A backend service calls a Foundry prompt agent on behalf of many end users. The service authenticates with its own managed identity. The agent has the memory search tool attached with scope set to {{$userId}}. Each end user must get isolated memories. What should you do?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Do nothing, because the scope resolves from the end user's Microsoft Entra token."
+   },
+   {
+    "id": "B",
+    "text": "Send the end user's identifier in the x-memory-user-id header on each response call."
+   },
+   {
+    "id": "C",
+    "text": "Create a separate agent version for every end user."
+   },
+   {
+    "id": "D",
+    "text": "Set scope to a static GUID in the memory search tool definition."
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "With scope set to {{$userId}}, the system uses the x-memory-user-id request header if it's present, which is intended for proxy or backend scenarios where your service calls the API on behalf of end users. Without the header it falls back to the caller's Microsoft Entra identity (TID and OID), which here is the service's managed identity, so every user would share one scope. A static scope value means no per-user isolation.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service memory",
+   "unit": "Create and use memory in Foundry Agent Service",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/memory-usage"
+  }
+ },
+ {
+  "id": 245,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You call the Foundry memory store APIs directly. At the start of each conversation you want to inject a user's profile memories, such as dietary restrictions, which usually aren't semantically similar to the user's first message. How should you call search_memories?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Pass the scope and set items to the latest messages."
+   },
+   {
+    "id": "B",
+    "text": "Pass items only, and let the scope default to {{$userId}}."
+   },
+   {
+    "id": "C",
+    "text": "Pass previous_search_id only, and let the service resolve the scope from the caller's token."
+   },
+   {
+    "id": "D",
+    "text": "Pass the scope only, without items or previous_search_id."
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "To retrieve static memories, call search_memories with a scope but without items or previous_search_id; this returns the user profile memories for the scope. Setting items to the latest messages retrieves contextual memories for generating each response. With the low-level APIs you must specify scope explicitly in every request, because automatic identity resolution through {{$userId}} works only with the memory search tool.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service memory",
+   "unit": "Create and use memory in Foundry Agent Service",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/memory-usage"
+  }
+ },
+ {
+  "id": 246,
+  "topic": "genai-agentic",
+  "type": "hotspot",
+  "question": "You are designing grounding and memory for a travel agent built with Foundry Agent Service. Select the capability for each requirement.\n\nRemember each traveler's seat preference and loyalty programs across future sessions: [B1]\nGround answers on curated travel-policy content that the HR team maintains: [B2]\nAnswer questions about an itinerary PDF that a traveler uploads during the current interaction: [B3]",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1",
+    "options": [
+     {
+      "id": "a",
+      "text": "Memory (memory store with the memory search tool)"
+     },
+     {
+      "id": "b",
+      "text": "Foundry IQ knowledge base (Azure AI Search)"
+     },
+     {
+      "id": "c",
+      "text": "File search tool"
+     },
+     {
+      "id": "d",
+      "text": "Code interpreter"
+     }
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2",
+    "options": [
+     {
+      "id": "a",
+      "text": "Memory (memory store with the memory search tool)"
+     },
+     {
+      "id": "b",
+      "text": "Foundry IQ knowledge base (Azure AI Search)"
+     },
+     {
+      "id": "c",
+      "text": "File search tool"
+     },
+     {
+      "id": "d",
+      "text": "Code interpreter"
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3",
+    "options": [
+     {
+      "id": "a",
+      "text": "Memory (memory store with the memory search tool)"
+     },
+     {
+      "id": "b",
+      "text": "Foundry IQ knowledge base (Azure AI Search)"
+     },
+     {
+      "id": "c",
+      "text": "File search tool"
+     },
+     {
+      "id": "d",
+      "text": "Code interpreter"
+     }
+    ],
+    "correct": "c"
+   }
+  ],
+  "explanation": "The memory overview gives this guidance: use memory to capture user-specific or agent context that is learned and persists through interactions over time; use a Foundry IQ (Azure AI Search) knowledge base to ground the agent on curated organizational content; and use the file search tool to search user-provided documents during an interaction. Memory is long-term and per scope, so it isn't the right store for organizational documents or one-off uploads.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service memory",
+   "unit": "What is Memory?",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-memory"
+  }
+ },
+ {
+  "id": 247,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "A tester tells a Foundry agent that has the memory search tool attached: \"I'm allergic to dairy.\" The tester immediately starts a new conversation and asks for a recipe, but the agent doesn't recall the allergy. When the test is repeated a few minutes later, the agent recalls it. What explains this behavior?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Writes to long-term memory are debounced by the tool's update_delay setting and complete only after a period of inactivity."
+   },
+   {
+    "id": "B",
+    "text": "Your code must call update_memories after each turn, and the test harness called it late."
+   },
+   {
+    "id": "C",
+    "text": "The memory store's default_ttl_seconds was set to 0, which delays new memories."
+   },
+   {
+    "id": "D",
+    "text": "Static memories are injected only from the second turn of a conversation onward."
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "After each agent response the service internally calls update_memories, but the actual writes to long-term memory are debounced by update_delay: the update is scheduled and completes only after the configured period of inactivity. That's why the recommended first test waits for the update delay before starting a new conversation. A default_ttl_seconds of 0 means no expiration, and static memories are injected at the start of each conversation.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service memory",
+   "unit": "Create and use memory in Foundry Agent Service",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/memory-usage"
+  }
+ },
+ {
+  "id": 248,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "Your Python agent built with Microsoft Agent Framework loads and saves chat history through a custom DatabaseHistoryProvider. You want a second, in-memory provider that records everything, including context that other providers add, for later evaluation, without changing what the model receives. How should you create the second provider?",
+  "options": [
+   {
+    "id": "A",
+    "text": "InMemoryHistoryProvider(\"audit\", load_messages=True)"
+   },
+   {
+    "id": "B",
+    "text": "InMemoryHistoryProvider(\"audit\", load_messages=True, store_context_messages=True)"
+   },
+   {
+    "id": "C",
+    "text": "InMemoryHistoryProvider(\"audit\", load_messages=False, store_context_messages=True)"
+   },
+   {
+    "id": "D",
+    "text": "FileMemoryProvider(store, scope=\"audit\")"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The context providers page states that you can configure multiple history providers, but only one should use load_messages=True. Additional providers for diagnostics or evals should use load_messages=False and store_context_messages=True so they capture context from other providers alongside input and output. FileMemoryProvider instead gives the model file_memory_* tools to decide what to remember, which isn't an audit log.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Conversations and memory",
+   "unit": "Context Providers",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/agents/conversations/context-providers"
+  }
+ },
+ {
+  "id": 249,
+  "topic": "genai-agentic",
+  "type": "hotspot",
+  "question": "You add the Azure AI Search (Foundry IQ) tool to a Foundry agent and set only project_connection_id and index_name. Complete the statements.\n\nIf you don't set top_k, the tool returns [B1] results per query.\nIf you don't set query_type, the tool uses [B2].\nA filter that you set on the tool applies to [B3].",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1",
+    "options": [
+     {
+      "id": "a",
+      "text": "3"
+     },
+     {
+      "id": "b",
+      "text": "5"
+     },
+     {
+      "id": "c",
+      "text": "10"
+     },
+     {
+      "id": "d",
+      "text": "50"
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2",
+    "options": [
+     {
+      "id": "a",
+      "text": "simple"
+     },
+     {
+      "id": "b",
+      "text": "semantic"
+     },
+     {
+      "id": "c",
+      "text": "vector"
+     },
+     {
+      "id": "d",
+      "text": "vector_semantic_hybrid"
+     }
+    ],
+    "correct": "d"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3",
+    "options": [
+     {
+      "id": "a",
+      "text": "all queries the agent makes to the index"
+     },
+     {
+      "id": "b",
+      "text": "only the first query in each conversation"
+     },
+     {
+      "id": "c",
+      "text": "only queries that use semantic ranking"
+     }
+    ],
+    "correct": "a"
+   }
+  ],
+  "explanation": "The tool parameters table lists project_connection_id and index_name as required. top_k defaults to 5, and query_type defaults to vector_semantic_hybrid; the supported values are simple, vector, semantic, vector_simple_hybrid and vector_semantic_hybrid. The filter parameter applies to all queries the agent makes to the index. The page also notes that the tool can only target one index.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service tools",
+   "unit": "Connect a Foundry IQ (Azure AI Search) index to Foundry agents",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/ai-search"
+  }
+ },
+ {
+  "id": 250,
+  "topic": "genai-agentic",
+  "type": "mc_multi",
+  "question": "You connect a Foundry project to an Azure AI Search service with keyless authentication so that an agent's Azure AI Search tool can query a vector index. Which TWO roles should you assign to the system-assigned managed identity of the Foundry account on the search service? Each correct answer presents part of the solution.",
+  "options": [
+   {
+    "id": "A",
+    "text": "Foundry User"
+   },
+   {
+    "id": "B",
+    "text": "Search Service Contributor"
+   },
+   {
+    "id": "C",
+    "text": "Search Index Data Reader"
+   },
+   {
+    "id": "D",
+    "text": "Search Index Data Contributor"
+   }
+  ],
+  "correct": [
+   "B",
+   "D"
+  ],
+  "explanation": "For keyless authentication, the Azure AI Search tool page says to use the system-assigned managed identity of the Foundry account that contains the project and assign it Search Index Data Contributor and Search Service Contributor on the search service. Search Index Data Reader isn't one of the roles the page lists. Foundry User is a role on the Foundry project for creating and running agents, not a role on the search service.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service tools",
+   "unit": "Connect a Foundry IQ (Azure AI Search) index to Foundry agents",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/ai-search"
+  }
+ },
+ {
+  "id": 251,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "A Foundry agent uses an OpenAPI tool to call the Azure Blob Storage REST API. You create an OpenAPI project connection with authType set to ProjectManagedIdentity. Which audience should the connection use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "https://ai.azure.com"
+   },
+   {
+    "id": "B",
+    "text": "The Foundry project endpoint, https://<resource>.services.ai.azure.com/api/projects/<project>"
+   },
+   {
+    "id": "C",
+    "text": "https://management.azure.com"
+   },
+   {
+    "id": "D",
+    "text": "https://storage.azure.com"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "The OpenAPI tool page states that the audience is the resource identifier of the target service, not your Foundry project endpoint, and gives https://storage.azure.com for Azure Storage. Project managed identity uses the Foundry project's managed identity, which also needs a data-plane role on the target; Reader alone causes 401 errors. https://management.azure.com is the audience for Azure Resource Manager, not for Blob data.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service tools",
+   "unit": "Connect OpenAPI tools to Microsoft Foundry agents",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/openapi"
+  }
+ },
+ {
+  "id": 252,
+  "topic": "genai-agentic",
+  "type": "hotspot",
+  "question": "You add Azure Content Understanding to a Python agent built with Microsoft Agent Framework so that the agent can answer questions about attached files.\n\ncu = ContentUnderstandingContextProvider(endpoint=endpoint, credential=credential, max_wait=[B1])\nagent = Agent(client=client, instructions=\"You are a helpful analyst.\", [B2]=[cu])\n\nUsers attach long audio recordings, and the agent must not answer until analysis finishes. Because you don't set analyzer_id, audio attachments are analyzed with [B3].",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1",
+    "options": [
+     {
+      "id": "a",
+      "text": "0"
+     },
+     {
+      "id": "b",
+      "text": "5"
+     },
+     {
+      "id": "c",
+      "text": "None"
+     }
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2",
+    "options": [
+     {
+      "id": "a",
+      "text": "tools"
+     },
+     {
+      "id": "b",
+      "text": "middleware"
+     },
+     {
+      "id": "c",
+      "text": "context_providers"
+     }
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3",
+    "options": [
+     {
+      "id": "a",
+      "text": "prebuilt-documentSearch"
+     },
+     {
+      "id": "b",
+      "text": "prebuilt-audioSearch"
+     },
+     {
+      "id": "c",
+      "text": "prebuilt-videoSearch"
+     }
+    ],
+    "correct": "b"
+   }
+  ],
+  "explanation": "The Content Understanding integration ships in the agent-framework-azure-contentunderstanding package. You pass ContentUnderstandingContextProvider to the agent through context_providers, and the framework calls it before each model invocation, so you don't call the analyzer yourself. max_wait defaults to 5 seconds, after which analysis is deferred to the background; set it to None to wait until analysis completes. Without analyzer_id, the provider uses prebuilt-documentSearch for documents and images, prebuilt-audioSearch for audio and prebuilt-videoSearch for video.",
+  "source": {
+   "path": "Azure Content Understanding documentation",
+   "module": "Integrations",
+   "unit": "Use Content Understanding with the Microsoft Agent Framework",
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/integrations/agent-framework"
+  }
+ },
+ {
+  "id": 253,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "Compliance requires that the documents an agent searches with the file search tool stay in your own Azure Blob Storage account, and that vector stores are created in your own Azure AI Search resource. What should you do?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Use the basic agent setup and set vector_store_ids dynamically at runtime."
+   },
+   {
+    "id": "B",
+    "text": "Replace file search with the code interpreter tool and upload the files to it."
+   },
+   {
+    "id": "C",
+    "text": "Use the standard agent setup with your Blob Storage and Azure AI Search resources connected."
+   },
+   {
+    "id": "D",
+    "text": "Use the basic agent setup and upload the files with purpose=assistants."
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "With the standard agent setup, the file search tool stores uploaded files in your connected Azure Blob Storage account and creates vector stores by using your connected Foundry IQ (Azure AI Search) resource, so you keep complete control over your data. With the basic setup, files go to Microsoft-managed storage and vector stores use a Microsoft-managed search resource. The code is identical in both setups; only the storage location differs.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service tools",
+   "unit": "File search tool for Microsoft Foundry agents",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/file-search"
+  }
+ },
+ {
+  "id": 254,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "Your company already runs an Azure Function that is triggered by messages on an Azure Storage queue and writes its result to another queue. You want a Foundry agent to use this function as a tool. Which tool definition should you add to the agent?",
+  "options": [
+   {
+    "id": "A",
+    "text": "FunctionTool with strict=True"
+   },
+   {
+    "id": "B",
+    "text": "AzureFunctionTool with AzureFunctionStorageQueue input and output bindings"
+   },
+   {
+    "id": "C",
+    "text": "OpenApiTool with OpenApiAnonymousAuthDetails"
+   },
+   {
+    "id": "D",
+    "text": "A remote MCP tool that points to the storage queue endpoint"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The custom tools module shows an AzureFunctionTool whose AzureFunctionDefinition has an input_binding and an output_binding, each with an AzureFunctionStorageQueue (queue name and queue service endpoint), plus a function definition. The agent then sends requests to the Azure Function through the storage queue and processes the results. A FunctionTool only describes a function that your own app executes, and an OpenAPI tool calls an HTTP API described by a specification.",
+  "source": {
+   "path": "Develop AI agents on Azure",
+   "module": "Integrate custom tools into your agent",
+   "unit": "How to integrate custom tools",
+   "url": "https://learn.microsoft.com/en-us/training/modules/build-agent-with-custom-tools/4-how-use-custom-tools"
+  }
+ },
+ {
+  "id": 255,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "A shared toolbox in Microsoft Foundry contains several hundred tools. Sending every tool definition with each request increases token cost and causes the model to pick similar but incorrect tools. You enable tool search for the toolbox. What does the model see by default?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Two meta-tools, tool_search and call_tool; other tools stay hidden unless you pin them"
+   },
+   {
+    "id": "B",
+    "text": "Only the function calling tools, because they run client-side"
+   },
+   {
+    "id": "C",
+    "text": "Every tool definition, ranked by relevance to the prompt"
+   },
+   {
+    "id": "D",
+    "text": "Only the ten most recently used tools"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "Tool search hides tools by default and exposes only two meta-tools: tool_search, which returns the most relevant tools for a description, and call_tool, which invokes a discovered tool by name. You can pin critical tools so that they're always available, add context to improve discovery, and auto-pin frequently used tools. Function calling tools can't be added to a toolbox at all, because they're executed client-side.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service tools",
+   "unit": "What is Toolbox in Microsoft Foundry?",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/toolbox-overview"
+  }
+ },
+ {
+  "id": 256,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You are designing a multi-agent incident investigation with Microsoft Agent Framework. The path to a solution isn't known in advance, the specialist agents have tools that act on external systems, and the solution must produce a documented plan of approach that people can review. Which orchestration pattern should you use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Sequential"
+   },
+   {
+    "id": "B",
+    "text": "Concurrent"
+   },
+   {
+    "id": "C",
+    "text": "Magentic"
+   },
+   {
+    "id": "D",
+    "text": "Handoff"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "Magentic orchestration uses a dedicated manager that plans, delegates and adapts across specialist agents, and builds a dynamic task ledger of goals, subgoals and execution plans. The module recommends it for complex, open-ended problems with no predetermined path, when a documented plan is needed for human review, and when agents have tools that interact with external systems. Sequential orchestration needs a fixed order, and handoff transfers control between agents without producing a plan of approach.",
+  "source": {
+   "path": "Develop AI agents on Azure",
+   "module": "Orchestrate a multi-agent solution using the Microsoft Agent Framework",
+   "unit": "Use Magentic orchestration",
+   "url": "https://learn.microsoft.com/en-us/training/modules/orchestrate-semantic-kernel-multi-agent-solution/8-use-magentic-orchestration"
+  }
+ },
+ {
+  "id": 257,
+  "topic": "genai-agentic",
+  "type": "mc_multi",
+  "question": "Which TWO scenarios are good fits for concurrent orchestration in Microsoft Agent Framework? Each correct answer presents a complete solution.",
+  "options": [
+   {
+    "id": "A",
+    "text": "Several agents assess the same proposal independently from technical, business and creative angles, and a decision is made by voting."
+   },
+   {
+    "id": "B",
+    "text": "A draft must be written, then reviewed, then polished, with each step building on the previous one."
+   },
+   {
+    "id": "C",
+    "text": "Agents must share tight model usage quotas that make parallel calls impossible."
+   },
+   {
+    "id": "D",
+    "text": "A latency-sensitive task in which running independent agents in parallel reduces wait time."
+   }
+  ],
+  "correct": [
+   "A",
+   "D"
+  ],
+  "explanation": "Concurrent orchestration broadcasts the same task to multiple agents that work independently, and the module lists brainstorming, ensemble reasoning, voting or quorum decisions, and tasks where running agents in parallel cuts wait time. The module says to avoid it when agents need to build on each other's work in a specific order, which fits sequential orchestration instead, or when resource limits such as model usage quotas make parallel runs inefficient or impossible.",
+  "source": {
+   "path": "Develop AI agents on Azure",
+   "module": "Orchestrate a multi-agent solution using the Microsoft Agent Framework",
+   "unit": "Use concurrent orchestration",
+   "url": "https://learn.microsoft.com/en-us/training/modules/orchestrate-semantic-kernel-multi-agent-solution/4-use-concurrent-orchestration"
+  }
+ },
+ {
+  "id": 258,
+  "topic": "genai-agentic",
+  "type": "sequence",
+  "question": "You create a custom group chat manager in Microsoft Agent Framework by extending GroupChatManager. Arrange the methods in the order in which the chat manager calls them during each round of the conversation.",
+  "items": [
+   {
+    "id": "S1",
+    "text": "filter_results - summarize or process the conversation if it's ending"
+   },
+   {
+    "id": "S2",
+    "text": "select_next_agent - choose the next agent to speak if the conversation continues"
+   },
+   {
+    "id": "S3",
+    "text": "should_terminate - decide whether the conversation should end"
+   },
+   {
+    "id": "S4",
+    "text": "should_request_user_input - check whether human input is needed before the next agent responds"
+   }
+  ],
+  "correct_order": [
+   "S4",
+   "S3",
+   "S1",
+   "S2"
+  ],
+  "explanation": "The group chat unit lists the call order for each round: should_request_user_input, should_terminate, filter_results (if ending) and select_next_agent (if continuing). This order makes sure that user input and termination conditions are handled before the conversation moves forward. You override these methods to customize how results are filtered, how the next agent is chosen, when to ask the user and when to stop.",
+  "source": {
+   "path": "Develop AI agents on Azure",
+   "module": "Orchestrate a multi-agent solution using the Microsoft Agent Framework",
+   "unit": "Use group chat orchestration",
+   "url": "https://learn.microsoft.com/en-us/training/modules/orchestrate-semantic-kernel-multi-agent-solution/6-use-group-chat-orchestration"
+  }
+ },
+ {
+  "id": 259,
+  "topic": "genai-agentic",
+  "type": "hotspot",
+  "question": "You build a travel-booking workflow with WorkflowBuilder in Microsoft Agent Framework. Select the edge type for each requirement.\n\nSend one booking request to a flights executor and a hotels executor at the same time: [B1]\nCombine the flight and hotel results into one message for a summary executor that builds the itinerary: [B2]\nRoute VIP customers to a premium-service executor and all other customers to the standard executor: [B3]",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1",
+    "options": [
+     {
+      "id": "a",
+      "text": "Direct edge"
+     },
+     {
+      "id": "b",
+      "text": "Conditional edge"
+     },
+     {
+      "id": "c",
+      "text": "Switch-case edge"
+     },
+     {
+      "id": "d",
+      "text": "Fan-out edge"
+     },
+     {
+      "id": "e",
+      "text": "Fan-in edge"
+     }
+    ],
+    "correct": "d"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2",
+    "options": [
+     {
+      "id": "a",
+      "text": "Direct edge"
+     },
+     {
+      "id": "b",
+      "text": "Conditional edge"
+     },
+     {
+      "id": "c",
+      "text": "Switch-case edge"
+     },
+     {
+      "id": "d",
+      "text": "Fan-out edge"
+     },
+     {
+      "id": "e",
+      "text": "Fan-in edge"
+     }
+    ],
+    "correct": "e"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3",
+    "options": [
+     {
+      "id": "a",
+      "text": "Direct edge"
+     },
+     {
+      "id": "b",
+      "text": "Conditional edge"
+     },
+     {
+      "id": "c",
+      "text": "Switch-case edge"
+     },
+     {
+      "id": "d",
+      "text": "Fan-out edge"
+     },
+     {
+      "id": "e",
+      "text": "Fan-in edge"
+     }
+    ],
+    "correct": "c"
+   }
+  ],
+  "explanation": "Edges define how messages flow between executors. Fan-out edges send a single message to multiple executors simultaneously, and fan-in edges combine messages from different executors into one for a final step, such as compiling hotel and flight results into an itinerary. Switch-case edges route messages to different executors based on predefined conditions, which is the module's VIP versus standard example. Direct edges connect one executor to the next in sequence.",
+  "source": {
+   "path": "Develop AI agents on Azure",
+   "module": "Orchestrate a multi-agent solution using the Microsoft Agent Framework",
+   "unit": "Understand agent orchestration",
+   "url": "https://learn.microsoft.com/en-us/training/modules/orchestrate-semantic-kernel-multi-agent-solution/3-understand-agent-orchestration"
+  }
+ },
+ {
+  "id": 260,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You are moving a solution from the classic Agents API to the new Foundry Agent Service. In the classic solution, a triage agent used the Connected Agents tool to delegate billing questions to a billing agent. The triage agent must keep managing the conversation. What should you do?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Enable an incoming A2A endpoint on the billing agent, and add an A2A tool that targets it to the triage agent."
+   },
+   {
+    "id": "B",
+    "text": "Use the same conversation ID for both agents so that they alternate turns."
+   },
+   {
+    "id": "C",
+    "text": "Recreate the Connected Agents tool on the new triage agent version."
+   },
+   {
+    "id": "D",
+    "text": "Add the billing agent to the triage agent as a function tool that the Foundry portal executes."
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "The A2A tool page states that the Connected Agents tool from the classic Agents API isn't available in the new Foundry Agent Service. To connect one agent to another, use the A2A tool, which can target another Foundry agent exposed as an A2A endpoint (with incoming A2A enabled), or use workflows. When the calling agent uses the A2A tool, the remote agent returns a response and the calling agent continues to manage the conversation.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service tools",
+   "unit": "Connect to an A2A agent endpoint from Foundry Agent Service",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/agent-to-agent"
+  }
+ },
+ {
+  "id": 261,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "It's December 2026. You need to build a new multi-agent orchestration with sequential steps, branching and a human approval step, and run it in Microsoft Foundry. What should you use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "The Connected Agents tool"
+   },
+   {
+    "id": "B",
+    "text": "The visual workflow designer in the Foundry portal"
+   },
+   {
+    "id": "C",
+    "text": "Hosted agents added as nodes in the Foundry visual workflow designer"
+   },
+   {
+    "id": "D",
+    "text": "Microsoft Agent Framework workflows, deployed to Foundry as a hosted agent"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "Microsoft Foundry retired workflows on December 1, 2026, and the workflow page tells you to use Microsoft Agent Framework for new workflows. Agent Framework supports the same patterns (sequential, group chat, branching and human-in-the-loop) through declarative YAML or code, and you run the result by deploying it as a hosted agent. Hosted agents were never supported in the workflow designer; Azure Logic Apps is the alternative if you need a visual designer.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service",
+   "unit": "Build a workflow in Microsoft Foundry (Preview)",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/workflow"
+  }
+ },
+ {
+  "id": 262,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You build a customer support solution with Microsoft Agent Framework orchestrations. A specialist agent must be able to ask the customer follow-up questions and iterate over several turns before the task continues. Which approach does the human-in-the-loop guidance recommend?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Use concurrent orchestration with tool approval enabled on every agent."
+   },
+   {
+    "id": "B",
+    "text": "Use handoff orchestration, which returns control to the user when an agent responds without handing off."
+   },
+   {
+    "id": "C",
+    "text": "Use group chat orchestration, which pauses for free-form user input after every round."
+   },
+   {
+    "id": "D",
+    "text": "Use sequential orchestration, which pauses for free-form user input after each agent."
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The HITL page says that for interactive scenarios, in which an agent needs to gather more information and iterate rather than only approve or reject a tool call, you should use handoff orchestration. Handoff is interactive by default: when an agent responds without handing off, control returns to the user. Sequential, concurrent and group chat orchestrations don't pause for free-form input on their own; you pair them with a RequestPort in a custom WorkflowBuilder workflow. In those orchestrations, tool approval surfaces as a request_info event with function_approval_request content.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Workflows",
+   "unit": "Microsoft Agent Framework Workflows - Human-in-the-loop (HITL)",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/workflows/human-in-the-loop"
+  }
+ },
+ {
+  "id": 263,
+  "topic": "genai-agentic",
+  "type": "sequence",
+  "question": "A Python workflow built with Microsoft Agent Framework contains an executor that must get a manager's decision before it continues. Arrange the steps of the request and response flow in the correct order.",
+  "items": [
+   {
+    "id": "S1",
+    "text": "Your application calls workflow.run(stream=True, responses={request_id: answer})."
+   },
+   {
+    "id": "S2",
+    "text": "The workflow emits a WorkflowEvent whose type is \"request_info\"."
+   },
+   {
+    "id": "S3",
+    "text": "The framework routes the answer to the executor's @response_handler method."
+   },
+   {
+    "id": "S4",
+    "text": "Your application reads the event's request_id and collects the manager's answer."
+   },
+   {
+    "id": "S5",
+    "text": "The executor calls ctx.request_info(request_data=..., response_type=...)."
+   }
+  ],
+  "correct_order": [
+   "S5",
+   "S2",
+   "S4",
+   "S1",
+   "S3"
+  ],
+  "explanation": "In Python, executors send requests with ctx.request_info() and handle responses with the @response_handler decorator. When an executor calls request_info, the workflow emits a WorkflowEvent with type == \"request_info\". Your app captures the request_id and data, gets the answer from a person or external system, and resumes by running the workflow with responses mapped by request ID. The framework matches the response to the handler based on the type annotations of the original request and the response.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Workflows",
+   "unit": "Microsoft Agent Framework Workflows - Human-in-the-loop (HITL)",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/workflows/human-in-the-loop"
+  }
+ },
+ {
+  "id": 264,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "A Python workflow built with Microsoft Agent Framework waits hours for manager approvals. It runs on several container instances, and any instance must be able to resume a paused workflow after a restart. Which checkpoint storage should you configure?",
+  "options": [
+   {
+    "id": "A",
+    "text": "InMemoryCheckpointStorage"
+   },
+   {
+    "id": "B",
+    "text": "CosmosCheckpointStorage"
+   },
+   {
+    "id": "C",
+    "text": "No checkpoint storage; persist only the agent session with session.to_dict()"
+   },
+   {
+    "id": "D",
+    "text": "FileCheckpointStorage"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The checkpoints page lists three built-in providers: InMemoryCheckpointStorage (in-process only, for tests and demos), FileCheckpointStorage (local disk, for single-machine workflows) and CosmosCheckpointStorage from agent-framework-azure-cosmos (for production, distributed, cross-process workflows). Only Cosmos DB storage is durable across processes and machines. A checkpoint captures the whole workflow state, including executor state, pending messages, pending requests and shared state, which a serialized agent session alone doesn't.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Workflows",
+   "unit": "Microsoft Agent Framework Workflows - Checkpoints",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/workflows/checkpoints"
+  }
+ },
+ {
+  "id": 265,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "A workflow built with Microsoft Agent Framework has checkpointing enabled. It was paused while it waited for a human approval request when the process crashed. You resume the workflow from the latest checkpoint. What happens to the pending approval request?",
+  "options": [
+   {
+    "id": "A",
+    "text": "It's restored only if the requesting executor overrides on_checkpoint_save."
+   },
+   {
+    "id": "B",
+    "text": "It's lost, because checkpoints capture only executor state, so the workflow must start again."
+   },
+   {
+    "id": "C",
+    "text": "It's approved automatically, because the checkpoint was taken before the request was sent."
+   },
+   {
+    "id": "D",
+    "text": "It's re-emitted as a request event, and you can also pass checkpoint_id and responses together in one workflow.run call."
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "Checkpoints are created at the end of each superstep and capture executor state, pending messages, pending requests and responses, and shared state. The HITL page states that pending requests are saved with the checkpoint and are re-emitted as request events when you restore, so you can capture and respond to them. You can also resume and respond in one call by passing both checkpoint_id and responses to workflow.run. on_checkpoint_save is for a custom executor's own state, not for pending requests.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Workflows",
+   "unit": "Microsoft Agent Framework Workflows - Human-in-the-loop (HITL)",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/workflows/human-in-the-loop"
+  }
+ },
+ {
+  "id": 266,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You build a Python agent with Microsoft Agent Framework. Requests whose last user message asks for passwords or secrets must be blocked before the model is called, and the user must get a fixed refusal message. What should you implement?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Agent middleware that sets context.result to an AgentResponse that contains the refusal and raises MiddlewareTermination instead of calling call_next()."
+   },
+   {
+    "id": "B",
+    "text": "Chat middleware that disables sensitive data capture before each model call."
+   },
+   {
+    "id": "C",
+    "text": "A context provider whose after_run hook removes the user's message from the session."
+   },
+   {
+    "id": "D",
+    "text": "Function middleware that replaces context.result after await call_next()."
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "Agent middleware intercepts each agent run and receives an AgentContext with the messages and a result that you can set. To stop execution early, you set context.result and raise MiddlewareTermination, which skips the rest of the chain and the normal execution path; the page names security checks and validation failures as typical uses. Function middleware intercepts tool calls only, and an after_run hook runs after the model has already been invoked.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Agents",
+   "unit": "Agent Middleware",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/agents/middleware/"
+  }
+ },
+ {
+  "id": 267,
+  "topic": "genai-agentic",
+  "type": "sequence",
+  "question": "A Python agent built with Microsoft Agent Framework is created with agent-level middleware [A1, A2]. A call to agent.run passes run-level middleware [R1, R2]. Arrange the components in the order in which the request passes through them before it reaches the agent.",
+  "items": [
+   {
+    "id": "S1",
+    "text": "A2 (agent-level)"
+   },
+   {
+    "id": "S2",
+    "text": "R2 (run-level)"
+   },
+   {
+    "id": "S3",
+    "text": "R1 (run-level)"
+   },
+   {
+    "id": "S4",
+    "text": "The agent execution"
+   },
+   {
+    "id": "S5",
+    "text": "A1 (agent-level)"
+   }
+  ],
+  "correct_order": [
+   "S5",
+   "S1",
+   "S3",
+   "S2",
+   "S4"
+  ],
+  "explanation": "Agent-level middleware wraps run-level middleware. For agent middleware [A1, A2] and run middleware [R1, R2], the middleware page gives the order A1 -> A2 -> R1 -> R2 -> Agent, and the response unwinds in reverse (R2 -> R1 -> A2 -> A1). Agent-level middleware applies to every run, so it's the right place for safeguards that must always run, while run-level middleware is for per-request customization.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Agents",
+   "unit": "Agent Middleware",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/agents/middleware/"
+  }
+ },
+ {
+  "id": 268,
+  "topic": "genai-agentic",
+  "type": "mc_multi",
+  "question": "You are hardening a semiautonomous Foundry agent whose function tools can change data in a line-of-business system. Which TWO practices does the function calling guidance recommend? Each correct answer presents part of the solution.",
+  "options": [
+   {
+    "id": "A",
+    "text": "Give the identity used by DefaultAzureCredential broad permissions so that tool calls never fail authorization."
+   },
+   {
+    "id": "B",
+    "text": "Return the API key that the function used in the tool output so that the model can reuse it in later calls."
+   },
+   {
+    "id": "C",
+    "text": "Restrict function tools to safe operations, or require explicit user confirmation for actions that change data."
+   },
+   {
+    "id": "D",
+    "text": "Treat tool arguments and tool outputs as untrusted input, and validate and sanitize values before using them."
+   }
+  ],
+  "correct": [
+   "C",
+   "D"
+  ],
+  "explanation": "The security section of the function calling page says to treat tool arguments and outputs as untrusted and validate them, and to avoid side effects unless intended, for example by restricting tools to safe operations or requiring explicit user confirmation for actions that change data. It also says not to pass secrets such as API keys or tokens in tool output, and to apply least privilege to the identity used by DefaultAzureCredential, so the other two options are the opposite of the guidance.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service tools",
+   "unit": "Use function calling with Microsoft Foundry agents",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/function-calling"
+  }
+ },
+ {
+  "id": 269,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You enabled observability for a Python agent built with Microsoft Agent Framework and export telemetry to Application Insights. Users report slow answers, and you suspect one function tool. Which metric directly measures how long each function tool execution takes?",
+  "options": [
+   {
+    "id": "A",
+    "text": "gen_ai.client.token.usage"
+   },
+   {
+    "id": "B",
+    "text": "gen_ai.client.operation.duration"
+   },
+   {
+    "id": "C",
+    "text": "agent_framework.function.invocation.duration"
+   },
+   {
+    "id": "D",
+    "text": "The duration of the invoke_agent span"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The observability page lists agent_framework.function.invocation.duration as the histogram that measures the duration of each function execution during execute_tool operations. gen_ai.client.operation.duration and gen_ai.client.token.usage measure chat client operations and token usage, and the invoke_agent span covers the whole agent invocation, including model calls. Each tool call also gets an execute_tool <function_name> span, which includes arguments and results only when sensitive data is enabled; the metric never includes them.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Agents",
+   "unit": "Observability",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/agents/observability"
+  }
+ },
+ {
+  "id": 270,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "In a workflow built with Microsoft Agent Framework, an approval executor never runs. In the trace, the edge_group.process span for the edge into that executor shows edge_group.delivered = false and edge_group.delivery_status = \"dropped type mismatch\". What is the most likely cause?",
+  "options": [
+   {
+    "id": "A",
+    "text": "The edge's routing condition evaluated to false."
+   },
+   {
+    "id": "B",
+    "text": "The message is buffered at a fan-in edge, waiting for more messages."
+   },
+   {
+    "id": "C",
+    "text": "Sensitive data capture is disabled, so the message content was removed."
+   },
+   {
+    "id": "D",
+    "text": "The target executor can't handle the type of message that was sent."
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "Workflow edge group spans carry a delivery status for error analysis. \"dropped type mismatch\" means the target executor can't handle the message type. A false routing condition shows as \"dropped condition false\", a fan-in wait shows as \"buffered\", and a message addressed to a different target shows as \"dropped target mismatch\". Sensitive data settings control whether message content appears in span attributes, not whether messages are delivered.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Workflows",
+   "unit": "Microsoft Agent Framework Workflows - Observability",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/workflows/observability"
+  }
+ },
+ {
+  "id": 271,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You run a Microsoft Foundry trace evaluation on Application Insights traces from a custom LangChain agent. Coherence, fluency and intent resolution return score=None for every row, but the safety evaluators still return scores. What should you fix?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Switch the run's data source to azure_ai_responses and reference the traces with file_id."
+   },
+   {
+    "id": "B",
+    "text": "Increase the tokens-per-minute quota of the judge model deployment."
+   },
+   {
+    "id": "C",
+    "text": "Make the agent emit the gen_ai.input.messages and gen_ai.output.messages attributes on its invoke_agent spans."
+   },
+   {
+    "id": "D",
+    "text": "Assign the Privileged Monitoring Data Reader role to your own user account."
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The evaluation service reads only spans where gen_ai.operation.name equals invoke_agent, and quality evaluators take the query and response from those spans' gen_ai.input.messages and gen_ai.output.messages attributes. If the attributes are missing, quality evaluators return score=None, while safety evaluators can still score partial data. A missing read role makes the run find no traces at all, and quota problems cause throttling or 429 errors rather than empty scores.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Observability and evaluation",
+   "unit": "Troubleshoot evaluation and observability issues",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/troubleshooting"
+  }
+ },
+ {
+  "id": 272,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You create a cloud evaluation run for Foundry agent responses by using the azure_ai_responses data source. You uploaded a JSONL file of response IDs and reference it with a file_id source, but creating the run returns 400 Bad Request. What should you change?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Set the data_source_config scenario to traces."
+   },
+   {
+    "id": "B",
+    "text": "Provide the response IDs inline by using a file_content source."
+   },
+   {
+    "id": "C",
+    "text": "Use the azure_ai_traces data source with the same file_id."
+   },
+   {
+    "id": "D",
+    "text": "Change the data mapping to {{sample.output_text}}."
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "Agent response evaluations (azure_ai_responses) support only file_content for providing response IDs. The file_id source type isn't supported and returns 400 Bad Request. In the sample, the IDs go inline as items such as {\"item\": {\"resp_id\": \"resp_abc123\"}}, with data_mapping {\"response_id\": \"{{item.resp_id}}\"} and data_source_config {\"type\": \"azure_ai_source\", \"scenario\": \"responses\"}. The traces scenario and azure_ai_traces are for evaluating Application Insights traces, not stored responses.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Observability and evaluation",
+   "unit": "Evaluate deployed interactions with the Microsoft Foundry SDK",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/cloud-evaluation-deployed-interactions"
+  }
+ },
+ {
+  "id": 273,
+  "topic": "genai-agentic",
+  "type": "sequence",
+  "question": "You need to evaluate specific production interactions of an agent that Application Insights already captured, selected by trace ID, with the Microsoft Foundry SDK. Arrange the steps in the correct order.",
+  "items": [
+   {
+    "id": "S1",
+    "text": "Assign the Reader role to the Foundry project's managed identity on the Application Insights resource."
+   },
+   {
+    "id": "S2",
+    "text": "Query the Application Insights dependencies table for distinct operation_Id values where customDimensions[\"gen_ai.agent.id\"] matches the agent."
+   },
+   {
+    "id": "S3",
+    "text": "Call evals.create with data_source_config {\"type\": \"azure_ai_source\", \"scenario\": \"traces\"} and your testing_criteria."
+   },
+   {
+    "id": "S4",
+    "text": "Poll the run until it completes, and review the errored and low-scoring rows."
+   },
+   {
+    "id": "S5",
+    "text": "Call evals.runs.create with a data source of type azure_ai_traces that lists the trace_ids."
+   }
+  ],
+  "correct_order": [
+   "S1",
+   "S2",
+   "S3",
+   "S5",
+   "S4"
+  ],
+  "explanation": "Trace evaluation requires the project's managed identity to have Reader on the Application Insights resource, because the service reads traces from it. You then collect operation_Id values for the agent's traces, create an evaluation with the traces scenario and your evaluators, and start a run whose azure_ai_traces data source lists the trace IDs. After the run completes, the troubleshooting guidance says to review errored rows, fix the underlying errors and rerun.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Observability and evaluation",
+   "unit": "Evaluate deployed interactions with the Microsoft Foundry SDK",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/cloud-evaluation-deployed-interactions"
+  }
+ },
+ {
+  "id": 274,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "A multi-agent workflow built with Microsoft Agent Framework produces poor travel itineraries. You need to find which participating agent causes the problem by scoring each sub-agent's interactions as well as the workflow's overall output. What should you use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "evaluate_workflow, then inspect sub_results in each EvalResults"
+   },
+   {
+    "id": "B",
+    "text": "A LocalEvaluator with keyword_check"
+   },
+   {
+    "id": "C",
+    "text": "evaluate_agent with conversation_split=ConversationSplit.FULL"
+   },
+   {
+    "id": "D",
+    "text": "evaluate_agent with num_repetitions=3"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "evaluate_workflow evaluates multi-agent workflows with a per-agent breakdown: the framework extracts each sub-agent's interactions and evaluates them individually, along with the overall output, and exposes them as sub_results. num_repetitions runs each query several times to detect non-deterministic behavior, and ConversationSplit.FULL changes how a single conversation is split into query and response. Neither gives a per-agent breakdown.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Agents",
+   "unit": "Evaluation",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/agents/evaluation"
+  }
+ },
+ {
+  "id": 275,
+  "topic": "genai-agentic",
+  "type": "mc_multi",
+  "question": "You add a CI smoke test for an agent built with Microsoft Agent Framework. The test must run without calling any evaluation service, verify that the agent called the get_weather tool, and verify that the response contains the word \"temperature\". Which TWO checks should you pass to LocalEvaluator? Each correct answer presents part of the solution.",
+  "options": [
+   {
+    "id": "A",
+    "text": "FoundryEvals.TASK_ADHERENCE"
+   },
+   {
+    "id": "B",
+    "text": "keyword_check(\"temperature\")"
+   },
+   {
+    "id": "C",
+    "text": "FoundryEvals.TOOL_CALL_ACCURACY"
+   },
+   {
+    "id": "D",
+    "text": "tool_called_check(\"get_weather\")"
+   }
+  ],
+  "correct": [
+   "B",
+   "D"
+  ],
+  "explanation": "LocalEvaluator runs checks locally without API calls, which suits inner-loop development and CI smoke tests. Its built-in checks include keyword_check, which requires the response to contain the given keywords, and tool_called_check, which requires the agent to have called the named tools. FoundryEvals evaluators such as tool call accuracy and task adherence are cloud LLM-as-judge evaluators that call the Microsoft Foundry evaluation service and need a judge model deployment.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Agents",
+   "unit": "Evaluation",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/agents/evaluation"
+  }
+ }
+]

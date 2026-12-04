@@ -1,0 +1,1741 @@
+[
+ {
+  "id": 196,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "A retailer needs a model in Microsoft Foundry to generate descriptions for two million catalog items. The job isn't time-sensitive as long as results arrive within about a day, there is no data residency restriction, and cost must be as low as possible. The job must not consume the quota used by the retailer's online chat workload. Which deployment type should you use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Global Standard"
+   },
+   {
+    "id": "B",
+    "text": "Global Provisioned"
+   },
+   {
+    "id": "C",
+    "text": "Global Batch"
+   },
+   {
+    "id": "D",
+    "text": "Developer"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "Global Batch processes asynchronous groups of requests sent in a single file, with a 24-hour target turnaround at 50% less cost than Global Standard, and it uses a separate enqueued token quota so online workloads aren't disrupted. Global Standard is pay-per-token for real-time requests and shares quota with the online workload. Global Provisioned reserves PTU capacity for predictable throughput, and Developer is only for evaluating fine-tuned models.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Models",
+   "unit": "Deployment types for Microsoft Foundry Models",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types"
+  }
+ },
+ {
+  "id": 197,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "A European insurer deploys a chat model in Microsoft Foundry. Prompts and responses must be processed only inside the EU, traffic is low-volume and bursty, and the company wants to pay per token rather than reserve capacity. Which deployment type should you choose?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Global Standard"
+   },
+   {
+    "id": "B",
+    "text": "Data Zone Provisioned"
+   },
+   {
+    "id": "C",
+    "text": "Global Batch"
+   },
+   {
+    "id": "D",
+    "text": "Data Zone Standard"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "Data Zone deployment types process prompts and responses only within the Microsoft-specified data zone (US, EU, or APAC), and Data Zone Standard uses pay-per-token billing, which suits variable, bursty traffic. Data Zone Provisioned also keeps data in the zone but bills for reserved PTUs, which fits consistent high volume. Global types might process inferencing data in any Azure region.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Models",
+   "unit": "Deployment types for Microsoft Foundry Models",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types"
+  }
+ },
+ {
+  "id": 198,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You are building a field-service app that summarizes technicians' notes on rugged tablets with limited hardware. The tasks are common natural language tasks, and speed and cost matter more than handling the most complex reasoning. Which kind of model from the Foundry model catalog best fits?",
+  "options": [
+   {
+    "id": "A",
+    "text": "A large language model such as GPT-5 or Llama 3 70B"
+   },
+   {
+    "id": "B",
+    "text": "A small language model such as Phi-4 or Llama 3 8B"
+   },
+   {
+    "id": "C",
+    "text": "A reasoning model such as Claude Opus 4.6"
+   },
+   {
+    "id": "D",
+    "text": "An embedding model such as text-embedding-3-large"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The model catalog unit describes small language models (SLMs) such as Phi-4, Mistral OSS models and Llama 3 8B as efficient and cost-effective for common NLP tasks, and notes that SLMs can run on lower-end hardware or edge devices. LLMs and reasoning models are designed for deep reasoning and complex tasks but need more computational resources. Embedding models produce vectors for search and don't generate summaries.",
+  "source": {
+   "path": "Develop generative AI apps in Azure",
+   "module": "Select, deploy, and evaluate Microsoft Foundry models",
+   "unit": "Explore the model catalog",
+   "url": "https://learn.microsoft.com/en-us/training/modules/model-catalog-evaluate/2-explore-model-catalog"
+  }
+ },
+ {
+  "id": 199,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "Your app sends thousands of product photos to a vision-enabled model through the Responses API to identify each product's dominant color. Fine details don't matter, and you want to minimize token usage and latency. What should you set on each input_image content part?",
+  "options": [
+   {
+    "id": "A",
+    "text": "\"detail\": \"high\""
+   },
+   {
+    "id": "B",
+    "text": "Omit the detail property so that the default is used"
+   },
+   {
+    "id": "C",
+    "text": "\"detail\": \"low\""
+   },
+   {
+    "id": "D",
+    "text": "\"type\": \"input_file\" with the image encoded as a PDF"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The detail property on an input_image content part controls how the model processes the image. With low, the model uses a lower-resolution version, which uses the fewest tokens and responds fastest but might miss fine details. High uses more tokens to capture finer features, and the default auto lets the model choose, so it doesn't guarantee the lowest token usage.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Azure OpenAI in Foundry Models",
+   "unit": "Use the Azure OpenAI Responses API",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses"
+  }
+ },
+ {
+  "id": 200,
+  "topic": "genai-agentic",
+  "type": "hotspot",
+  "question": "You configure the Codex CLI to use a gpt-5-codex deployment in your Foundry resource named contoso through the v1 Responses API. Complete ~/.codex/config.toml.\n\nmodel = \"gpt-5-codex\"\nmodel_provider = \"azure\"\n[model_providers.azure]\nname = \"Azure OpenAI\"\nbase_url = [B1]\nenv_key = [B2]\nwire_api = [B3]",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1: base_url",
+    "options": [
+     {
+      "id": "a",
+      "text": "\"https://contoso.openai.azure.com/openai/v1\""
+     },
+     {
+      "id": "b",
+      "text": "\"https://contoso.openai.azure.com/openai?api-version=2024-10-21\""
+     },
+     {
+      "id": "c",
+      "text": "\"https://contoso.services.ai.azure.com/anthropic\""
+     },
+     {
+      "id": "d",
+      "text": "\"https://contoso.cognitiveservices.azure.com/\""
+     }
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2: env_key",
+    "options": [
+     {
+      "id": "a",
+      "text": "the API key string copied from the deployment"
+     },
+     {
+      "id": "b",
+      "text": "\"AZURE_OPENAI_API_KEY\" (the name of an environment variable that holds the key)"
+     },
+     {
+      "id": "c",
+      "text": "\"DefaultAzureCredential\""
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3: wire_api",
+    "options": [
+     {
+      "id": "a",
+      "text": "\"chat_completions\""
+     },
+     {
+      "id": "b",
+      "text": "\"assistants\""
+     },
+     {
+      "id": "c",
+      "text": "\"responses\""
+     }
+    ],
+    "correct": "c"
+   }
+  ],
+  "explanation": "The Codex article says that with the v1 Responses API you no longer pass api-version, but you must include /v1 in base_url, and the sample sets wire_api = \"responses\". You can't pass the API key as a string directly to env_key; env_key must name an environment variable such as AZURE_OPENAI_API_KEY, which you then export in the shell. The /anthropic path is for Claude models, not Codex.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Azure OpenAI in Foundry Models",
+   "unit": "Codex with Azure OpenAI in Microsoft Foundry Models",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/codex"
+  }
+ },
+ {
+  "id": 201,
+  "topic": "genai-agentic",
+  "type": "sequence",
+  "question": "You need to deploy a model from the Microsoft Foundry model catalog by using the Foundry portal and then verify it. Arrange the steps in the correct order.",
+  "items": [
+   {
+    "id": "S1",
+    "text": "Configure the deployment name and deployment type, and then select Deploy"
+   },
+   {
+    "id": "S2",
+    "text": "Select Discover, then Models, and open the model card to review its specifications and supported deployment types"
+   },
+   {
+    "id": "S3",
+    "text": "Test the model in the playground and confirm that the deployment status shows Succeeded"
+   },
+   {
+    "id": "S4",
+    "text": "If the model requires an Azure Marketplace subscription, review the terms of use and select Agree and Proceed"
+   },
+   {
+    "id": "S5",
+    "text": "Select Deploy and choose Default settings or Custom settings"
+   }
+  ],
+  "correct_order": [
+   "S2",
+   "S5",
+   "S4",
+   "S1",
+   "S3"
+  ],
+  "explanation": "The deploy unit starts at the model card (Discover > Models), then you select Deploy and choose default or custom settings. Partner and community models that need an Azure Marketplace subscription show terms of use that you accept with Agree and Proceed, and then you set the deployment name (used in the model parameter at inference) and deployment type before selecting Deploy. After deployment you land in the playground, where you can test the model and check that the status is Succeeded.",
+  "source": {
+   "path": "Develop generative AI apps in Azure",
+   "module": "Select, deploy, and evaluate Microsoft Foundry models",
+   "unit": "Deploy models to endpoints",
+   "url": "https://learn.microsoft.com/en-us/training/modules/model-catalog-evaluate/4-deploy-models"
+  }
+ },
+ {
+  "id": 202,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You need to host an open-source Qwen model from the Hugging Face collection on dedicated GPU capacity that Microsoft Foundry manages for you, served on the same project endpoint as your other deployments. Which deployment option should you use, and how is it billed?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Serverless API with Global Standard, billed per token"
+   },
+   {
+    "id": "B",
+    "text": "Serverless API with Global Provisioned, billed per PTU"
+   },
+   {
+    "id": "C",
+    "text": "Foundry Local on Azure Local, billed as charges for infrastructure you own"
+   },
+   {
+    "id": "D",
+    "text": "Managed compute, billed hourly per accelerator SKU"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "The deployment overview states that managed compute hosts open-source, partner and custom models (for example Qwen and NVIDIA Nemotron from the Hugging Face collection) on Microsoft-managed GPU capacity, served on the unified Foundry project endpoint, and billed hourly per accelerator SKU. Serverless API deployments, with their standard, provisioned and batch types, are for Foundry Models such as models sold by Azure. Foundry Local on Azure Local runs on clusters that you own and operate.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Models",
+   "unit": "Deployment overview for Microsoft Foundry Models",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/deployments-overview"
+  }
+ },
+ {
+  "id": 203,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "A developer creates an AIProjectClient for the Foundry project sales-assistant in the Foundry resource contoso-ai. Which value should be passed as the endpoint parameter?",
+  "options": [
+   {
+    "id": "A",
+    "text": "https://contoso-ai.openai.azure.com/openai/v1"
+   },
+   {
+    "id": "B",
+    "text": "https://contoso-ai.cognitiveservices.azure.com/"
+   },
+   {
+    "id": "C",
+    "text": "https://ai.azure.com/.default"
+   },
+   {
+    "id": "D",
+    "text": "https://contoso-ai.services.ai.azure.com/api/projects/sales-assistant"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "The project endpoint, shown on the project's Overview page in the Foundry portal, has the format https://<resource-name>.services.ai.azure.com/api/projects/<project-name>, and it's what AIProjectClient expects. The .openai.azure.com/openai/v1 URL is the Azure OpenAI endpoint used with the OpenAI SDK, and cognitiveservices.azure.com is the Foundry Tools endpoint. https://ai.azure.com/.default is a token scope, not an endpoint.",
+  "source": {
+   "path": "Develop generative AI apps in Azure",
+   "module": "Develop a generative AI chat app with Microsoft Foundry",
+   "unit": "Choose an endpoint and SDK",
+   "url": "https://learn.microsoft.com/en-us/training/modules/foundry-sdk/03-microsoft-foundry-sdk"
+  }
+ },
+ {
+  "id": 204,
+  "topic": "genai-agentic",
+  "type": "hotspot",
+  "question": "Complete the Python code that connects to a Foundry project and generates a response from a gpt-5-mini deployment.\n\nfrom azure.identity import DefaultAzureCredential\nfrom azure.ai.projects import AIProjectClient\n\nproject = AIProjectClient(\n    endpoint=project_endpoint,\n    credential=[B1],\n)\nopenai = project.[B2]\nresponse = openai.[B3](\n    model=\"gpt-5-mini\",\n    input=\"What is the size of France in square miles?\",\n)\nprint(response.[B4])",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1",
+    "options": [
+     {
+      "id": "a",
+      "text": "AzureKeyCredential(api_key)"
+     },
+     {
+      "id": "b",
+      "text": "DefaultAzureCredential()"
+     },
+     {
+      "id": "c",
+      "text": "get_bearer_token_provider(DefaultAzureCredential(), \"https://ai.azure.com/.default\")"
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2",
+    "options": [
+     {
+      "id": "a",
+      "text": "connections.get(\"openai\")"
+     },
+     {
+      "id": "b",
+      "text": "agents"
+     },
+     {
+      "id": "c",
+      "text": "get_openai_client()"
+     }
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3",
+    "options": [
+     {
+      "id": "a",
+      "text": "responses.create"
+     },
+     {
+      "id": "b",
+      "text": "chat.completions.create"
+     },
+     {
+      "id": "c",
+      "text": "completions.create"
+     }
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B4",
+    "prompt": "B4",
+    "options": [
+     {
+      "id": "a",
+      "text": "choices[0].message.content"
+     },
+     {
+      "id": "b",
+      "text": "output_text"
+     },
+     {
+      "id": "c",
+      "text": "content[0].text"
+     }
+    ],
+    "correct": "b"
+   }
+  ],
+  "explanation": "The Foundry SDK sample creates AIProjectClient with the project endpoint and DefaultAzureCredential(), then calls get_openai_client() to get an OpenAI-compatible client. That client calls responses.create with model and input, and the generated text is in response.output_text. A bearer token provider is what you pass as api_key to the plain OpenAI client, and chat.completions.create takes messages rather than input and returns text in choices[0].message.content.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Develop",
+   "unit": "Microsoft Foundry SDKs and endpoints",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/sdk-overview"
+  }
+ },
+ {
+  "id": 205,
+  "topic": "genai-agentic",
+  "type": "mc_multi",
+  "question": "A developer runs a Python app locally that creates AIProjectClient with DefaultAzureCredential. The call fails with \"DefaultAzureCredential failed to retrieve a token\". Which TWO actions should the developer take?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Add api_version=\"2024-10-21\" to the AIProjectClient constructor"
+   },
+   {
+    "id": "B",
+    "text": "Sign in with az login and confirm the intended subscription and tenant with az account show"
+   },
+   {
+    "id": "C",
+    "text": "Change the endpoint to https://<resource-name>.openai.azure.com/openai/v1"
+   },
+   {
+    "id": "D",
+    "text": "Confirm that the signed-in identity has at least the Foundry User role on the Foundry project"
+   }
+  ],
+  "correct": [
+   "B",
+   "D"
+  ],
+  "explanation": "The SDK overview's troubleshooting section says to fix this error by checking that the Azure CLI is authenticated (az account show, and az login if needed) and that the identity has at least the Foundry User role on the project. An api-version setting or a different endpoint doesn't help, because the failure happens while getting an Entra ID token, before any request reaches the service.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Develop",
+   "unit": "Microsoft Foundry SDKs and endpoints",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/sdk-overview"
+  }
+ },
+ {
+  "id": 206,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "A developer has the Foundry User role on a Foundry project and uses existing connections from code. The developer now needs to add a new Foundry IQ (Azure AI Search) connection to that project. Following least privilege, which role should be assigned on the project?",
+  "options": [
+   {
+    "id": "A",
+    "text": "No change; Foundry User already allows adding connections"
+   },
+   {
+    "id": "B",
+    "text": "Foundry Project Manager"
+   },
+   {
+    "id": "C",
+    "text": "Foundry Account Owner on the Foundry resource"
+   },
+   {
+    "id": "D",
+    "text": "Owner on the subscription"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The connections article says that adding a connection to a project requires Foundry Project Manager, Foundry Account Owner, Foundry Owner or Azure Contributor (or higher), because these roles include the connections/write permission. The Foundry User role can use connections in a project but can't add them. Foundry Project Manager on the project is the narrowest of these roles, while Foundry Account Owner is meant for account-level resources.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Manage projects",
+   "unit": "Add a new connection to your project",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/connections-add"
+  }
+ },
+ {
+  "id": 207,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You need to call the Responses API in your Foundry project directly over REST, using a Microsoft Entra ID token you got with az account get-access-token --scope https://ai.azure.com/.default. Which request should you send?",
+  "options": [
+   {
+    "id": "A",
+    "text": "POST https://<resource>.openai.azure.com/api/projects/<project>/responses with an api-key header"
+   },
+   {
+    "id": "B",
+    "text": "POST https://<resource>.services.ai.azure.com/api/projects/<project>/openai/v1/responses with an Authorization: Bearer header"
+   },
+   {
+    "id": "C",
+    "text": "POST https://<resource>.services.ai.azure.com/anthropic/v1/messages with an Authorization: Bearer header"
+   },
+   {
+    "id": "D",
+    "text": "POST https://<resource>.services.ai.azure.com/api/projects/<project>/chat/completions?api-version=2024-10-21 with an api-key header"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The Foundry SDK quickstart's REST sample sends POST to the project endpoint plus /openai/v1/responses, with an Authorization: Bearer header carrying the token from az account get-access-token --scope https://ai.azure.com/.default (the token expires after 60-90 minutes). The openai.azure.com host is the Azure OpenAI endpoint, not the project endpoint. The /anthropic/v1/messages path is the Anthropic Messages API for Claude models.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Quickstarts",
+   "unit": "Quickstart: Get started with Microsoft Foundry SDK",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code"
+  }
+ },
+ {
+  "id": 208,
+  "topic": "genai-agentic",
+  "type": "sequence",
+  "question": "You need to connect an existing Foundry IQ (Azure AI Search) service to your Foundry project in the new Foundry portal so that your RAG app can use it. Arrange the steps in the correct order.",
+  "items": [
+   {
+    "id": "S1",
+    "text": "Select Add connection, and then select Foundry IQ from the list of services"
+   },
+   {
+    "id": "S2",
+    "text": "Confirm that the new connection appears in the connected resources list"
+   },
+   {
+    "id": "S3",
+    "text": "Sign in to Microsoft Foundry with the New Foundry toggle on, and select Manage"
+   },
+   {
+    "id": "S4",
+    "text": "Browse for and select your search service, choose the authentication type, and select Add connection"
+   },
+   {
+    "id": "S5",
+    "text": "Select Project details, and then select the Connected resources tab"
+   }
+  ],
+  "correct_order": [
+   "S3",
+   "S5",
+   "S1",
+   "S4",
+   "S2"
+  ],
+  "explanation": "The connections article lists these portal steps: select Manage, then Project details, then the Connected resources tab, then Add connection and the service type. You then browse for the existing resource (it must already exist to be listed), choose the authentication method, add the connection and confirm it appears in the list. Some connection types can only be created in code, for example with a Bicep template.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Manage projects",
+   "unit": "Add a new connection to your project",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/connections-add"
+  }
+ },
+ {
+  "id": 209,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "Your app uses AIProjectClient.get_openai_client() against the Foundry project endpoint for chat with the Responses API. You now also need to generate vectors with a text-embedding-3-small deployment, but embedding requests sent through the project endpoint fail. What should you do?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Pass api_version=\"2024-10-21\" to get_openai_client() and retry"
+   },
+   {
+    "id": "B",
+    "text": "Create an OpenAI client whose base_url is https://<resource-name>.openai.azure.com/openai/v1/ and call the embeddings API on it"
+   },
+   {
+    "id": "C",
+    "text": "Redeploy the embedding model with the Global Batch deployment type"
+   },
+   {
+    "id": "D",
+    "text": "Call the embedding model through the /anthropic endpoint of the resource"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The SDK overview says to use the OpenAI SDK endpoint (/openai/v1) to generate embeddings, because the project endpoint used by the Foundry SDK doesn't currently route embedding requests. You can use both SDKs in the same app: the Foundry SDK for project features and chat, and the OpenAI SDK for embeddings. Changing the API version or deployment type doesn't change how the project endpoint routes requests.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Develop",
+   "unit": "Microsoft Foundry SDKs and endpoints",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/sdk-overview"
+  }
+ },
+ {
+  "id": 210,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You deployed claude-sonnet-4-6 in your Foundry resource and want to call it from Python with Microsoft Entra ID authentication. Which approach matches the Foundry guidance?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Create an OpenAI client with base_url https://<resource>.openai.azure.com/openai/v1/ and call responses.create"
+   },
+   {
+    "id": "B",
+    "text": "Create an AnthropicFoundry client with base_url https://<resource>.services.ai.azure.com/anthropic and call messages.create"
+   },
+   {
+    "id": "C",
+    "text": "Call AIProjectClient.get_openai_client() and use chat.completions.create"
+   },
+   {
+    "id": "D",
+    "text": "Create an AzureOpenAI client with api_version and call chat.completions.create"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The SDK overview says Anthropic Claude models use a separate /anthropic endpoint and the Anthropic Messages API, not the OpenAI-compatible endpoint. The Python sample creates AnthropicFoundry with an Entra ID token provider and base_url https://<resource>.services.ai.azure.com/anthropic, then calls client.messages.create. The OpenAI and AzureOpenAI clients target the OpenAI-compatible surfaces, which aren't used for Claude.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Develop",
+   "unit": "Microsoft Foundry SDKs and endpoints",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/sdk-overview"
+  }
+ },
+ {
+  "id": 211,
+  "topic": "genai-agentic",
+  "type": "mc_multi",
+  "question": "Your app uses the Foundry SDK. Which THREE operations should you perform with the AIProjectClient project client itself, rather than with the OpenAI-compatible client that it returns?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Retrieve resource connections defined in the project"
+   },
+   {
+    "id": "B",
+    "text": "Generate a streamed response with stream=True"
+   },
+   {
+    "id": "C",
+    "text": "Enable tracing for the application"
+   },
+   {
+    "id": "D",
+    "text": "Manage datasets and indexes"
+   },
+   {
+    "id": "E",
+    "text": "Chain conversation turns with previous_response_id"
+   }
+  ],
+  "correct": [
+   "A",
+   "C",
+   "D"
+  ],
+  "explanation": "The project client is for Foundry-native operations that have no OpenAI equivalent: retrieving connections, accessing project configuration, enabling tracing, and managing datasets and indexes. Generating responses, including streaming and chaining with previous_response_id, goes through the OpenAI-compatible client from get_openai_client(). Most apps use both clients together.",
+  "source": {
+   "path": "Develop generative AI apps in Azure",
+   "module": "Develop a generative AI chat app with Microsoft Foundry",
+   "unit": "Choose an endpoint and SDK",
+   "url": "https://learn.microsoft.com/en-us/training/modules/foundry-sdk/03-microsoft-foundry-sdk"
+  }
+ },
+ {
+  "id": 212,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "A team builds a LangChain solution that calls many different targets. In the Foundry project they want a connection that securely stores keys together with related properties such as targets and versions, and they will manage authentication themselves. Which connection type should they create?",
+  "options": [
+   {
+    "id": "A",
+    "text": "API key"
+   },
+   {
+    "id": "B",
+    "text": "Azure Key Vault"
+   },
+   {
+    "id": "C",
+    "text": "Custom key"
+   },
+   {
+    "id": "D",
+    "text": "Serverless Model"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The connections article describes Custom key connections as securely storing keys along with related properties such as targets and versions, useful when there are many targets, with LangChain as a common example; you manage authentication for them. API key connections handle authentication to one specified target at a time. An Azure Key Vault connection replaces the managed Key Vault where Foundry stores connection secrets, and only one is allowed per Foundry resource.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Manage projects",
+   "unit": "Add a new connection to your project",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/connections-add"
+  }
+ },
+ {
+  "id": 213,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "A team has an existing LangGraph application written in Python and wants it to use Foundry models and tools in the current (new) Foundry experience. Which package should they add?",
+  "options": [
+   {
+    "id": "A",
+    "text": "langchain-azure-ai[v1]"
+   },
+   {
+    "id": "B",
+    "text": "azure-ai-projects==1.0.0"
+   },
+   {
+    "id": "C",
+    "text": "Azure.AI.Extensions.OpenAI"
+   },
+   {
+    "id": "D",
+    "text": "langchain-azure-ai"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "The SDK overview says the LangChain Azure SDKs integrate LangGraph, LangChain and Deep Agents apps with Foundry, and that you use langchain-azure-ai for Foundry models and tools (langchain-azure-ai[hosting] to run a LangGraph agent as a hosted agent). The [v1] extra is for the Foundry classic Agent Service and Azure AI Inference integrations, and azure-ai-projects 1.0.0 targets Foundry classic. Azure.AI.Extensions.OpenAI is a .NET package.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Develop",
+   "unit": "Microsoft Foundry SDKs and endpoints",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/sdk-overview"
+  }
+ },
+ {
+  "id": 214,
+  "topic": "genai-agentic",
+  "type": "hotspot",
+  "question": "You are planning the SDKs for several generative AI workloads in Microsoft Foundry. Select the SDK that best fits each requirement.",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1: Move existing OpenAI-based inference code with minimal changes and the lowest latency",
+    "options": [
+     {
+      "id": "a",
+      "text": "Foundry SDK"
+     },
+     {
+      "id": "b",
+      "text": "OpenAI SDK"
+     },
+     {
+      "id": "c",
+      "text": "Agent Framework"
+     },
+     {
+      "id": "d",
+      "text": "Foundry Tools SDKs"
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2: Run cloud evaluations and use Foundry Agent Service through the single project endpoint",
+    "options": [
+     {
+      "id": "a",
+      "text": "Foundry SDK"
+     },
+     {
+      "id": "b",
+      "text": "OpenAI SDK"
+     },
+     {
+      "id": "c",
+      "text": "Agent Framework"
+     },
+     {
+      "id": "d",
+      "text": "Foundry Tools SDKs"
+     }
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3: Orchestrate several agents in Python and later package them as a Foundry hosted agent",
+    "options": [
+     {
+      "id": "a",
+      "text": "Foundry SDK"
+     },
+     {
+      "id": "b",
+      "text": "OpenAI SDK"
+     },
+     {
+      "id": "c",
+      "text": "Agent Framework"
+     },
+     {
+      "id": "d",
+      "text": "Foundry Tools SDKs"
+     }
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B4",
+    "prompt": "B4: Transcribe call-center audio with the prebuilt Speech service",
+    "options": [
+     {
+      "id": "a",
+      "text": "Foundry SDK"
+     },
+     {
+      "id": "b",
+      "text": "OpenAI SDK"
+     },
+     {
+      "id": "c",
+      "text": "Agent Framework"
+     },
+     {
+      "id": "d",
+      "text": "Foundry Tools SDKs"
+     }
+    ],
+    "correct": "d"
+   }
+  ],
+  "explanation": "The SDK overview recommends the OpenAI SDK for maximum OpenAI compatibility or lowest latency, the Foundry SDK for apps that use agents, evaluations or other Foundry-specific features, and Agent Framework for multi-agent systems and hosted agents. Prebuilt services such as Speech, Vision and Content Safety use the Foundry Tools SDKs and their own endpoints. The OpenAI SDK doesn't provide Foundry features such as agents or evaluations.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Develop",
+   "unit": "Microsoft Foundry SDKs and endpoints",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/sdk-overview"
+  }
+ },
+ {
+  "id": 215,
+  "topic": "genai-agentic",
+  "type": "sequence",
+  "question": "Your app exposes a get_order_status function to a model through the Responses API. Arrange the steps of the function-calling flow in the correct order.",
+  "items": [
+   {
+    "id": "S1",
+    "text": "Your application sends a function_call_output item that contains the result"
+   },
+   {
+    "id": "S2",
+    "text": "The model evaluates the prompt and decides whether a function call is needed"
+   },
+   {
+    "id": "S3",
+    "text": "The model returns a final response that uses the function output"
+   },
+   {
+    "id": "S4",
+    "text": "Provide the function definition in the tools array of responses.create"
+   },
+   {
+    "id": "S5",
+    "text": "Your application runs the matching function in its own code"
+   },
+   {
+    "id": "S6",
+    "text": "The response contains a function_call item with the function name and call metadata"
+   }
+  ],
+  "correct_order": [
+   "S4",
+   "S2",
+   "S6",
+   "S5",
+   "S1",
+   "S3"
+  ],
+  "explanation": "The function tool unit describes this flow: you define tools, the model evaluates the prompt, emits a function call, your app runs the logic, you return a function_call_output item, and the model completes the answer. The model never runs your business logic itself; it only requests the call, and your application must run it and return the result.",
+  "source": {
+   "path": "Develop generative AI apps in Azure",
+   "module": "Develop generative AI apps that use tools",
+   "unit": "Use the function tool",
+   "url": "https://learn.microsoft.com/en-us/training/modules/use-generative-ai-tools/06-function"
+  }
+ },
+ {
+  "id": 216,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "The first responses.create call returns a function_call item. Your code runs the function and builds tool_outputs, a list of function_call_output items with matching call_id values. You want the model to finish the answer while the service supplies the earlier conversation context. Which call should you make?",
+  "options": [
+   {
+    "id": "A",
+    "text": "client.responses.retrieve(response.id, input=tool_outputs)"
+   },
+   {
+    "id": "B",
+    "text": "client.chat.completions.create(model=\"MODEL_NAME\", messages=tool_outputs)"
+   },
+   {
+    "id": "C",
+    "text": "client.responses.create(model=\"MODEL_NAME\", previous_response_id=response.id, input=tool_outputs)"
+   },
+   {
+    "id": "D",
+    "text": "client.responses.create(model=\"MODEL_NAME\", input=tool_outputs, store=False)"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The Responses API how-to completes function calling by calling responses.create with previous_response_id=response.id and input=tool_outputs, so the stored response supplies the earlier context. The retrieve method only fetches an existing response. Sending tool_outputs alone with store=False (and no previous_response_id) gives the model none of the original request.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Azure OpenAI in Foundry Models",
+   "unit": "Use the Azure OpenAI Responses API",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses"
+  }
+ },
+ {
+  "id": 217,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "Users of your app upload CSV files of sales data and ask for summary statistics. The model must calculate exact results by writing and running Python code instead of estimating them. Which tool definition should you include in the Responses API request?",
+  "options": [
+   {
+    "id": "A",
+    "text": "{\"type\": \"file_search\", \"vector_store_ids\": [store_id]}"
+   },
+   {
+    "id": "B",
+    "text": "{\"type\": \"code_interpreter\", \"container\": {\"type\": \"auto\"}}"
+   },
+   {
+    "id": "C",
+    "text": "{\"type\": \"web_search\"}"
+   },
+   {
+    "id": "D",
+    "text": "{\"type\": \"function\", \"name\": \"python\"}"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The code_interpreter tool gives the model a sandboxed Python runtime with libraries such as pandas and numpy, where it can generate and run code to analyze data. The unit shows it defined as {\"type\": \"code_interpreter\", \"container\": {\"type\": \"auto\"}} and suggests calling it the python tool in instructions. file_search retrieves passages from indexed documents but doesn't run calculations, and a function tool would require your own application to run the code.",
+  "source": {
+   "path": "Develop generative AI apps in Azure",
+   "module": "Develop generative AI apps that use tools",
+   "unit": "Use the code_interpreter tool",
+   "url": "https://learn.microsoft.com/en-us/training/modules/use-generative-ai-tools/03-code-interpreter"
+  }
+ },
+ {
+  "id": 218,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You add a remote MCP server to a Responses API request as a tool of type mcp and keep the default approval behavior. The response output contains an mcp_approval_request item. What should your application do to let the tool call go ahead?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Poll with responses.retrieve until the status changes to completed"
+   },
+   {
+    "id": "B",
+    "text": "Resend the original request with require_approval set to \"always\""
+   },
+   {
+    "id": "C",
+    "text": "Create a new response that includes an mcp_approval_response item for the request"
+   },
+   {
+    "id": "D",
+    "text": "Nothing; the call proceeds automatically after the approval timeout"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "By default the Responses API requires explicit approval before any data is shared with a remote MCP server, and it returns an mcp_approval_request item that you can inspect. To proceed, you create a new response (for example, chained with previous_response_id) that includes an mcp_approval_response item. Polling or waiting doesn't approve the call, and setting require_approval to never is how you skip approvals for trusted servers.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Azure OpenAI in Foundry Models",
+   "unit": "Use the Azure OpenAI Responses API",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses"
+  }
+ },
+ {
+  "id": 219,
+  "topic": "genai-agentic",
+  "type": "mc_multi",
+  "question": "A Deep Research-style workflow sends a request to a reasoning model with background=True because the task can take several minutes. Which TWO statements are correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Background mode requires store=true; stateless requests aren't supported"
+   },
+   {
+    "id": "B",
+    "text": "Background mode is required to use stream=True"
+   },
+   {
+    "id": "C",
+    "text": "The service returns at once with a response ID and a queued status, and you poll with responses.retrieve while the status is queued or in_progress"
+   },
+   {
+    "id": "D",
+    "text": "To cancel a synchronous (non-background) response, call the cancel operation with its response ID"
+   }
+  ],
+  "correct": [
+   "A",
+   "C"
+  ],
+  "explanation": "The Responses API how-to says a background request returns immediately with a response ID and queued status, and you poll with responses.retrieve while the status is queued or in_progress. Its limitations state that background mode requires store=true. Streaming doesn't require background mode, and a synchronous response is canceled by ending the connection, not by calling cancel.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Azure OpenAI in Foundry Models",
+   "unit": "Use the Azure OpenAI Responses API",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses"
+  }
+ },
+ {
+  "id": 220,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "A multistep logistics-planning pipeline uses an o-series reasoning model. A teammate proposes adding \"Take a step-by-step approach\" to every prompt to improve accuracy. What should you tell the teammate?",
+  "options": [
+   {
+    "id": "A",
+    "text": "It's required, because reasoning models only reason when prompted to"
+   },
+   {
+    "id": "B",
+    "text": "Replace it with few-shot examples, because reasoning models ignore instructions"
+   },
+   {
+    "id": "C",
+    "text": "Raise the temperature instead, so that the model explores more reasoning paths"
+   },
+   {
+    "id": "D",
+    "text": "It's unnecessary, because chain-of-thought prompting is a technique for non-reasoning models and reasoning models handle step-by-step logic internally"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "The prompt engineering unit notes that chain-of-thought prompting is a technique for non-reasoning models, and that reasoning models such as o-series models handle step-by-step logic internally. For non-reasoning models, asking for step-by-step reasoning or splitting a task into explicit sub-steps reduces errors on complex tasks. Raising temperature makes output more random and doesn't add reasoning.",
+  "source": {
+   "path": "Develop generative AI apps in Azure",
+   "module": "Optimize generative AI model performance with Microsoft Foundry",
+   "unit": "Optimize model output with prompt engineering",
+   "url": "https://learn.microsoft.com/en-us/training/modules/optimize-generative-ai-model-performance/2-prompt-engineering"
+  }
+ },
+ {
+  "id": 221,
+  "topic": "genai-agentic",
+  "type": "hotspot",
+  "question": "You build an assistant with the Responses API. For each requirement, select the tool type to add to the tools array.",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1: Answer questions about product announcements made this week",
+    "options": [
+     {
+      "id": "a",
+      "text": "code_interpreter"
+     },
+     {
+      "id": "b",
+      "text": "web_search"
+     },
+     {
+      "id": "c",
+      "text": "file_search"
+     },
+     {
+      "id": "d",
+      "text": "function"
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2: Answer employee questions from HR policy PDFs uploaded to a vector store",
+    "options": [
+     {
+      "id": "a",
+      "text": "code_interpreter"
+     },
+     {
+      "id": "b",
+      "text": "web_search"
+     },
+     {
+      "id": "c",
+      "text": "file_search"
+     },
+     {
+      "id": "d",
+      "text": "function"
+     }
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3: Fit a regression to an uploaded CSV file and return the coefficients",
+    "options": [
+     {
+      "id": "a",
+      "text": "code_interpreter"
+     },
+     {
+      "id": "b",
+      "text": "web_search"
+     },
+     {
+      "id": "c",
+      "text": "file_search"
+     },
+     {
+      "id": "d",
+      "text": "function"
+     }
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B4",
+    "prompt": "B4: Create a ticket in the company's internal ticketing API",
+    "options": [
+     {
+      "id": "a",
+      "text": "code_interpreter"
+     },
+     {
+      "id": "b",
+      "text": "web_search"
+     },
+     {
+      "id": "c",
+      "text": "file_search"
+     },
+     {
+      "id": "d",
+      "text": "function"
+     }
+    ],
+    "correct": "d"
+   }
+  ],
+  "explanation": "web_search lets the model find current information on the internet beyond its training data, and file_search searches files uploaded to a vector index to ground answers in specific knowledge. code_interpreter is a Python environment where the model generates and runs code for data analysis. The function tool lets the model call custom functions in your application code, such as an internal API.",
+  "source": {
+   "path": "Develop generative AI apps in Azure",
+   "module": "Develop generative AI apps that use tools",
+   "unit": "What are tools?",
+   "url": "https://learn.microsoft.com/en-us/training/modules/use-generative-ai-tools/02-what-are-tools"
+  }
+ },
+ {
+  "id": 222,
+  "topic": "genai-agentic",
+  "type": "sequence",
+  "question": "You are implementing retrieval augmented generation (RAG) over internal documents in Microsoft Foundry. Arrange the stages in the correct order.",
+  "items": [
+   {
+    "id": "S1",
+    "text": "Create a connection from the Foundry project to the index"
+   },
+   {
+    "id": "S2",
+    "text": "Organize and chunk the private documents into searchable content"
+   },
+   {
+    "id": "S3",
+    "text": "Test and evaluate retrieval quality and check that responses are accurate and properly cited"
+   },
+   {
+    "id": "S4",
+    "text": "Create a Foundry IQ (Azure AI Search) index for the content"
+   },
+   {
+    "id": "S5",
+    "text": "Integrate retrieval with model calls by using the Foundry SDK or REST APIs"
+   }
+  ],
+  "correct_order": [
+   "S2",
+   "S4",
+   "S1",
+   "S5",
+   "S3"
+  ],
+  "explanation": "The Foundry RAG article lists the workflow as: prepare your data (organize and chunk), set up an index, connect the Foundry project to the index or retrieval service, build the RAG application with the Foundry SDK or REST APIs, and then test and evaluate. You can't connect to an index before it exists, and evaluation needs a working application to test.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Retrieval augmented generation",
+   "unit": "Retrieval augmented generation (RAG) and indexes",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation"
+  }
+ },
+ {
+  "id": 223,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "Users of a RAG app search a product index with queries that mix exact part numbers and natural-language descriptions. You want the most accurate retrieval from Azure AI Search for the generative AI app. Which search technique should you use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Keyword search"
+   },
+   {
+    "id": "B",
+    "text": "Vector search"
+   },
+   {
+    "id": "C",
+    "text": "Hybrid search"
+   },
+   {
+    "id": "D",
+    "text": "Semantic search"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The RAG unit explains that keyword search matches exact terms, semantic search matches meaning, and vector search uses embeddings to find similar content. Hybrid search combines keyword, semantic and vector search for the most accurate results and is recommended for generative AI applications. Vector search alone can miss exact identifiers such as part numbers.",
+  "source": {
+   "path": "Develop generative AI apps in Azure",
+   "module": "Optimize generative AI model performance with Microsoft Foundry",
+   "unit": "Ground your model with Retrieval Augmented Generation",
+   "url": "https://learn.microsoft.com/en-us/training/modules/optimize-generative-ai-model-performance/3-retrieval-augmented-generation"
+  }
+ },
+ {
+  "id": 224,
+  "topic": "genai-agentic",
+  "type": "mc_multi",
+  "question": "You want a model to answer questions from expenses_policy.pdf by using the file_search tool in the Responses API. Which TWO actions are required?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Create a vector store and upload the file to it (vector_stores.create and vector_stores.files.upload_and_poll)"
+   },
+   {
+    "id": "B",
+    "text": "Create an Azure AI Search connection in the project and pass its name in the request"
+   },
+   {
+    "id": "C",
+    "text": "Add {\"type\": \"file_search\", \"vector_store_ids\": [vector_store.id]} to the tools array"
+   },
+   {
+    "id": "D",
+    "text": "Set include=[\"file_search_call.results\"] on the request"
+   }
+  ],
+  "correct": [
+   "A",
+   "C"
+  ],
+  "explanation": "The file_search unit's flow is: prepare files by uploading them to a vector store, then send a request that includes file_search in the tools array with the vector store IDs. include=[\"file_search_call.results\"] is optional; the unit recommends it during development to see matched results for troubleshooting. No separate Azure AI Search connection is needed for file_search.",
+  "source": {
+   "path": "Develop generative AI apps in Azure",
+   "module": "Develop generative AI apps that use tools",
+   "unit": "Use the file_search tool",
+   "url": "https://learn.microsoft.com/en-us/training/modules/use-generative-ai-tools/05-file-search"
+  }
+ },
+ {
+  "id": 225,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "Your classic RAG app sends one query per user message to a single index. Users ask complex, multi-part questions with follow-ups, and answers often miss parts of the question. Which approach addresses this?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Agentic retrieval, which uses a model and the conversation history to split the input into focused subqueries that run in parallel"
+   },
+   {
+    "id": "B",
+    "text": "Raise top_k on the single vector query so that more chunks are returned"
+   },
+   {
+    "id": "C",
+    "text": "Fine-tune the chat model on example questions and answers"
+   },
+   {
+    "id": "D",
+    "text": "Move the chat deployment to Global Provisioned to reduce latency"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "The Foundry RAG article describes agentic retrieval as using a model to break complex inputs into multiple focused subqueries, run them in parallel, and return structured grounding data. Its query planning uses conversation history, so follow-ups keep earlier context, and it includes semantic ranking. Fine-tuning changes behavior or style rather than adding retrieval coverage, and a deployment type doesn't change how retrieval queries are planned.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Retrieval augmented generation",
+   "unit": "Retrieval augmented generation (RAG) and indexes",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation"
+  }
+ },
+ {
+  "id": 226,
+  "topic": "genai-agentic",
+  "type": "mc_multi",
+  "question": "Testing shows that your RAG index often returns irrelevant passages, so answers are incomplete. Which TWO areas does the Foundry guidance tell you to review?",
+  "options": [
+   {
+    "id": "A",
+    "text": "The data chunking strategy"
+   },
+   {
+    "id": "B",
+    "text": "The model's temperature setting"
+   },
+   {
+    "id": "C",
+    "text": "The embedding model quality and search configuration (keyword, semantic or hybrid)"
+   },
+   {
+    "id": "D",
+    "text": "The deployment type of the chat model"
+   }
+  ],
+  "correct": [
+   "A",
+   "C"
+  ],
+  "explanation": "The Foundry RAG article's troubleshooting section says that for poor retrieval quality you should review the data chunking strategy, the embedding model quality and the search configuration (keyword vs. semantic vs. hybrid). Temperature and deployment type affect generation randomness and hosting, not which passages the index returns. The article also notes that grounded answers can still be incomplete if retrieval returns irrelevant passages.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Retrieval augmented generation",
+   "unit": "Retrieval augmented generation (RAG) and indexes",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation"
+  }
+ },
+ {
+  "id": 227,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "A travel agency's assistant must quote hotel prices and availability that change daily, and answers must use current data without retraining. Which optimization strategy should you use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Supervised fine-tuning on last month's booking conversations"
+   },
+   {
+    "id": "B",
+    "text": "Retrieval augmented generation (RAG) with Azure AI Search"
+   },
+   {
+    "id": "C",
+    "text": "Few-shot examples in the system message"
+   },
+   {
+    "id": "D",
+    "text": "Direct Preference Optimization (DPO)"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The comparison unit says RAG is best for factual accuracy, domain-specific knowledge and frequently changing data, because it retrieves current data at query time without retraining. Fine-tuning techniques such as SFT and DPO are best for consistent style, format and behavior, and a fine-tuned model might need retraining when data changes. Prompt engineering can't give the model information it wasn't trained on.",
+  "source": {
+   "path": "Develop generative AI apps in Azure",
+   "module": "Optimize generative AI model performance with Microsoft Foundry",
+   "unit": "Compare and combine optimization strategies",
+   "url": "https://learn.microsoft.com/en-us/training/modules/optimize-generative-ai-model-performance/5-compare-combine-strategies"
+  }
+ },
+ {
+  "id": 228,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "Your RAG app compares the embedding of a user's question with document embeddings by using cosine similarity. Which result shows the closest semantic match?",
+  "options": [
+   {
+    "id": "A",
+    "text": "A cosine similarity close to 0"
+   },
+   {
+    "id": "B",
+    "text": "The largest angle between the two vectors"
+   },
+   {
+    "id": "C",
+    "text": "The highest count of exact keyword matches"
+   },
+   {
+    "id": "D",
+    "text": "A cosine similarity close to 1"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "Embeddings are vectors of floating-point numbers that capture meaning, so sentences with similar meanings have vectors close together even when they use different words. Cosine similarity measures closeness from the angle between vectors, and a value near 1 means the vectors are very similar. A larger angle means less similarity, and keyword counts don't measure semantic similarity.",
+  "source": {
+   "path": "Develop generative AI apps in Azure",
+   "module": "Optimize generative AI model performance with Microsoft Foundry",
+   "unit": "Ground your model with Retrieval Augmented Generation",
+   "url": "https://learn.microsoft.com/en-us/training/modules/optimize-generative-ai-model-performance/3-retrieval-augmented-generation"
+  }
+ },
+ {
+  "id": 229,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You need to detect whether answers from your RAG app contain claims that aren't supported by the retrieved context. You have queries, retrieved context and responses, but no ground-truth answers. Which built-in evaluator should you use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Response Completeness"
+   },
+   {
+    "id": "B",
+    "text": "Document Retrieval"
+   },
+   {
+    "id": "C",
+    "text": "Groundedness"
+   },
+   {
+    "id": "D",
+    "text": "Fluency"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The Groundedness evaluator measures how well the response aligns with the given context without fabricating content, which is the precision side of a RAG answer. Response Completeness covers the recall side and requires ground_truth, and Document Retrieval requires labeled relevance judgments. Fluency measures readability, not factual support.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Evaluation",
+   "unit": "Retrieval-Augmented Generation (RAG) evaluators",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators"
+  }
+ },
+ {
+  "id": 230,
+  "topic": "genai-agentic",
+  "type": "hotspot",
+  "question": "You configure data_mapping for RAG evaluators in a Foundry cloud evaluation. Select the required inputs for each evaluator.",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1: Relevance",
+    "options": [
+     {
+      "id": "a",
+      "text": "query, response"
+     },
+     {
+      "id": "b",
+      "text": "query, context"
+     },
+     {
+      "id": "c",
+      "text": "ground_truth, response"
+     },
+     {
+      "id": "d",
+      "text": "retrieval_ground_truth, retrieved_documents"
+     }
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2: Retrieval",
+    "options": [
+     {
+      "id": "a",
+      "text": "query, response"
+     },
+     {
+      "id": "b",
+      "text": "query, context"
+     },
+     {
+      "id": "c",
+      "text": "ground_truth, response"
+     },
+     {
+      "id": "d",
+      "text": "retrieval_ground_truth, retrieved_documents"
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3: Response Completeness",
+    "options": [
+     {
+      "id": "a",
+      "text": "query, response"
+     },
+     {
+      "id": "b",
+      "text": "query, context"
+     },
+     {
+      "id": "c",
+      "text": "ground_truth, response"
+     },
+     {
+      "id": "d",
+      "text": "retrieval_ground_truth, retrieved_documents"
+     }
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B4",
+    "prompt": "B4: Document Retrieval",
+    "options": [
+     {
+      "id": "a",
+      "text": "query, response"
+     },
+     {
+      "id": "b",
+      "text": "query, context"
+     },
+     {
+      "id": "c",
+      "text": "ground_truth, response"
+     },
+     {
+      "id": "d",
+      "text": "retrieval_ground_truth, retrieved_documents"
+     }
+    ],
+    "correct": "d"
+   }
+  ],
+  "explanation": "The RAG evaluators reference lists the required inputs: Relevance needs query and response, Retrieval needs query and context, Response Completeness needs ground_truth and response, and Document Retrieval needs retrieval_ground_truth and retrieved_documents. Relevance, Retrieval and Response Completeness also need a deployment_name for the LLM judge, while Document Retrieval doesn't use a judge model.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Evaluation",
+   "unit": "Retrieval-Augmented Generation (RAG) evaluators",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators"
+  }
+ },
+ {
+  "id": 231,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You need a strict groundedness check for a RAG app that returns a binary pass/fail result and doesn't require you to deploy a GPT model as the judge. Which evaluator should you use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Groundedness with deployment_name set to a gpt-5-mini deployment"
+   },
+   {
+    "id": "B",
+    "text": "Relevance"
+   },
+   {
+    "id": "C",
+    "text": "Groundedness Pro (preview)"
+   },
+   {
+    "id": "D",
+    "text": "Retrieval"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "Groundedness Pro uses the Azure AI Content Safety service to detect whether the response is strictly consistent with the context, returns a true/false result, and has no required parameters, so no model deployment is needed. The standard Groundedness evaluator uses your own GPT deployment as the LLM judge and scores on a 1-5 scale. Relevance and Retrieval also need a judge deployment and don't measure groundedness.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Evaluation",
+   "unit": "Retrieval-Augmented Generation (RAG) evaluators",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators"
+  }
+ },
+ {
+  "id": 232,
+  "topic": "genai-agentic",
+  "type": "sequence",
+  "question": "You need to run a cloud evaluation of a query-response dataset by using the Foundry SDK for Python. Arrange the steps in the correct order.",
+  "items": [
+   {
+    "id": "S1",
+    "text": "Create the evaluation with the evaluation client"
+   },
+   {
+    "id": "S2",
+    "text": "Retrieve the scored results"
+   },
+   {
+    "id": "S3",
+    "text": "Set AZURE_AI_PROJECT_ENDPOINT and AZURE_AI_MODEL_DEPLOYMENT_NAME"
+   },
+   {
+    "id": "S4",
+    "text": "Define the data shape and the evaluators (testing criteria) that score it"
+   },
+   {
+    "id": "S5",
+    "text": "Start a run and poll until it completes"
+   },
+   {
+    "id": "S6",
+    "text": "Create AIProjectClient with DefaultAzureCredential and call get_openai_client()"
+   }
+  ],
+  "correct_order": [
+   "S3",
+   "S6",
+   "S4",
+   "S1",
+   "S5",
+   "S2"
+  ],
+  "explanation": "The cloud evaluation article first sets the shared environment variables (the project endpoint and the deployment used by AI-assisted evaluators), then creates the project client and gets the OpenAI client used by the evaluation API. The evaluation workflow then has three steps: define the data shape and evaluators, create the evaluation, and start a run, polling until it completes and retrieving the scored results. Results are stored in the Foundry project.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Observability",
+   "unit": "Introduction to cloud evaluation with Microsoft Foundry SDK",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/cloud-evaluation"
+  }
+ },
+ {
+  "id": 233,
+  "topic": "genai-agentic",
+  "type": "mc_multi",
+  "question": "You add builtin.coherence and builtin.fluency to an evaluation of a summarization app. Which TWO statements are correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Both evaluators measure the factual correctness of the response"
+   },
+   {
+    "id": "B",
+    "text": "Fluency requires only the response (or a messages array) plus a judge deployment_name"
+   },
+   {
+    "id": "C",
+    "text": "Coherence requires a ground_truth field"
+   },
+   {
+    "id": "D",
+    "text": "Both return a 1-5 score with a default pass threshold of 3"
+   }
+  ],
+  "correct": [
+   "B",
+   "D"
+  ],
+  "explanation": "The general purpose evaluators article says coherence and fluency measure writing quality independent of factual correctness. builtin.fluency needs only response (or messages), while builtin.coherence needs query and response (or messages); both need a deployment_name for the LLM judge. Both return scores on a 1-5 Likert scale, and scores at or above the default threshold of 3 pass.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Evaluation",
+   "unit": "General purpose evaluators",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/general-purpose-evaluators"
+  }
+ },
+ {
+  "id": 234,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You evaluate a summarization model against human-written reference summaries without an evaluator model. Covering the key points matters more than avoiding extra words. Which NLP metric fits best?",
+  "options": [
+   {
+    "id": "A",
+    "text": "BLEU"
+   },
+   {
+    "id": "B",
+    "text": "ROUGE"
+   },
+   {
+    "id": "C",
+    "text": "GLEU"
+   },
+   {
+    "id": "D",
+    "text": "METEOR"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "ROUGE (Recall-Oriented Understudy for Gisting Evaluation) emphasizes recall over precision, so it suits summarization, where covering key points matters more than avoiding extra words. BLEU compares n-grams and is commonly used for machine translation, GLEU is a sentence-level BLEU variant, and METEOR extends BLEU with synonyms and stemming. All of these metrics need ground-truth reference text.",
+  "source": {
+   "path": "Develop generative AI apps in Azure",
+   "module": "Select, deploy, and evaluate Microsoft Foundry models",
+   "unit": "Evaluate model performance",
+   "url": "https://learn.microsoft.com/en-us/training/modules/model-catalog-evaluate/5-evaluate-performance"
+  }
+ },
+ {
+  "id": 235,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You want to compare RAG retrieval settings, such as top_k, chunk size and vector vs. semantic search, and choose the combination that retrieves the best documents. You have human-labeled query relevance judgments for a test set. Which evaluator should you use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Document Retrieval"
+   },
+   {
+    "id": "B",
+    "text": "Retrieval"
+   },
+   {
+    "id": "C",
+    "text": "Groundedness"
+   },
+   {
+    "id": "D",
+    "text": "Relevance"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "The Document Retrieval evaluator compares retrieved documents against ground-truth relevance labels and returns search quality metrics such as Fidelity, NDCG, XDCG, Max Relevance and Holes. The article recommends it for a parameter sweep across search algorithms, top_k and chunk sizes. The Retrieval evaluator uses an LLM judge when you don't have ground truth, and Groundedness and Relevance evaluate the final response, not the retrieval step.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Evaluation",
+   "unit": "Retrieval-Augmented Generation (RAG) evaluators",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators"
+  }
+ }
+]

@@ -2,7 +2,23 @@
   "plan-and-manage": {
     "path": "Develop generative AI apps in Azure",
     "path_url": "https://learn.microsoft.com/en-us/training/paths/create-custom-copilots-ai-studio/",
-    "modules": [],
+    "modules": [
+      {
+        "module": "Select, deploy, and evaluate Microsoft Foundry models",
+        "base": "https://learn.microsoft.com/en-us/training/modules/model-catalog-evaluate/",
+        "units": [
+          "2-explore-model-catalog",
+          "3-select-models-benchmarks"
+        ]
+      },
+      {
+        "module": "Plan and prepare to develop AI solutions on Azure",
+        "base": "https://learn.microsoft.com/en-us/training/modules/prepare-azure-ai-development/",
+        "units": [
+          "3-azure-ai-services"
+        ]
+      }
+    ],
     "docs": [
       "https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview",
       "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/content-filter-prompt-shields",
@@ -24,7 +40,162 @@
       "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/how-to-monitor-agents-dashboard",
       "https://learn.microsoft.com/en-us/training/modules/responsible-ai-studio/5-mitigate-harms",
       "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/add-human-in-the-loop",
-      "https://learn.microsoft.com/en-us/agent-framework/agents/tools/tool-approval"
+      "https://learn.microsoft.com/en-us/agent-framework/agents/tools/tool-approval",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/capability-hosts",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/development-lifecycle",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/standard-agent-setup",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/toolbox-overview",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-foundry-iq",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-memory",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/foundry-iq-connect",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-your-own-resources",
+      "https://learn.microsoft.com/en-us/azure/foundry/concepts/architecture",
+      "https://learn.microsoft.com/en-us/azure/foundry/concepts/deployments-overview",
+      "https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview",
+      "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types",
+      "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/create-model-deployments",
+      "https://learn.microsoft.com/en-us/azure/foundry/how-to/evaluation-github-action",
+      "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput",
+      "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry",
+      "https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-overview",
+      "https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-overview",
+      "https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview",
+      "https://learn.microsoft.com/en-us/azure/ai-services/disable-local-auth",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/virtual-networks",
+      "https://learn.microsoft.com/en-us/azure/foundry/concepts/cost-controls",
+      "https://learn.microsoft.com/en-us/azure/foundry/concepts/encryption-keys-portal",
+      "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+      "https://learn.microsoft.com/en-us/azure/foundry/concepts/manage-costs",
+      "https://learn.microsoft.com/en-us/azure/foundry/concepts/observability",
+      "https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry",
+      "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/configure-entra-id",
+      "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/monitor-models",
+      "https://learn.microsoft.com/en-us/azure/foundry/how-to/configure-private-link",
+      "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/quota",
+      "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/spillover-traffic-management",
+      "https://learn.microsoft.com/en-us/azure/foundry/openai/monitor-openai-reference",
+      "https://learn.microsoft.com/en-us/azure/search/cognitive-search-common-errors-warnings",
+      "https://learn.microsoft.com/en-us/azure/search/cognitive-search-debug-session",
+      "https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking",
+      "https://learn.microsoft.com/en-us/azure/search/monitor-azure-cognitive-search",
+      "https://learn.microsoft.com/en-us/azure/search/search-how-to-managed-identities",
+      "https://learn.microsoft.com/en-us/azure/search/search-monitor-indexers",
+      "https://learn.microsoft.com/en-us/azure/search/search-performance-analysis",
+      "https://learn.microsoft.com/en-us/azure/search/search-security-enable-roles"
+    ]
+  },
+  "genai-agentic": {
+    "path": "Develop generative AI apps in Azure; Develop AI agents on Azure",
+    "path_url": "https://learn.microsoft.com/en-us/training/",
+    "modules": [
+      {
+        "module": "Select, deploy, and evaluate Microsoft Foundry models",
+        "base": "https://learn.microsoft.com/en-us/training/modules/model-catalog-evaluate/",
+        "units": [
+          "2-explore-model-catalog",
+          "4-deploy-models",
+          "5-evaluate-performance"
+        ]
+      },
+      {
+        "module": "Develop a generative AI chat app with Microsoft Foundry",
+        "base": "https://learn.microsoft.com/en-us/training/modules/foundry-sdk/",
+        "units": [
+          "03-microsoft-foundry-sdk"
+        ]
+      },
+      {
+        "module": "Develop generative AI apps that use tools",
+        "base": "https://learn.microsoft.com/en-us/training/modules/use-generative-ai-tools/",
+        "units": [
+          "02-what-are-tools",
+          "03-code-interpreter",
+          "05-file-search",
+          "06-function"
+        ]
+      },
+      {
+        "module": "Optimize generative AI model performance with Microsoft Foundry",
+        "base": "https://learn.microsoft.com/en-us/training/modules/optimize-generative-ai-model-performance/",
+        "units": [
+          "2-prompt-engineering",
+          "3-retrieval-augmented-generation",
+          "5-compare-combine-strategies",
+          "4-fine-tune-model"
+        ]
+      },
+      {
+        "module": "Develop an AI agent with Microsoft Agent Framework",
+        "base": "https://learn.microsoft.com/en-us/training/modules/develop-ai-agent-with-semantic-kernel/",
+        "units": [
+          "2-understand-semantic-kernel-agents",
+          "4-add-plugins-to-agent"
+        ]
+      },
+      {
+        "module": "Integrate custom tools into your agent",
+        "base": "https://learn.microsoft.com/en-us/training/modules/build-agent-with-custom-tools/",
+        "units": [
+          "4-how-use-custom-tools"
+        ]
+      },
+      {
+        "module": "Orchestrate a multi-agent solution using the Microsoft Agent Framework",
+        "base": "https://learn.microsoft.com/en-us/training/modules/orchestrate-semantic-kernel-multi-agent-solution/",
+        "units": [
+          "3-understand-agent-orchestration",
+          "4-use-concurrent-orchestration",
+          "6-use-group-chat-orchestration",
+          "8-use-magentic-orchestration"
+        ]
+      }
+    ],
+    "docs": [
+      "https://learn.microsoft.com/en-us/azure/foundry/concepts/deployments-overview",
+      "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/general-purpose-evaluators",
+      "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+      "https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation",
+      "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types",
+      "https://learn.microsoft.com/en-us/azure/foundry/how-to/connections-add",
+      "https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/sdk-overview",
+      "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/cloud-evaluation",
+      "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/codex",
+      "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses",
+      "https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code",
+      "https://learn.microsoft.com/en-us/agent-framework/agents/conversations/context-providers",
+      "https://learn.microsoft.com/en-us/agent-framework/agents/evaluation",
+      "https://learn.microsoft.com/en-us/agent-framework/agents/middleware/",
+      "https://learn.microsoft.com/en-us/agent-framework/agents/observability",
+      "https://learn.microsoft.com/en-us/agent-framework/workflows/checkpoints",
+      "https://learn.microsoft.com/en-us/agent-framework/workflows/human-in-the-loop",
+      "https://learn.microsoft.com/en-us/agent-framework/workflows/observability",
+      "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/integrations/agent-framework",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/runtime-components",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/tool-best-practice",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/toolbox-overview",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-memory",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/workflow",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/memory-usage",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/agent-to-agent",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/ai-search",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/file-search",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/function-calling",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/openapi",
+      "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/cloud-evaluation-deployed-interactions",
+      "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/troubleshooting",
+      "https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/edges",
+      "https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/executors",
+      "https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/",
+      "https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/concurrent",
+      "https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/group-chat",
+      "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns",
+      "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/advanced-prompt-engineering",
+      "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router",
+      "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering",
+      "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/latency",
+      "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning",
+      "https://learn.microsoft.com/en-us/azure/foundry/openai/monitor-openai-reference",
+      "https://learn.microsoft.com/en-us/azure/foundry/reference/rest/chat-create-chat-completion"
     ]
   },
   "computer-vision": {

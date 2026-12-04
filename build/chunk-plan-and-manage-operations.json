@@ -1,0 +1,1723 @@
+[
+ {
+  "id": 356,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "Your subscription has a quota of 240,000 tokens per minute (TPM) for GPT-4o Standard deployments in East US. You need to create three GPT-4o deployments for different applications, spread across two Azure OpenAI resources in East US. Which statement describes what the quota allows?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Each resource can contain only one GPT-4o deployment, and each deployment can be assigned up to 240,000 TPM"
+   },
+   {
+    "id": "B",
+    "text": "You can create deployments in both resources as long as the TPM assigned to all GPT-4o deployments in East US adds up to no more than 240,000"
+   },
+   {
+    "id": "C",
+    "text": "Each resource receives its own 240,000 TPM quota, so the two resources together can assign up to 480,000 TPM"
+   },
+   {
+    "id": "D",
+    "text": "240,000 TPM is a per-deployment ceiling, so you can create any number of deployments of 240,000 TPM each"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "Quota is assigned to the subscription on a per-region, per-model, per-deployment-type basis in TPM, and every deployment you create reduces the remaining quota for that model by the TPM you assign. The quota article's example states that 240,000 TPM for GPT-4o in East US can be split into any number of deployments in one or multiple resources as long as the total stays within 240,000 TPM. The old one-deployment-per-model-per-resource restriction was removed, and quota is not multiplied per resource.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Azure OpenAI in Foundry Models",
+   "unit": "Manage Azure OpenAI in Microsoft Foundry Models quota",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/quota"
+  }
+ },
+ {
+  "id": 357,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "A Standard deployment is assigned capacity that gives it a 600 requests-per-minute (RPM) limit. A batch job sends about 300 requests in the first five seconds of every minute and then waits. Total requests per minute stay below 600, but many requests receive HTTP 429 responses. What should you do?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Lower max_tokens on each request so that fewer tokens are reserved against the TPM limit"
+   },
+   {
+    "id": "B",
+    "text": "Request a quota increase, because 429 responses below the per-minute limit always indicate insufficient quota"
+   },
+   {
+    "id": "C",
+    "text": "Spread the requests evenly across the minute, because the RPM limit is evaluated over short windows of typically 1 or 10 seconds"
+   },
+   {
+    "id": "D",
+    "text": "Switch the client to the legacy Cognitive Services Ratelimit metric to see the true limit"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The quota article explains that the RPM limit expects requests to be evenly distributed over a minute. Azure OpenAI evaluates incoming requests over a small period, typically 1 or 10 seconds, so a 600-RPM deployment is throttled if it receives more than 10 requests in a 1-second window. Requesting more quota does not fix a burst pattern, and max_tokens does not matter because rate limits count actual input and generated tokens rather than the configured output maximum.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Azure OpenAI in Foundry Models",
+   "unit": "Manage Azure OpenAI in Microsoft Foundry Models quota",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/quota"
+  }
+ },
+ {
+  "id": 358,
+  "topic": "plan-and-manage",
+  "type": "hotspot",
+  "question": "Your Python client calls a Standard deployment of Azure OpenAI in Foundry Models and occasionally receives HTTP 429 responses. Complete the statements about the response headers you should use.\n\nWhen a 429 response is returned, wait for the number of milliseconds in the [B1] header before retrying.\nTo throttle proactively before a 429 occurs, monitor the [B2] header on successful responses.\nTo detect a temporary rate limit adjustment on the shared Standard pool, compare the [B3] header with the TPM you configured for the deployment.",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1: wait time on a 429",
+    "options": [
+     {
+      "id": "a",
+      "text": "x-ratelimit-reset-requests"
+     },
+     {
+      "id": "b",
+      "text": "retry-after-ms"
+     },
+     {
+      "id": "c",
+      "text": "x-ms-spillover-error"
+     },
+     {
+      "id": "d",
+      "text": "x-ratelimit-remaining-tokens"
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2: proactive throttling",
+    "options": [
+     {
+      "id": "a",
+      "text": "x-ratelimit-limit-requests"
+     },
+     {
+      "id": "b",
+      "text": "x-ms-deployment-name"
+     },
+     {
+      "id": "c",
+      "text": "x-ratelimit-remaining-tokens"
+     },
+     {
+      "id": "d",
+      "text": "retry-after-ms"
+     }
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3: detect temporary adjustment",
+    "options": [
+     {
+      "id": "a",
+      "text": "x-ratelimit-limit-tokens"
+     },
+     {
+      "id": "b",
+      "text": "x-ratelimit-reset-tokens"
+     },
+     {
+      "id": "c",
+      "text": "x-ms-region"
+     },
+     {
+      "id": "d",
+      "text": "x-ratelimit-remaining-requests"
+     }
+    ],
+    "correct": "a"
+   }
+  ],
+  "explanation": "The quota article lists retry-after-ms as the header included in 429 responses with the recommended wait time in milliseconds. It recommends monitoring x-ratelimit-remaining-requests and x-ratelimit-remaining-tokens to detect that you are approaching limits. During a temporary rate limit adjustment the configured quota is unchanged, but x-ratelimit-limit-tokens in the response is lower than the deployment's configured TPM, so comparing the two reveals the condition. The reset headers only report time until the limit resets.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Azure OpenAI in Foundry Models",
+   "unit": "Manage Azure OpenAI in Microsoft Foundry Models quota",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/quota"
+  }
+ },
+ {
+  "id": 359,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "You replace the built-in retry behaviour of the openai Python SDK with a tenacity decorator that uses wait_random_exponential and stop_after_attempt(6) and retries only on openai.RateLimitError. During load tests you see far more requests reaching the AzureOpenAI endpoint than expected. What should you change?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Increase stop_after_attempt so that tenacity can absorb the extra SDK retries"
+   },
+   {
+    "id": "B",
+    "text": "Retry on every exception type instead of only openai.RateLimitError"
+   },
+   {
+    "id": "C",
+    "text": "Remove the jitter from the wait so that all clients retry at the same moment"
+   },
+   {
+    "id": "D",
+    "text": "Create the AzureOpenAI client with max_retries=0 so that the SDK's built-in retry is disabled"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "The openai SDK (v1.0+) retries 429 and transient errors automatically with exponential backoff, two retries by default. The quota article warns that when you use a custom retry library you must set max_retries=0 on the client; otherwise each tenacity attempt can itself trigger up to two more SDK retries. Removing jitter is the opposite of the guidance, which adds random jitter so that clients don't retry at the same instant.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Azure OpenAI in Foundry Models",
+   "unit": "Manage Azure OpenAI in Microsoft Foundry Models quota",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/quota"
+  }
+ },
+ {
+  "id": 360,
+  "topic": "plan-and-manage",
+  "type": "mc_multi",
+  "question": "A Global Provisioned deployment of gpt-4.1 has spillover enabled to a Global Standard deployment of the same model in the same Foundry resource. Which TWO responses from the provisioned deployment cause a request to be sent to the standard deployment? Each correct answer presents a complete solution.",
+  "options": [
+   {
+    "id": "A",
+    "text": "429, because the provisioned throughput units are fully used"
+   },
+   {
+    "id": "B",
+    "text": "401, because the caller's access token has expired"
+   },
+   {
+    "id": "C",
+    "text": "500 or 503, because a server error occurred while processing the request"
+   },
+   {
+    "id": "D",
+    "text": "403, because a network rule on the Foundry resource blocked the caller"
+   }
+  ],
+  "correct": [
+   "A",
+   "C"
+  ],
+  "explanation": "The spillover article lists the non-200 responses that start spillover: a 429 when the PTUs are completely used, a 400 for long-context requests that the provisioned deployment can't serve, and 500 or 503 server errors. Authentication (401) and authorization or network (403) failures are not spillover conditions, because the standard deployment would reject the same caller for the same reason.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Azure OpenAI in Foundry Models",
+   "unit": "Manage traffic with spillover for provisioned deployments",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/spillover-traffic-management"
+  }
+ },
+ {
+  "id": 361,
+  "topic": "plan-and-manage",
+  "type": "hotspot",
+  "question": "You configure spillover for a provisioned deployment named ptu-chat and a standard deployment named std-chat in the same Foundry resource. Complete the statements.\n\nTo spill over every request, set the [B1] deployment property on ptu-chat to std-chat.\nIf the deployment property is set and a request also carries the x-ms-spillover-deployment header, spillover follows [B2].\nA request that was served by std-chat after spilling over contains the [B3] response header.\nIn Azure Monitor metrics, apply splitting on the [B4] dimension of Azure OpenAI Requests to separate spilled-over requests from direct traffic on std-chat.",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1: deployment property",
+    "options": [
+     {
+      "id": "a",
+      "text": "overflowDeploymentName"
+     },
+     {
+      "id": "b",
+      "text": "spilloverDeploymentName"
+     },
+     {
+      "id": "c",
+      "text": "raiPolicyName"
+     },
+     {
+      "id": "d",
+      "text": "fallbackModel"
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2: precedence",
+    "options": [
+     {
+      "id": "a",
+      "text": "the deployment property"
+     },
+     {
+      "id": "b",
+      "text": "the request header"
+     },
+     {
+      "id": "c",
+      "text": "whichever target has more free quota"
+     },
+     {
+      "id": "d",
+      "text": "neither, because the request is rejected with HTTP 400"
+     }
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3: response header",
+    "options": [
+     {
+      "id": "a",
+      "text": "retry-after-ms"
+     },
+     {
+      "id": "b",
+      "text": "x-ratelimit-remaining-requests"
+     },
+     {
+      "id": "c",
+      "text": "x-ms-region"
+     },
+     {
+      "id": "d",
+      "text": "x-ms-spillover-from-deployment"
+     }
+    ],
+    "correct": "d"
+   },
+   {
+    "id": "B4",
+    "prompt": "B4: metric dimension",
+    "options": [
+     {
+      "id": "a",
+      "text": "StreamType"
+     },
+     {
+      "id": "b",
+      "text": "ApiName"
+     },
+     {
+      "id": "c",
+      "text": "IsSpillover"
+     },
+     {
+      "id": "d",
+      "text": "ServiceTierRequest"
+     }
+    ],
+    "correct": "c"
+   }
+  ],
+  "explanation": "The spillover article says to set the spilloverDeploymentName property to a standard deployment in the same resource to spill all requests, or to send the x-ms-spillover-deployment header to control spillover per request. If both are set, the system defaults to the deployment property, so for per-request-only control you leave spilloverDeploymentName unset. The presence of x-ms-spillover-from-deployment, which contains the PTU deployment name, identifies a spillover request. Splitting the Azure OpenAI Requests metric by IsSpillover shows spilled-over requests as IsSpillover = True on the standard deployment.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Azure OpenAI in Foundry Models",
+   "unit": "Manage traffic with spillover for provisioned deployments",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/spillover-traffic-management"
+  }
+ },
+ {
+  "id": 362,
+  "topic": "plan-and-manage",
+  "type": "sequence",
+  "question": "Several Foundry projects in one subscription share GPT-4o Standard quota. One deployment is receiving 429 responses while another deployment of the same model is underused. You decide to move TPM between them in the Foundry portal. Arrange the steps in the correct order.",
+  "items": [
+   {
+    "id": "S4",
+    "text": "Allow up to 15 minutes for the change to propagate, then refresh the Quota page to verify the new allocation"
+   },
+   {
+    "id": "S2",
+    "text": "On the Token per minute tab, select the deployment to open its details pane"
+   },
+   {
+    "id": "S1",
+    "text": "In Microsoft Foundry, select Manage and then select Quota"
+   },
+   {
+    "id": "S3",
+    "text": "In the Affiliated deployments using shared quota section, select the pencil icon in the Actions column and edit the TPM allocations"
+   }
+  ],
+  "correct_order": [
+   "S1",
+   "S2",
+   "S3",
+   "S4"
+  ],
+  "explanation": "The quota article describes the portal flow: select Manage, then Quota, use the Token per minute tab for Standard deployments, select a deployment to open its details pane, and edit allocations with the pencil icon in the Affiliated deployments using shared quota section to free unused quota or increase an allocation. Changes can take up to 15 minutes to propagate. The article's best practices also recommend checking per-deployment TPM allocation, because subscription-level quota that isn't allocated to the deployment receiving traffic still produces 429s.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Azure OpenAI in Foundry Models",
+   "unit": "Manage Azure OpenAI in Microsoft Foundry Models quota",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/quota"
+  }
+ },
+ {
+  "id": 363,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "A platform admin must ensure that the agents in one Foundry project stop sending model requests after they consume 50 million tokens in a calendar month, and that the team receives a warning at 80 percent. Finance already has an Azure Cost Management budget on the subscription. What should the admin configure?",
+  "options": [
+   {
+    "id": "A",
+    "text": "An Azure Cost Management budget on the resource group with an action group at 80 and 100 percent"
+   },
+   {
+    "id": "B",
+    "text": "A Foundry cost control (preview) on the project with a Tokens budget of 50M, a monthly reset period, a Send alert threshold at 80 percent and a Block usage threshold at 100 percent"
+   },
+   {
+    "id": "C",
+    "text": "A lower TPM quota on each model deployment used by the project"
+   },
+   {
+    "id": "D",
+    "text": "An Azure Policy assignment that denies model deployments in the project"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The cost controls article describes a policy with a budget (spending or tokens), a reset period (daily, weekly or monthly) and threshold actions that send an alert or block usage; blocked requests return HTTP 429 with the x-ms-budget-cause: budget_exceeded header. Azure Cost Management budgets only send alerts and can't block requests, and their cost data arrives 8 to 24 hours after usage. Quota caps throughput per minute rather than a monthly total, and Azure Policy blocks deployments, not requests.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Manage costs",
+   "unit": "Cost controls overview (preview)",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/cost-controls"
+  }
+ },
+ {
+  "id": 364,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "A developer has the Foundry User role on a project and can see token counts on the project's Monitor pages, but the project's cost cards show an access message. The developer only needs to see the cost of that project. Which role assignment should you request?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Foundry Project Manager on the project"
+   },
+   {
+    "id": "B",
+    "text": "Foundry Account Owner on the Foundry resource"
+   },
+   {
+    "id": "C",
+    "text": "Cost Management Reader on the resource group that contains the Foundry resource"
+   },
+   {
+    "id": "D",
+    "text": "Monitoring Reader on the Foundry resource"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The Cost and FinOps overview explains that cost comes from Azure Cost Management, which checks access on the resource group or subscription, not on the Foundry resource or project, so no Foundry role shows cost. To see a project's cost you need Cost Management Reader on the resource group that contains the Foundry resource; to also see agent and model deployment costs you need it on the subscription. Monitoring Reader gives usage data such as tokens, which the developer already sees.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Manage costs",
+   "unit": "Cost and FinOps overview",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/manage-costs"
+  }
+ },
+ {
+  "id": 365,
+  "topic": "plan-and-manage",
+  "type": "mc_multi",
+  "question": "Azure Monitor shows that token usage for a Standard deployment is well below its assigned TPM, yet clients still receive HTTP 429 responses. The traffic is spread evenly over each minute. Which TWO explanations are consistent with the quota documentation? Each correct answer presents a complete solution.",
+  "options": [
+   {
+    "id": "A",
+    "text": "Requests rejected with HTTP 400 for input length can still count toward rate limiting even though they don't appear in billed token metrics"
+   },
+   {
+    "id": "B",
+    "text": "The configured maximum output tokens of each request are reserved against the TPM limit even when fewer tokens are generated"
+   },
+   {
+    "id": "C",
+    "text": "The shared Standard pool is under high demand, so the deployment's effective rate limit is temporarily reduced below its configured TPM"
+   },
+   {
+    "id": "D",
+    "text": "Token usage metrics include tokens from failed requests, so they overstate real usage"
+   }
+  ],
+  "correct": [
+   "A",
+   "C"
+  ],
+  "explanation": "The quota article explains that token usage metrics show billed tokens from successfully processed requests, while rate limiting enforces TPM and RPM. Requests rejected for input length (HTTP 400) can still count toward rate limiting, and on the shared Standard pool the system can temporarily lower a deployment's effective rate limit, visible when x-ratelimit-limit-tokens is lower than the configured TPM. Rate limits use actual input and generated tokens, so a higher max output setting doesn't reserve tokens.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Azure OpenAI in Foundry Models",
+   "unit": "Manage Azure OpenAI in Microsoft Foundry Models quota",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/quota"
+  }
+ },
+ {
+  "id": 366,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "A Global Provisioned deployment of Azure OpenAI in Foundry Models starts returning HTTP 429 during business hours. You want an Azure Monitor metric that shows how much of the deployed PTU capacity is consumed, split by ModelDeploymentName. Which metric should you chart?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Blocked Calls (BlockedCalls)"
+   },
+   {
+    "id": "B",
+    "text": "Provisioned-managed Utilization (AzureOpenAIProvisionedManagedUtilization)"
+   },
+   {
+    "id": "C",
+    "text": "Processed Inference Tokens (TokenTransaction)"
+   },
+   {
+    "id": "D",
+    "text": "Provisioned-managed Utilization V2 (AzureOpenAIProvisionedManagedUtilizationV2)"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "The monitoring data reference defines Provisioned-managed Utilization V2 as (PTUs consumed / PTUs deployed) x 100 and states that calls are throttled with 429 when utilization is at or above 100 percent. The original Provisioned-managed Utilization metric is deprecated and replaced by V2. Blocked Calls belongs to the legacy Cognitive Services - HTTP Requests category, which is marked as not for use with Azure OpenAI.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Azure OpenAI in Foundry Models",
+   "unit": "Monitoring data reference for Azure OpenAI",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/monitor-openai-reference"
+  }
+ },
+ {
+  "id": 367,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "An engineer investigates slow non-streaming chat completions by charting the Latency metric from the Cognitive Services - HTTP Requests category for an Azure OpenAI resource. The values don't match what users experience. Which metric should the engineer use to monitor overall response time instead?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Time to Last Byte (AzureOpenAITTLTInMS)"
+   },
+   {
+    "id": "B",
+    "text": "Time to Response (AzureOpenAITimeToResponse)"
+   },
+   {
+    "id": "C",
+    "text": "Tokens per Second (AzureOpenAITokenPerSecond)"
+   },
+   {
+    "id": "D",
+    "text": "Normalized Time to First Byte (AzureOpenAINormalizedTTFTInMS)"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "The monitoring data reference warns that the legacy Latency metric isn't designed for Azure OpenAI workloads and produces misleading results. Its quick-reference table maps overall response time to Time to Last Byte, the time until the last byte of the response is received. Time to Response measures first-token responsiveness for streaming requests, and the reference recommends pairing any latency metric with a token count metric such as Generated Completion Tokens.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Azure OpenAI in Foundry Models",
+   "unit": "Monitoring data reference for Azure OpenAI",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/monitor-openai-reference"
+  }
+ },
+ {
+  "id": 368,
+  "topic": "plan-and-manage",
+  "type": "hotspot",
+  "question": "You build an Azure Monitor workbook for an Azure OpenAI in Foundry Models resource. For each monitoring goal, select the metric to use.",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1: First-token responsiveness of streaming requests",
+    "options": [
+     {
+      "id": "a",
+      "text": "Time to Last Byte"
+     },
+     {
+      "id": "b",
+      "text": "Time to Response"
+     },
+     {
+      "id": "c",
+      "text": "Active Tokens"
+     },
+     {
+      "id": "d",
+      "text": "Azure OpenAI Requests"
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2: Token generation speed during streaming",
+    "options": [
+     {
+      "id": "a",
+      "text": "Time Between Tokens"
+     },
+     {
+      "id": "b",
+      "text": "Processed Prompt Tokens"
+     },
+     {
+      "id": "c",
+      "text": "Prompt Token Cache Match Rate"
+     },
+     {
+      "id": "d",
+      "text": "Time to Response"
+     }
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3: Input token volume",
+    "options": [
+     {
+      "id": "a",
+      "text": "Generated Completion Tokens"
+     },
+     {
+      "id": "b",
+      "text": "Total Token Calls"
+     },
+     {
+      "id": "c",
+      "text": "Processed Prompt Tokens"
+     },
+     {
+      "id": "d",
+      "text": "Data In"
+     }
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B4",
+    "prompt": "B4: Request volume and errors, split by StatusCode",
+    "options": [
+     {
+      "id": "a",
+      "text": "Total Calls"
+     },
+     {
+      "id": "b",
+      "text": "Total Errors"
+     },
+     {
+      "id": "c",
+      "text": "Processed Inference Tokens"
+     },
+     {
+      "id": "d",
+      "text": "Azure OpenAI Requests"
+     }
+    ],
+    "correct": "d"
+   }
+  ],
+  "explanation": "The quick-reference table in the monitoring data reference maps first-token responsiveness to Time to Response, token generation speed to Time Between Tokens, input token volume to Processed Prompt Tokens, and request volume and errors to Azure OpenAI Requests, which can be split by StatusCode and ModelDeploymentName. Total Calls, Total Errors and Data In are legacy Cognitive Services metrics that the reference marks as not for use with Azure OpenAI.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Azure OpenAI in Foundry Models",
+   "unit": "Monitoring data reference for Azure OpenAI",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/monitor-openai-reference"
+  }
+ },
+ {
+  "id": 369,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "Some harm categories on a model deployment's content filter run in annotate mode, so the content is flagged but not blocked. A safety reviewer needs a metric that counts every call detected as harmful, in both block and annotate mode, and can be split by Category and Severity. Which metric should you use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Blocked Volume (RAIRejectedRequests)"
+   },
+   {
+    "id": "B",
+    "text": "Total Volume Sent For Safety Check (RAITotalRequests)"
+   },
+   {
+    "id": "C",
+    "text": "Harmful Volume Detected (RAIHarmfulRequests)"
+   },
+   {
+    "id": "D",
+    "text": "Safety System Event (RAISystemEvent)"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "In the ContentSafety - Risks&Safety category, Harmful Volume Detected counts calls detected as harmful by the content filter in both block and annotate mode, with Category and Severity among its dimensions. Blocked Volume counts only calls rejected by the content filter, so annotate-only detections are missing. Total Volume Sent For Safety Check counts all checked calls, and Safety System Event reports system events split by EventType.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Azure OpenAI in Foundry Models",
+   "unit": "Monitoring data reference for Azure OpenAI",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/monitor-openai-reference"
+  }
+ },
+ {
+  "id": 370,
+  "topic": "plan-and-manage",
+  "type": "mc_multi",
+  "question": "You plan monitoring for model deployments in a Foundry resource. Which TWO statements are correct? Each correct answer presents a complete solution.",
+  "options": [
+   {
+    "id": "A",
+    "text": "You configure a diagnostic setting once at the subscription scope and it applies to every Foundry resource"
+   },
+   {
+    "id": "B",
+    "text": "Resource logs such as RequestResponse aren't collected or stored until you create a diagnostic setting that routes them"
+   },
+   {
+    "id": "C",
+    "text": "The Monitoring Reader role is sufficient to create diagnostic settings on the resource"
+   },
+   {
+    "id": "D",
+    "text": "Platform metrics are collected automatically by Azure Monitor with no configuration"
+   }
+  ],
+  "correct": [
+   "B",
+   "D"
+  ],
+  "explanation": "The monitoring article states that Azure Monitor collects Foundry Models metrics automatically with no configuration, while logs must be routed with a diagnostic setting before you can save or query them. Diagnostic settings are configured per resource (\"Perform this operation on each resource\"). Monitoring Reader is the role for viewing metrics; configuring diagnostic settings needs Monitoring Contributor or equivalent.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Models",
+   "unit": "Monitor model deployments in Microsoft Foundry Models",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/monitor-models"
+  }
+ },
+ {
+  "id": 371,
+  "topic": "plan-and-manage",
+  "type": "sequence",
+  "question": "You need to analyze request/response logs and all platform metrics of a Foundry resource with KQL in Log Analytics. Arrange the actions in the correct order.",
+  "items": [
+   {
+    "id": "S4",
+    "text": "Under Destination details select Send to Log Analytics workspace, choose the workspace and select Save"
+   },
+   {
+    "id": "S2",
+    "text": "Select Add diagnostic setting and enter a name for the setting"
+   },
+   {
+    "id": "S5",
+    "text": "Open Monitoring > Logs on the resource, switch to KQL mode and query the AzureMetrics table"
+   },
+   {
+    "id": "S1",
+    "text": "In the Azure portal, open the Foundry resource and select Monitoring > Diagnostic settings"
+   },
+   {
+    "id": "S3",
+    "text": "Under Logs select RequestResponseLogs, and under Metrics select AllMetrics"
+   }
+  ],
+  "correct_order": [
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5"
+  ],
+  "explanation": "The monitoring article's steps are: open the resource, select Diagnostic settings, select Add diagnostic setting and name it, choose log categories such as RequestResponseLogs and AllMetrics, send to a Log Analytics workspace and save. You then query from Monitoring > Logs in KQL mode, for example AzureMetrics | take 100. Data can take up to 15 minutes to appear after the diagnostic setting is configured.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Models",
+   "unit": "Monitor model deployments in Microsoft Foundry Models",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/monitor-models"
+  }
+ },
+ {
+  "id": 372,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "An agent has been in production for three months. You want to detect whether its quality is drifting over time by running the same curated test dataset against it on a regular cadence and comparing the results. Which post-production capability should you use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Continuous evaluation"
+   },
+   {
+    "id": "B",
+    "text": "Scheduled evaluation"
+   },
+   {
+    "id": "C",
+    "text": "Scheduled red teaming"
+   },
+   {
+    "id": "D",
+    "text": "Distributed tracing"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The observability overview lists the post-production monitoring capabilities: continuous evaluation scores production traffic at a sampled rate, scheduled evaluation runs quality and safety evaluation on test datasets to detect system drift, and scheduled red teaming probes for safety and security vulnerabilities. Because the requirement is a fixed dataset on a cadence to detect drift, scheduled evaluation is the match. Tracing captures execution flow but does not score quality.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Observability",
+   "unit": "Observability in generative AI",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/observability"
+  }
+ },
+ {
+  "id": 373,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "You evaluate a RAG application in Microsoft Foundry. You have the query, the retrieved context and the response for each sample, but no reference answers. You must flag responses that contain claims not supported by the retrieved context. Which evaluator should you use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Groundedness (builtin.groundedness)"
+   },
+   {
+    "id": "B",
+    "text": "Response Completeness (preview)"
+   },
+   {
+    "id": "C",
+    "text": "Document Retrieval (builtin.document_retrieval)"
+   },
+   {
+    "id": "D",
+    "text": "Relevance (builtin.relevance)"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "The RAG evaluators reference describes Groundedness as measuring how well the response aligns with the given context without fabricating content, the precision aspect. Response Completeness covers the recall aspect and requires ground_truth, which you don't have. Document Retrieval needs relevance labels to score retrieval, and Relevance only checks whether the response addresses the query.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Observability",
+   "unit": "Retrieval-Augmented Generation (RAG) evaluators",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators"
+  }
+ },
+ {
+  "id": 374,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "Your compliance team wants a strict groundedness check powered by the Azure AI Content Safety service, without configuring a judge model deployment. Which evaluator meets the requirement, and what does it return?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Groundedness, which returns a score from 1 to 5 compared with a default threshold of 3"
+   },
+   {
+    "id": "B",
+    "text": "Retrieval, which returns Pass or Fail based on the relevance of the context chunks"
+   },
+   {
+    "id": "C",
+    "text": "Groundedness Pro (preview), which takes query, response and context and returns a True or False result"
+   },
+   {
+    "id": "D",
+    "text": "Response Completeness (preview), which compares the response with ground_truth and returns a score from 1 to 5"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The RAG evaluators reference states that Groundedness Pro (preview) uses the Azure AI Content Safety service for a strict groundedness definition, requires query, response and context, needs no deployment_name parameter, and returns a boolean result instead of a numeric score. The standard Groundedness evaluator uses a GPT deployment that you supply as the LLM judge and returns a 1-5 score with a default pass threshold of 3.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Observability",
+   "unit": "Retrieval-Augmented Generation (RAG) evaluators",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators"
+  }
+ },
+ {
+  "id": 375,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "A Foundry resource hosts deployments of an Azure OpenAI model, DeepSeek and Phi. In Azure Monitor metrics explorer you want one set of request and token metrics that covers all three deployments. What should you do?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Use the Azure OpenAI metric category, because it includes every model in the resource"
+   },
+   {
+    "id": "B",
+    "text": "Configure a diagnostic setting, because non-OpenAI models emit no platform metrics"
+   },
+   {
+    "id": "C",
+    "text": "Use the legacy Cognitive Services - HTTP Requests category and split by RatelimitKey"
+   },
+   {
+    "id": "D",
+    "text": "Use the Models metric category, such as Model Requests and Total Tokens, with Resource types set to Foundry Tools in the scope"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "The monitoring article states that the Azure OpenAI metric category contains metrics only for Azure OpenAI models, whereas the Models category contains all models in the resource, including Azure OpenAI, DeepSeek and Phi, and Microsoft recommends switching to it. When you select a resource group or subscription as scope, set Resource types to Foundry Tools. Platform metrics are collected automatically, so no diagnostic setting is needed just to chart them.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Models",
+   "unit": "Monitor model deployments in Microsoft Foundry Models",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/monitor-models"
+  }
+ },
+ {
+  "id": 376,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "You call Get Indexer Status for an Azure AI Search indexer. The response has a top-level status of \"running\" and lastResult.status of \"success\". A colleague concludes that an indexing run is executing right now. Is the colleague correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Yes, because a top-level status of running always means an execution is in progress"
+   },
+   {
+    "id": "B",
+    "text": "No. The top-level status describes the indexer itself and running means it is configured and available; an active execution reports inProgress in lastResult"
+   },
+   {
+    "id": "C",
+    "text": "No. Running means the indexer is disabled until it is reset"
+   },
+   {
+    "id": "D",
+    "text": "Yes, because lastResult always describes the next scheduled execution"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The indexer monitoring article explains that the top-level status describes the indexer, not an individual execution: running means it is set up correctly and available to run, and error indicates an indexer-level problem. The status in lastResult or an executionHistory entry describes a single execution, where an active run reports inProgress and a completed run reports success or transientFailure. Execution history keeps up to the 50 most recent runs, most recent first.",
+  "source": {
+   "path": "Azure AI Search documentation",
+   "module": "Monitor and troubleshoot",
+   "unit": "Monitor indexer status and results",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-monitor-indexers"
+  }
+ },
+ {
+  "id": 377,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "In the Azure portal an indexer run shows the status Success, but its execution details list 12 document-level errors. Which statement explains this?",
+  "options": [
+   {
+    "id": "A",
+    "text": "The portal shows Success for every run that started on schedule"
+   },
+   {
+    "id": "B",
+    "text": "Errors are ignored unless the indexer uses a skillset"
+   },
+   {
+    "id": "C",
+    "text": "Document errors are always reclassified as warnings after the run completes"
+   },
+   {
+    "id": "D",
+    "text": "A run can succeed with document errors as long as the number of errors stays below the indexer's Max failed items setting; above it, indexing stops and the run is Failed"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "The indexer monitoring article states that a run can be successful even if individual documents have errors, if the number of errors is less than the indexer's Max failed items setting, and that Failed means the number of errors exceeded Max failed items and indexing stopped. The errors remain listed per document so that you can fix them and re-upload the documents later.",
+  "source": {
+   "path": "Azure AI Search documentation",
+   "module": "Monitor and troubleshoot",
+   "unit": "Monitor indexer status and results",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-monitor-indexers"
+  }
+ },
+ {
+  "id": 378,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "An indexer on a Basic tier Azure AI Search service indexes long PDF manuals from Blob Storage. Execution history shows the warning \"Truncated extracted text to X characters\" for many documents, and searches don't find content near the end of the manuals. What should you do?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Add a Text Split skill to the skillset so that skill inputs aren't truncated"
+   },
+   {
+    "id": "B",
+    "text": "Increase maxFailedItems so that the warning no longer stops indexing"
+   },
+   {
+    "id": "C",
+    "text": "Break documents with large amounts of text into multiple smaller documents, or move to a tier with a higher extraction limit"
+   },
+   {
+    "id": "D",
+    "text": "Reset the indexer so that change tracking re-reads the full documents"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The indexer errors and warnings reference explains that indexers limit how much text can be extracted from one document depending on the tier (64,000 characters on Basic, 4 million on Standard), and truncated text isn't indexed. The documented fix is to break documents with large amounts of text into smaller documents. The Split skill is the fix for the different warning \"Skill input was truncated\", which happens after extraction; warnings don't count toward maxFailedItems.",
+  "source": {
+   "path": "Azure AI Search documentation",
+   "module": "Monitor and troubleshoot",
+   "unit": "Indexer errors and warnings",
+   "url": "https://learn.microsoft.com/en-us/azure/search/cognitive-search-common-errors-warnings"
+  }
+ },
+ {
+  "id": 379,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "Your production Azure AI Search service reaches its data sources through shared private links. A skill in the skillset produces empty output, and you want to use Debug Sessions to inspect skill inputs and outputs. What should you do?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Start a debug session on the production service; Debug Sessions automatically use the shared private links"
+   },
+   {
+    "id": "B",
+    "text": "Create a separate test search service without private connectivity, run the debug session there against synthetic documents with the same structure, then apply the validated skillset back to production"
+   },
+   {
+    "id": "C",
+    "text": "Assign a user-assigned managed identity to the search service and start the debug session with it"
+   },
+   {
+    "id": "D",
+    "text": "Run the indexer with maxFailedItems set to -1 and read the enriched document from the index"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The Debug Sessions article lists shared private links as unsupported, so a debug session can't access resources that the production service reaches through private endpoints. The documented workaround is a separate test service without private connectivity, using synthetic documents that match the production structure, and then restoring production field names and applying the skillset to production. User-assigned managed identity isn't supported for the debug session connection to Azure Storage for custom skills either.",
+  "source": {
+   "path": "Azure AI Search documentation",
+   "module": "Monitor and troubleshoot",
+   "unit": "Debug Sessions concepts",
+   "url": "https://learn.microsoft.com/en-us/azure/search/cognitive-search-debug-session"
+  }
+ },
+ {
+  "id": 380,
+  "topic": "plan-and-manage",
+  "type": "sequence",
+  "question": "You use Debug Sessions in the Azure portal to fix a skill that produces wrong output in an Azure AI Search enrichment pipeline. Arrange the steps in the order they occur.",
+  "items": [
+   {
+    "id": "S5",
+    "text": "Commit the changes to overwrite the published skillset"
+   },
+   {
+    "id": "S3",
+    "text": "Inspect the skill's iterations, inputs and outputs in the Skill details pane and the Enriched Data Structure pane"
+   },
+   {
+    "id": "S1",
+    "text": "Start the session and provide an Azure Storage account connection for the session data"
+   },
+   {
+    "id": "S4",
+    "text": "Edit the skill settings in the session and run the skill again to validate the fix"
+   },
+   {
+    "id": "S2",
+    "text": "The search service creates a copy of the skillset, indexer and a data source with a single document, and saves the session state to a blob container prefixed ms-az-cognitive-search-debugsession"
+   }
+  ],
+  "correct_order": [
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5"
+  ],
+  "explanation": "The Debug Sessions article explains that when you start a session, the service copies the skillset, indexer and a single-document data source and saves session state in a new container with the ms-az-cognitive-search-debugsession prefix in the storage account you provide. You inspect the cached enriched document and skill details, edit and re-run skills, and changes stay cached in the session until you commit them, which overwrites the production skillset.",
+  "source": {
+   "path": "Azure AI Search documentation",
+   "module": "Monitor and troubleshoot",
+   "unit": "Debug Sessions concepts",
+   "url": "https://learn.microsoft.com/en-us/azure/search/cognitive-search-debug-session"
+  }
+ },
+ {
+  "id": 381,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "A Kusto query over AzureDiagnostics for an Azure AI Search service shows a large share of Query.Search operations returning HTTP 503 during peak hours. No indexers run during those hours. Which change most directly addresses the problem?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Add replicas to the service"
+   },
+   {
+    "id": "B",
+    "text": "Raise maxFailedItems on the indexers"
+   },
+   {
+    "id": "C",
+    "text": "Add partitions to the service"
+   },
+   {
+    "id": "D",
+    "text": "Lower the top parameter in the search requests to 10"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "The performance analysis article explains that a throttled API call returns HTTP 503 when the service is at capacity, and that the simple fix is more resources: typically replicas for query-based throttling and partitions for indexing-based throttling. Because the 503s are on queries and no indexing is running, replicas are the right lever. A 207 response during indexing is the indexing-side signal that some items failed because the service is near capacity.",
+  "source": {
+   "path": "Azure AI Search documentation",
+   "module": "Monitor and troubleshoot",
+   "unit": "Analyze performance",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-performance-analysis"
+  }
+ },
+ {
+  "id": 382,
+  "topic": "plan-and-manage",
+  "type": "mc_multi",
+  "question": "You configure Azure Monitor alerts for an Azure AI Search service that backs a RAG chatbot. You must be notified when queries start being dropped and when query response time exceeds a threshold. Which TWO metric alerts should you create? Each correct answer presents part of the solution.",
+  "options": [
+   {
+    "id": "A",
+    "text": "Throttled search queries percentage"
+   },
+   {
+    "id": "B",
+    "text": "Document processed count"
+   },
+   {
+    "id": "C",
+    "text": "Skill execution invocation count"
+   },
+   {
+    "id": "D",
+    "text": "Search Latency"
+   }
+  ],
+  "correct": [
+   "A",
+   "D"
+  ],
+  "explanation": "The Azure AI Search monitoring article lists Search Latency (average query response time above a threshold) and Throttled search queries percentage (dropped queries at or above a threshold) as the most commonly used alert rules. Document processed count and Skill execution invocation count track indexer progress and skillset activity, not query health.",
+  "source": {
+   "path": "Azure AI Search documentation",
+   "module": "Monitor and troubleshoot",
+   "unit": "Monitor your Azure AI Search service",
+   "url": "https://learn.microsoft.com/en-us/azure/search/monitor-azure-cognitive-search"
+  }
+ },
+ {
+  "id": 383,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "You have human relevance labels (qrels) for 200 queries over your Azure AI Search index. You want to compare top_k values, chunk sizes, and vector versus semantic retrieval and pick the configuration with the best retrieval quality. Which evaluator should you use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "builtin.retrieval with query and context mapped from your dataset"
+   },
+   {
+    "id": "B",
+    "text": "builtin.document_retrieval with retrieval_ground_truth and retrieved_documents, which returns metrics such as NDCG, XDCG, Fidelity and holes"
+   },
+   {
+    "id": "C",
+    "text": "builtin.groundedness with response and context"
+   },
+   {
+    "id": "D",
+    "text": "builtin.relevance with query and response"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The RAG evaluators reference describes Document Retrieval as the most precise way to measure retrieval quality when you have query relevance labels. It compares retrieved_documents with retrieval_ground_truth and returns Fidelity, NDCG, XDCG, max relevance and holes, which you use in a parameter sweep over search algorithms, top_k and chunk sizes. The Retrieval evaluator uses an LLM judge for scenarios without ground truth, so it can't use your labels.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Observability",
+   "unit": "Retrieval-Augmented Generation (RAG) evaluators",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators"
+  }
+ },
+ {
+  "id": 384,
+  "topic": "plan-and-manage",
+  "type": "hotspot",
+  "question": "You analyze relevance of hybrid queries (full-text plus vector) with semantic ranking in Azure AI Search. Complete the statements.\n\nThe results of the parallel queries are merged with [B1].\nThe semantic ranker's score is reported in [B2].\nTo see the subscores behind a document's score, add the [B3] parameter to the Search Documents request.",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1: merge algorithm",
+    "options": [
+     {
+      "id": "a",
+      "text": "BM25"
+     },
+     {
+      "id": "b",
+      "text": "Reciprocal Rank Fusion (RRF)"
+     },
+     {
+      "id": "c",
+      "text": "HNSW"
+     },
+     {
+      "id": "d",
+      "text": "Scoring profiles"
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2: semantic score field and range",
+    "options": [
+     {
+      "id": "a",
+      "text": "@search.score, from 0 to 1"
+     },
+     {
+      "id": "b",
+      "text": "@search.rerankerScore, from 0 to 100"
+     },
+     {
+      "id": "c",
+      "text": "@search.rerankerScore, from 0.00 to 4.00"
+     },
+     {
+      "id": "d",
+      "text": "@search.score, with no upper limit"
+     }
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3: request parameter",
+    "options": [
+     {
+      "id": "a",
+      "text": "explain"
+     },
+     {
+      "id": "b",
+      "text": "trace"
+     },
+     {
+      "id": "c",
+      "text": "scoringStatistics"
+     },
+     {
+      "id": "d",
+      "text": "debug"
+     }
+    ],
+    "correct": "d"
+   }
+  ],
+  "explanation": "The hybrid scoring article explains that RRF merges results whenever two or more queries run in parallel, summing reciprocal rank scores of 1/(rank + k) with k around 60. Semantic ranking happens after RRF and its score is reported separately as @search.rerankerScore in the range 0.00 to 4.00. Adding a debug parameter set to vector, semantic or all returns subscores, which helps you choose vector weights or minimum thresholds.",
+  "source": {
+   "path": "Azure AI Search documentation",
+   "module": "Relevance",
+   "unit": "Hybrid search scoring (RRF)",
+   "url": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking"
+  }
+ },
+ {
+  "id": 385,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "A Foundry agent uses an Azure AI Search index that an indexer fills from a Blob Storage account reachable only through a private endpoint. The indexer reports no clear errors, but the index stays empty. What should you change?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Set the indexer's executionEnvironment parameter to \"Private\" so that it runs in an environment that can traverse private endpoints"
+   },
+   {
+    "id": "B",
+    "text": "Disable API keys on the search service"
+   },
+   {
+    "id": "C",
+    "text": "Increase the partition count of the search service"
+   },
+   {
+    "id": "D",
+    "text": "Assign the Search Index Data Reader role to the agent's project managed identity"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "The Foundry network isolation article states that when indexer ingestion must traverse private endpoints you set the indexer executionEnvironment to \"Private\". Otherwise the indexer defaults to multitenant execution, which can't traverse private endpoints and results in silent indexing failures and an empty index. Read access for the agent's identity matters at query time, not for filling the index.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Security",
+   "unit": "How to configure network isolation for Microsoft Foundry",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/configure-private-link"
+  }
+ },
+ {
+  "id": 386,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "You update a Python app to call a Foundry Models deployment keylessly:\n\ntoken_provider = get_bearer_token_provider(\n    DefaultAzureCredential(), \"<scope>\")\nclient = OpenAI(base_url=\"https://<resource>.openai.azure.com/openai/v1/\", api_key=token_provider)\n\nWhich value should replace <scope>?",
+  "options": [
+   {
+    "id": "A",
+    "text": "https://management.azure.com/.default"
+   },
+   {
+    "id": "B",
+    "text": "https://ai.azure.com/.default"
+   },
+   {
+    "id": "C",
+    "text": "https://search.azure.com/.default"
+   },
+   {
+    "id": "D",
+    "text": "https://vault.azure.net/.default"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The keyless authentication article shows get_bearer_token_provider(DefaultAzureCredential(), \"https://ai.azure.com/.default\") and states that tokens must be issued with scope https://ai.azure.com/.default. A token with another audience fails with 401 Unauthorized (\"audience is incorrect\"). The management.azure.com scope is for Azure Resource Manager calls such as the Usages API, not inference.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Models",
+   "unit": "Configure keyless authentication with Microsoft Entra ID",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/configure-entra-id"
+  }
+ },
+ {
+  "id": 387,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "A developer who is Owner of the subscription calls a DeepSeek-V3 deployment in a Foundry resource with Microsoft Entra ID and receives \"401 Principal does not have access to API/Operation\". What should you do?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Assign the Contributor role on the resource group that contains the Foundry resource"
+   },
+   {
+    "id": "B",
+    "text": "Assign the Cognitive Services User role to the developer at the scope of the Foundry resource and wait a few minutes before retrying"
+   },
+   {
+    "id": "C",
+    "text": "Assign the Cognitive Services OpenAI User role on the Foundry resource"
+   },
+   {
+    "id": "D",
+    "text": "Regenerate Key1 and Key2 so that the developer's token is refreshed"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The keyless authentication article explains that administration access doesn't grant developer access: Owner and Contributor don't provide inference access through Microsoft Entra ID. For this error it says to assign Cognitive Services User to the principal on the Foundry resource and wait at least 5 minutes for propagation. It also notes that Cognitive Services OpenAI User grants access only to OpenAI models, so it doesn't cover a DeepSeek deployment.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Models",
+   "unit": "Configure keyless authentication with Microsoft Entra ID",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/configure-entra-id"
+  }
+ },
+ {
+  "id": 388,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "Your app runs on Azure Container Apps with a system-assigned managed identity that has the required role on the Foundry resource. The code currently authenticates with DefaultAzureCredential. Following the keyless authentication best practices for production, what should you change?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Use a deterministic credential such as ManagedIdentityCredential, or a pared-down ChainedTokenCredential"
+   },
+   {
+    "id": "B",
+    "text": "Replace DefaultAzureCredential with AzureCliCredential"
+   },
+   {
+    "id": "C",
+    "text": "Store the resource key in an environment variable as a fallback for DefaultAzureCredential"
+   },
+   {
+    "id": "D",
+    "text": "Keep DefaultAzureCredential and add the Owner role to the managed identity"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "The article describes DefaultAzureCredential as an ordered sequence of credential mechanisms that is convenient across environments, but recommends moving to a deterministic credential in production, such as ManagedIdentityCredential or a ChainedTokenCredential with an allowlist of credentials for each environment. Adding a key fallback defeats keyless authentication, and Owner doesn't grant inference access.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Models",
+   "unit": "Configure keyless authentication with Microsoft Entra ID",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/configure-entra-id"
+  }
+ },
+ {
+  "id": 389,
+  "topic": "plan-and-manage",
+  "type": "mc_multi",
+  "question": "Your security team requires that Foundry resources reject API-key authentication. Which THREE actions disable local (key) authentication? Each correct answer presents a complete solution.",
+  "options": [
+   {
+    "id": "A",
+    "text": "Assign the Azure Policy \"Azure AI Services resources should have key access disabled (disable local authentication)\" at the subscription or resource group"
+   },
+   {
+    "id": "B",
+    "text": "Set the disableLocalAuth property to true in the Bicep or ARM template for the resource"
+   },
+   {
+    "id": "C",
+    "text": "Regenerate Key1 and Key2 on the Keys and Endpoint page"
+   },
+   {
+    "id": "D",
+    "text": "Run Set-AzCognitiveServicesAccount with -DisableLocalAuth $true for the resource"
+   }
+  ],
+  "correct": [
+   "A",
+   "B",
+   "D"
+  ],
+  "explanation": "The Foundry Tools article lists the Azure Policy assignment, the disableLocalAuth property in Bicep/ARM, and Set-AzCognitiveServicesAccount -DisableLocalAuth $true as the ways to disable local authentication. Regenerating the keys only revokes the keys that people already hold; key authentication stays enabled with the new keys. The article also notes that the change can take minutes to hours to propagate, so verify with the old key that you get HTTP 401.",
+  "source": {
+   "path": "Foundry Tools documentation",
+   "module": "Security",
+   "unit": "Disable local authentication in Foundry Tools",
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/disable-local-auth"
+  }
+ },
+ {
+  "id": 390,
+  "topic": "plan-and-manage",
+  "type": "mc_multi",
+  "question": "A lead developer is assigned the Foundry Project Manager role (formerly Azure AI Project Manager) at the Foundry resource scope. Which TWO actions can the lead developer perform? Each correct answer presents a complete solution.",
+  "options": [
+   {
+    "id": "A",
+    "text": "Create new Foundry accounts"
+   },
+   {
+    "id": "B",
+    "text": "Publish agents"
+   },
+   {
+    "id": "C",
+    "text": "Assign the Foundry User role to other users"
+   },
+   {
+    "id": "D",
+    "text": "Deploy and manage models on the Foundry resource"
+   }
+  ],
+  "correct": [
+   "B",
+   "C"
+  ],
+  "explanation": "The RBAC article's permission table shows that Foundry Project Manager can build in projects, publish agents (it is the minimum role for publishing) and complete role assignments limited to the Foundry User role. It can't create Foundry accounts or manage models; those need Foundry Account Owner, Foundry Owner or the Azure Owner and Contributor roles.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Security",
+   "unit": "Role-based access control for Microsoft Foundry",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry"
+  }
+ },
+ {
+  "id": 391,
+  "topic": "plan-and-manage",
+  "type": "hotspot",
+  "question": "You deploy Foundry Agent Service with the Standard setup and private networking, bringing your own virtual network. Complete the statements.\n\nThe agent subnet must be delegated to [B1].\nThe agent subnet must be at least [B2].\nThe private endpoint for the Azure AI Search resource uses the private DNS zone [B3].\nThe [B4] must be deployed in the same region as the virtual network.",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1: subnet delegation",
+    "options": [
+     {
+      "id": "a",
+      "text": "Microsoft.CognitiveServices/accounts"
+     },
+     {
+      "id": "b",
+      "text": "Microsoft.Web/serverFarms"
+     },
+     {
+      "id": "c",
+      "text": "Microsoft.App/environments"
+     },
+     {
+      "id": "d",
+      "text": "Microsoft.ContainerInstance/containerGroups"
+     }
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2: minimum subnet size",
+    "options": [
+     {
+      "id": "a",
+      "text": "/29"
+     },
+     {
+      "id": "b",
+      "text": "/27"
+     },
+     {
+      "id": "c",
+      "text": "/28"
+     },
+     {
+      "id": "d",
+      "text": "/30"
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3: private DNS zone",
+    "options": [
+     {
+      "id": "a",
+      "text": "privatelink.search.windows.net"
+     },
+     {
+      "id": "b",
+      "text": "privatelink.cognitiveservices.azure.com"
+     },
+     {
+      "id": "c",
+      "text": "privatelink.documents.azure.com"
+     },
+     {
+      "id": "d",
+      "text": "privatelink.blob.core.windows.net"
+     }
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B4",
+    "prompt": "B4: same-region requirement",
+    "options": [
+     {
+      "id": "a",
+      "text": "Azure Cosmos DB account"
+     },
+     {
+      "id": "b",
+      "text": "Azure Storage account"
+     },
+     {
+      "id": "c",
+      "text": "Azure AI Search service"
+     },
+     {
+      "id": "d",
+      "text": "Foundry resource"
+     }
+    ],
+    "correct": "d"
+   }
+  ],
+  "explanation": "The private networking article requires the agent subnet to be delegated to Microsoft.App/environments and to be /27 or larger (/24 or larger is suggested for production). Its DNS table maps the Azure AI Search searchService subresource to privatelink.search.windows.net, while privatelink.documents.azure.com is for Cosmos DB and privatelink.blob.core.windows.net for Blob Storage. The Foundry resource must be in the same region as the virtual network; Cosmos DB, Azure AI Search and Storage can be in other regions.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service",
+   "unit": "Set up private networking for Foundry Agent Service",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/virtual-networks"
+  }
+ },
+ {
+  "id": 392,
+  "topic": "plan-and-manage",
+  "type": "sequence",
+  "question": "You must encrypt a new Foundry resource with a customer-managed key in Azure Key Vault (Azure RBAC permission model), using the resource's system-assigned managed identity. Arrange the steps in the correct order.",
+  "items": [
+   {
+    "id": "S2",
+    "text": "Create the Foundry resource with a SystemAssigned identity and without the encryption property"
+   },
+   {
+    "id": "S4",
+    "text": "Update the resource's encryption property with keySource set to Microsoft.KeyVault and the key vault URI and key name"
+   },
+   {
+    "id": "S1",
+    "text": "In a key vault in the same region with soft delete and purge protection enabled, generate an RSA key of at least 2048 bits"
+   },
+   {
+    "id": "S5",
+    "text": "Run az cognitiveservices account show --query properties.encryption to verify the configuration"
+   },
+   {
+    "id": "S3",
+    "text": "Assign the Key Vault Crypto User role on the key vault to the resource's system-assigned managed identity"
+   }
+  ],
+  "correct_order": [
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5"
+  ],
+  "explanation": "The customer-managed keys article requires a key store in the same region with soft delete and purge protection, and an RSA key of at least 2048 bits. With a system-assigned identity the identity doesn't exist until the resource is provisioned, so you create the resource without encryption, grant Key Vault Crypto User, then update the resource with keySource Microsoft.KeyVault, and verify with az cognitiveservices account show. A user-assigned identity would allow granting access before creating the resource in a single deployment.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Security",
+   "unit": "Configure customer-managed keys for Microsoft Foundry",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/encryption-keys-portal"
+  }
+ },
+ {
+  "id": 393,
+  "topic": "plan-and-manage",
+  "type": "sequence",
+  "question": "You add inbound network isolation to an existing Foundry resource by using a private endpoint in the Azure portal. Arrange the steps in the correct order.",
+  "items": [
+   {
+    "id": "S3",
+    "text": "On Review + create, review the settings and select Create"
+   },
+   {
+    "id": "S1",
+    "text": "On the Foundry resource, select Resource Management > Networking > Private endpoint connections and select + Private endpoint"
+   },
+   {
+    "id": "S5",
+    "text": "From a VM in the virtual network, run nslookup on the Foundry endpoint hostname to confirm that it resolves to the private IP address"
+   },
+   {
+    "id": "S2",
+    "text": "On Basics select the same region as the virtual network, and on Virtual Network select the virtual network and subnet"
+   },
+   {
+    "id": "S4",
+    "text": "Confirm that the private endpoint connection status is Approved"
+   }
+  ],
+  "correct_order": [
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5"
+  ],
+  "explanation": "The network isolation article's steps for an existing resource are to open Networking > Private endpoint connections, add a private endpoint in the same region as the virtual network with the chosen VNet and subnet, and create it. Validation checks that the connection is Approved, because only approved private endpoints carry traffic, and that the endpoint resolves to the private IP from inside the virtual network through the privatelink DNS zone.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Security",
+   "unit": "How to configure network isolation for Microsoft Foundry",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/configure-private-link"
+  }
+ },
+ {
+  "id": 394,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "Existing apps query an Azure AI Search service with API keys. New apps will use Microsoft Entra ID with the Search Index Data Reader role. You must allow both methods while the existing apps migrate, and later reject keys. Which command should you run first?",
+  "options": [
+   {
+    "id": "A",
+    "text": "az search service update --name svc --resource-group rg --disable-local-auth"
+   },
+   {
+    "id": "B",
+    "text": "az search service update --name svc --resource-group rg --identity-type SystemAssigned"
+   },
+   {
+    "id": "C",
+    "text": "az search admin-key renew --name svc --resource-group rg --key-kind primary"
+   },
+   {
+    "id": "D",
+    "text": "az search service update --name svc --resource-group rg --auth-options aadOrApiKey --aad-auth-failure-mode http401WithBearerChallenge"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "The Enable role-based access control article shows --auth-options aadOrApiKey (the portal's Both option) to accept either API keys or role-based access during a transition, with http401WithBearerChallenge as the default failure mode. --disable-local-auth configures roles only and immediately rejects requests that pass an API key, so you run it after the apps have migrated. A system-assigned identity is for the search service's outbound connections, not inbound client authentication.",
+  "source": {
+   "path": "Azure AI Search documentation",
+   "module": "Security",
+   "unit": "Enable role-based access control",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-security-enable-roles"
+  }
+ },
+ {
+  "id": 395,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "You configure an Azure AI Search indexer data source for Azure Blob Storage that must authenticate with the search service's system-assigned managed identity instead of an account key. What should you configure?",
+  "options": [
+   {
+    "id": "A",
+    "text": "A connection string with AccountName and AccountKey, and the Storage Blob Data Reader role for the search service identity"
+   },
+   {
+    "id": "B",
+    "text": "A connection string of the form ResourceId=/subscriptions/.../storageAccounts/<name>; and the Search Index Data Contributor role on the storage account"
+   },
+   {
+    "id": "C",
+    "text": "A connection string of the form ResourceId=/subscriptions/.../storageAccounts/<name>; and the Storage Blob Data Reader role for the search service identity on the storage account"
+   },
+   {
+    "id": "D",
+    "text": "An identity property that references a user-assigned identity, with the Cognitive Services OpenAI User role on the storage account"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The managed identity article explains that a system-assigned managed identity is indicated when the data source connection string is the unique resource ID of the storage account (ResourceId=...;) with no key, and that indexer data connections need read permissions. The indexer errors reference gives Storage Blob Data Reader at the storage account scope as the role for an Azure Blob data source. Search Index Data Contributor is a role on the search service itself, and Cognitive Services OpenAI User is for connections to Azure OpenAI models.",
+  "source": {
+   "path": "Azure AI Search documentation",
+   "module": "Security",
+   "unit": "Configure a managed identity",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-how-to-managed-identities"
+  }
+ }
+]

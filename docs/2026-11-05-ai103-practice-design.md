@@ -9,8 +9,8 @@ Source: https://learn.microsoft.com/en-gb/credentials/certifications/resources/s
 
 | Topic id | Skill area | Weight | Status |
 |---|---|---|---|
-| plan-and-manage | Plan and manage an Azure AI solution | 25–30% | 40 questions (ids 121–150, 186–195), responsible AI sub-area only |
-| genai-agentic | Implement generative AI and agentic solutions | 30–35% | placeholder card (no questions yet) |
+| plan-and-manage | Plan and manage an Azure AI solution | 25–30% | 120 questions (ids 121–150, 186–195, 316–395) |
+| genai-agentic | Implement generative AI and agentic solutions | 30–35% | 120 questions (ids 196–315) |
 | computer-vision | Implement computer vision solutions | 10–15% | 55 questions (ids 1–40, 151–165) |
 | text-analysis | Implement text analysis solutions | 10–15% | 60 questions (ids 41–80, 166–185) |
 | information-extraction | Implement information extraction solutions | 10–15% | 40 questions (ids 81–120) |
@@ -72,3 +72,19 @@ Questions that drill one of the three score-report skills carry an optional `ski
 titles and `build/validate.js` rejects unknown values. The home screen shows a "Weak areas only" card with one button
 for all 98 tagged questions and one per skill. A weak-area session is shuffled and then ordered unanswered first,
 previously wrong second, previously correct last. Tagged questions show a "weak area" badge in every mode.
+
+## Coverage gap fill (2026-12-04)
+Two areas had no questions: all of genai-agentic, and the three non-responsible-AI sub-areas of plan-and-manage. Five
+40-question chunks (24 mc_single, 6 mc_multi, 5 sequence, 5 hotspot each) now cover every study-guide bullet, grounded
+in Learn modules and Foundry / Agent Framework / Azure AI Search docs fetched on the day (merged into `url-list.json`).
+
+| Study-guide sub-area | Topic | Ids | Chunk |
+|---|---|---|---|
+| Build generative applications by using Foundry | genai-agentic | 196–235 | `chunk-genai-agentic-generative.json` |
+| Build agents by using Foundry | genai-agentic | 236–275 | `chunk-genai-agentic-agents.json` |
+| Optimize and operationalize generative AI systems | genai-agentic | 276–315 | `chunk-genai-agentic-optimize.json` |
+| Choose Foundry services + Set up AI solutions in Foundry | plan-and-manage | 316–355 | `chunk-plan-and-manage-services-setup.json` |
+| Manage, monitor, and secure AI systems | plan-and-manage | 356–395 | `chunk-plan-and-manage-operations.json` |
+
+Foundry visual workflows retired on 1 December 2026, so agent-workflow questions target Microsoft Agent Framework
+workflows instead of the designer/Power Fx material still in the Learn module.

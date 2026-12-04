@@ -1,0 +1,1693 @@
+[
+ {
+  "id": 316,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "A logistics company is building a field-inspection app that summarizes technicians' notes and classifies them by issue type. The model must run on rugged tablets with limited hardware at remote sites, and speed and cost matter more than handling the most complex reasoning tasks. Which type of model should you choose from the Foundry Models catalog?",
+  "options": [
+   {
+    "id": "A",
+    "text": "A large language model such as GPT-5"
+   },
+   {
+    "id": "B",
+    "text": "A reasoning model such as Claude Opus 4.6"
+   },
+   {
+    "id": "C",
+    "text": "A small language model such as Phi-4"
+   },
+   {
+    "id": "D",
+    "text": "An embedding model such as text-embedding-3-large"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The model catalog unit describes small language models (SLMs) such as Phi-4 and Llama 3 8B as efficient and cost-effective for common natural language processing tasks. They suit scenarios where speed and cost matter more than the most complex reasoning, and they can run on lower-end hardware or edge devices. Large language models such as GPT-5 excel at deep reasoning and complex generation but need more computational resources, and an embedding model only converts text into vectors, so it can't summarize notes.",
+  "source": {
+   "path": "Microsoft Learn training module",
+   "module": "Select, deploy, and evaluate Microsoft Foundry models",
+   "unit": "Explore the model catalog",
+   "url": "https://learn.microsoft.com/en-us/training/modules/model-catalog-evaluate/2-explore-model-catalog"
+  }
+ },
+ {
+  "id": 317,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "An insurance company wants customers to upload a photo of vehicle damage together with a question such as \"Which panels look damaged?\" and receive a natural-language answer. Which kind of model from the Foundry Models catalog meets this requirement?",
+  "options": [
+   {
+    "id": "A",
+    "text": "An image analysis model that accepts multimodal input, such as GPT-4.1"
+   },
+   {
+    "id": "B",
+    "text": "An image generation model such as GPT-image-1"
+   },
+   {
+    "id": "C",
+    "text": "A speech to text model such as GPT-4o-transcribe"
+   },
+   {
+    "id": "D",
+    "text": "An embedding model such as text-embedding-3-small"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "The model catalog unit lists image analysis models such as GPT-4.1, which accept multimodal input (text and images) and generate natural language output from prompts that include images. Image generation models such as GPT-image-1 work in the opposite direction: they create images from text descriptions. Embedding models produce numerical representations for semantic search and RAG, not answers.",
+  "source": {
+   "path": "Microsoft Learn training module",
+   "module": "Select, deploy, and evaluate Microsoft Foundry models",
+   "unit": "Explore the model catalog",
+   "url": "https://learn.microsoft.com/en-us/training/modules/model-catalog-evaluate/2-explore-model-catalog"
+  }
+ },
+ {
+  "id": 318,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "A finance team must extract the vendor name, invoice total, and due date from thousands of scanned invoices each month. The architect wants a cost-effective and predictable solution rather than relying only on a generative AI agent. What should you recommend?",
+  "options": [
+   {
+    "id": "A",
+    "text": "A prompt agent that uses GPT-4.1 with instructions to read each invoice"
+   },
+   {
+    "id": "B",
+    "text": "Azure Translator in Foundry Tools"
+   },
+   {
+    "id": "C",
+    "text": "Azure Language in Foundry Tools with sentiment analysis"
+   },
+   {
+    "id": "D",
+    "text": "A prebuilt model in Azure Document Intelligence in Foundry Tools"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "The Foundry Tools unit explains that Foundry Tools are out-of-the-box prebuilt APIs and models that can make a solution more cost-effective and predictable than relying on generative AI agents alone. Azure Document Intelligence uses prebuilt or custom models to extract fields from complex documents such as invoices, receipts, and forms. A generative agent is the less predictable option the architect wants to avoid, and Azure Language analyzes natural language text (entities, sentiment, summarization) rather than extracting form fields.",
+  "source": {
+   "path": "Microsoft Learn training module",
+   "module": "Plan and prepare to develop AI solutions on Azure",
+   "unit": "Foundry Tools",
+   "url": "https://learn.microsoft.com/en-us/training/modules/prepare-azure-ai-development/3-azure-ai-services"
+  }
+ },
+ {
+  "id": 319,
+  "topic": "plan-and-manage",
+  "type": "hotspot",
+  "question": "You compare candidate models by using the model leaderboard in the Microsoft Foundry portal. Complete the statements.\n\nFor the HarmBench safety benchmark, a model with a [B1] Attack Success Rate (ASR) is safer and more robust.\nThe Estimated cost metric combines input and output token prices by using a typical ratio of [B2] (input tokens to output tokens).\nThe leaderboard summarizes performance by using mean time to first token, where a [B3] value is better.\nTo display two metrics at once, such as quality versus cost, you use a [B4].",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1: ASR value that indicates a safer model",
+    "options": [
+     {
+      "id": "a",
+      "text": "higher"
+     },
+     {
+      "id": "b",
+      "text": "lower"
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2: input-to-output token ratio",
+    "options": [
+     {
+      "id": "a",
+      "text": "1:1"
+     },
+     {
+      "id": "b",
+      "text": "3:1"
+     },
+     {
+      "id": "c",
+      "text": "1:3"
+     },
+     {
+      "id": "d",
+      "text": "10:1"
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3: better time to first token",
+    "options": [
+     {
+      "id": "a",
+      "text": "lower"
+     },
+     {
+      "id": "b",
+      "text": "higher"
+     }
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B4",
+    "prompt": "B4: view that plots two metrics",
+    "options": [
+     {
+      "id": "a",
+      "text": "scenario leaderboard"
+     },
+     {
+      "id": "b",
+      "text": "trade-off chart"
+     },
+     {
+      "id": "c",
+      "text": "Benchmarks tab on the model card"
+     },
+     {
+      "id": "d",
+      "text": "Quality index"
+     }
+    ],
+    "correct": "b"
+   }
+  ],
+  "explanation": "The benchmarks unit states that HarmBench calculates Attack Success Rate, where lower values indicate safer, more robust models. Estimated cost combines input and output costs by using a typical 3:1 ratio (three input tokens for every output token). The leaderboard summarizes performance with mean time to first token (lower is better) and mean generated tokens per second (higher is better). Trade-off charts display two metrics simultaneously, such as quality versus cost; scenario leaderboards rank models for one use case such as coding or math.",
+  "source": {
+   "path": "Microsoft Learn training module",
+   "module": "Select, deploy, and evaluate Microsoft Foundry models",
+   "unit": "Select models using benchmarks",
+   "url": "https://learn.microsoft.com/en-us/training/modules/model-catalog-evaluate/3-select-models-benchmarks"
+  }
+ },
+ {
+  "id": 320,
+  "topic": "plan-and-manage",
+  "type": "mc_multi",
+  "question": "A regulated bank wants to standardize on Foundry Models sold by Azure rather than Foundry Models from partners and community. Which THREE characteristics of Foundry Models sold by Azure support this choice? Each correct answer presents part of the solution.",
+  "options": [
+   {
+    "id": "A",
+    "text": "Microsoft provides support, with enterprise-grade service level agreements"
+   },
+   {
+    "id": "B",
+    "text": "They are billed through Azure Marketplace under the Microsoft Commercial Marketplace Terms of Use"
+   },
+   {
+    "id": "C",
+    "text": "They undergo Microsoft's internal Responsible AI review, with the outcomes reflected in each model's documentation"
+   },
+   {
+    "id": "D",
+    "text": "They are billed via Azure meters as First Party Consumption Services"
+   }
+  ],
+  "correct": [
+   "A",
+   "C",
+   "D"
+  ],
+  "explanation": "The Foundry Models overview says models sold by Azure are hosted and sold by Microsoft under the Microsoft Product Terms, come with Microsoft support including enterprise-grade SLAs, and undergo Microsoft's internal Responsible AI review, with the outcomes reflected in the model documentation. They are billed via Azure meters as First Party Consumption Services. Billing through Azure Marketplace applies to Foundry Models from partners and community, whose support comes from the respective providers.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Models",
+   "unit": "Microsoft Foundry Models overview",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview"
+  }
+ },
+ {
+  "id": 321,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "Your team has an existing agent written with LangGraph. You want Microsoft Foundry to run it with a managed endpoint, scaling, identity, and observability, without rewriting it as a declarative definition. Which kind of Foundry agent should you use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "A prompt agent created in the Foundry portal"
+   },
+   {
+    "id": "B",
+    "text": "A hosted agent packaged as a container"
+   },
+   {
+    "id": "C",
+    "text": "A voice-based prompt agent connected through Voice Live"
+   },
+   {
+    "id": "D",
+    "text": "A Foundry Toolbox exposed through an MCP endpoint"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "What is Microsoft Foundry describes a spectrum from declarative to full code. With a hosted agent you bring your own code or framework (for example Microsoft Agent Framework, LangChain and LangGraph, or Semantic Kernel), package it as a container, and Foundry runs it with a managed endpoint, scaling, identity, and observability. A prompt agent is the declarative option: you specify instructions, a model, and tools, with no application code. A toolbox packages tools for agents; it doesn't run an agent.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Overview",
+   "unit": "What is Microsoft Foundry?",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry"
+  }
+ },
+ {
+  "id": 322,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "A media company needs one Foundry Tools service to build analyzers that extract structured data from forms and documents, images, recorded videos, and audio streams. Which service should you choose?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Azure Document Intelligence"
+   },
+   {
+    "id": "B",
+    "text": "Azure Speech"
+   },
+   {
+    "id": "C",
+    "text": "Azure Content Understanding"
+   },
+   {
+    "id": "D",
+    "text": "Azure Language"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The Foundry Tools unit describes Azure Content Understanding as providing multimodal content analysis that lets you build models to extract data from forms and documents, images, videos, and audio streams. Azure Document Intelligence extracts fields from documents such as invoices, receipts, and forms, but doesn't cover video and audio. Azure Speech provides speech to text and text to speech rather than structured extraction across modalities.",
+  "source": {
+   "path": "Microsoft Learn training module",
+   "module": "Plan and prepare to develop AI solutions on Azure",
+   "unit": "Foundry Tools",
+   "url": "https://learn.microsoft.com/en-us/training/modules/prepare-azure-ai-development/3-azure-ai-services"
+  }
+ },
+ {
+  "id": 323,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "A developer is adding text summarization to an internal web app. The app sends a prompt to a model and displays the response; it needs no tools, retrieval, memory, or orchestration. According to the Microsoft Foundry guidance, what should the developer start with?",
+  "options": [
+   {
+    "id": "A",
+    "text": "A hosted agent deployed from a container image"
+   },
+   {
+    "id": "B",
+    "text": "A prompt agent with a Foundry Toolbox attached"
+   },
+   {
+    "id": "C",
+    "text": "A Foundry IQ knowledge base with answer synthesis"
+   },
+   {
+    "id": "D",
+    "text": "A single model call to a deployed model"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "What is Microsoft Foundry notes that most projects center on an agent, a model paired with instructions and tools, but if you only need to send prompts to a model with no tools or orchestration, you should start with a single model call. Hosted and prompt agents add agent hosting and tooling that this scenario doesn't need. A Foundry IQ knowledge base is for grounding on organizational content, not plain summarization.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Overview",
+   "unit": "What is Microsoft Foundry?",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry"
+  }
+ },
+ {
+  "id": 324,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "A company stores HR policies in SharePoint, engineering documents in Azure Blob Storage, and operational data in OneLake. Several agents must answer questions from this content, and each user must receive only content they're authorized to access. Which Microsoft Foundry capability should you use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Memory in Foundry Agent Service with a user-scoped memory store"
+   },
+   {
+    "id": "B",
+    "text": "A Foundry IQ knowledge base with knowledge sources for each data store, shared by the agents"
+   },
+   {
+    "id": "C",
+    "text": "The file search tool, with all files uploaded to each agent"
+   },
+   {
+    "id": "D",
+    "text": "A Fabric IQ ontology over the three data stores"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "What is Foundry IQ explains that a knowledge base consists of knowledge sources (for example Azure Blob Storage, SharePoint, OneLake, and public web data), and that multiple agents can share the same knowledge base. Foundry IQ synchronizes ACLs for supported sources, honors Microsoft Purview sensitivity labels, and enforces permissions at query time so agents return only authorized content. Memory stores user-specific context learned across sessions, not curated organizational content. Fabric IQ is a semantic layer that models business data in Microsoft Fabric.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service",
+   "unit": "What is Foundry IQ?",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-foundry-iq"
+  }
+ },
+ {
+  "id": 325,
+  "topic": "plan-and-manage",
+  "type": "hotspot",
+  "question": "Microsoft provides three IQ workloads that give agents context about your organization. Match each requirement to the workload.\n\n[B1] An agent must reason over analytics that are modeled as ontologies, semantic models, and graphs in OneLake and Power BI.\n[B2] An agent needs insight from collaboration signals in Microsoft 365 documents, meetings, chats, and workflows.\n[B3] An agent needs permission-aware knowledge retrieval across Azure, SharePoint, OneLake, and the web through a knowledge base.",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1: analytics in OneLake and Power BI",
+    "options": [
+     {
+      "id": "a",
+      "text": "Foundry IQ"
+     },
+     {
+      "id": "b",
+      "text": "Fabric IQ"
+     },
+     {
+      "id": "c",
+      "text": "Work IQ"
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2: Microsoft 365 collaboration signals",
+    "options": [
+     {
+      "id": "a",
+      "text": "Foundry IQ"
+     },
+     {
+      "id": "b",
+      "text": "Fabric IQ"
+     },
+     {
+      "id": "c",
+      "text": "Work IQ"
+     }
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3: permission-aware knowledge retrieval",
+    "options": [
+     {
+      "id": "a",
+      "text": "Foundry IQ"
+     },
+     {
+      "id": "b",
+      "text": "Fabric IQ"
+     },
+     {
+      "id": "c",
+      "text": "Work IQ"
+     }
+    ],
+    "correct": "a"
+   }
+  ],
+  "explanation": "What is Foundry IQ describes the three IQ workloads. Fabric IQ is a semantic intelligence layer for Microsoft Fabric that models business data (ontologies, semantic models, graphs, and data agents) so agents can reason over analytics in OneLake and Power BI. Work IQ is a contextual intelligence layer for Microsoft 365 that captures collaboration signals from documents, meetings, chats, and workflows. Foundry IQ provides knowledge retrieval APIs across Azure, SharePoint, OneLake, and the web; the workloads are standalone but can be combined.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service",
+   "unit": "What is Foundry IQ?",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-foundry-iq"
+  }
+ },
+ {
+  "id": 326,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "You are building a travel chat app on Foundry IQ (Azure AI Search). Users ask questions such as \"find me a hotel near the beach, with airport transportation, within walking distance of vegetarian restaurants,\" and follow-up questions that depend on earlier turns. A single hybrid query returns incomplete results. What should you use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Increase k for the vector query to 50"
+   },
+   {
+    "id": "B",
+    "text": "Semantic ranker on a single full-text query"
+   },
+   {
+    "id": "C",
+    "text": "Agentic retrieval through a knowledge base"
+   },
+   {
+    "id": "D",
+    "text": "A scoring profile that boosts the Description field"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The agentic retrieval overview states that agentic retrieval can use LLM-based query planning, including chat history, to break a complex query into focused subqueries that run in parallel and are semantically reranked. It is designed for questions with multiple asks and questions that depend on earlier conversation context. It adds latency compared with a single-query pipeline, but handles complexity that a single query can't. Applying semantic ranker or a larger k to one query still runs only one query.",
+  "source": {
+   "path": "Azure AI Search documentation",
+   "module": "Agentic retrieval",
+   "unit": "Agentic Retrieval Overview",
+   "url": "https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-overview"
+  }
+ },
+ {
+  "id": 327,
+  "topic": "plan-and-manage",
+  "type": "sequence",
+  "question": "Arrange the stages of the agentic retrieval process in Foundry IQ (Azure AI Search) in the order they occur for a single request.",
+  "items": [
+   {
+    "id": "S1",
+    "text": "The system combines the retained results into extractive content or a model-synthesized answer, optionally with source references and an activity log"
+   },
+   {
+    "id": "S2",
+    "text": "The application calls the knowledge base with a retrieve action that provides a query and conversation history"
+   },
+   {
+    "id": "S3",
+    "text": "The subqueries run simultaneously against the knowledge sources, and each subquery is semantically reranked"
+   },
+   {
+    "id": "S4",
+    "text": "At low or medium reasoning effort, a configured LLM plans queries and selects knowledge sources"
+   }
+  ],
+  "correct_order": [
+   "S2",
+   "S4",
+   "S3",
+   "S1"
+  ],
+  "explanation": "The agentic retrieval overview describes four stages: workflow initiation (the app calls a knowledge base retrieve action with a query and conversation history), query planning (at low and medium effort an LLM plans queries and selects sources), query execution (subqueries run simultaneously as keyword, vector, or hybrid searches, each semantically reranked), and result synthesis (results are combined into extractive content or a synthesized answer). Planning must come before execution because the subqueries come from the plan.",
+  "source": {
+   "path": "Azure AI Search documentation",
+   "module": "Agentic retrieval",
+   "unit": "Agentic Retrieval Overview",
+   "url": "https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-overview"
+  }
+ },
+ {
+  "id": 328,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "A parts catalog search must match exact product codes and also find conceptually similar descriptions. You send one request to a Foundry IQ (Azure AI Search) index that includes both the search and vectorQueries parameters. How are the full-text and vector results combined into one ranked result set?",
+  "options": [
+   {
+    "id": "A",
+    "text": "By using Reciprocal Rank Fusion (RRF)"
+   },
+   {
+    "id": "B",
+    "text": "By applying BM25 scoring to the vector results"
+   },
+   {
+    "id": "C",
+    "text": "By merging Hierarchical Navigable Small World (HNSW) graphs"
+   },
+   {
+    "id": "D",
+    "text": "By adding an orderby clause on @search.score"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "The hybrid search overview explains that a hybrid query is a single request containing both search and vectorQueries, that full-text and vector search run in parallel, and that the results are merged with Reciprocal Rank Fusion (RRF) into one result set. BM25 (for text) and HNSW or exhaustive KNN (for vectors) are the separate ranking functions of each query, not the merging step. The page also notes that an explicit sort overrides relevance ranking, so you should omit orderby.",
+  "source": {
+   "path": "Azure AI Search documentation",
+   "module": "Vector and hybrid search",
+   "unit": "Hybrid Search Overview",
+   "url": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview"
+  }
+ },
+ {
+  "id": 329,
+  "topic": "plan-and-manage",
+  "type": "mc_multi",
+  "question": "You are designing a Foundry IQ knowledge base. Compliance requires that some content is never ingested into Foundry IQ and is instead retrieved at query time through the source platform's APIs. Which TWO knowledge source kinds meet this requirement? Each correct answer presents a complete solution.",
+  "options": [
+   {
+    "id": "A",
+    "text": "Web"
+   },
+   {
+    "id": "B",
+    "text": "Azure blob"
+   },
+   {
+    "id": "C",
+    "text": "OneLake"
+   },
+   {
+    "id": "D",
+    "text": "MCP server (preview)"
+   }
+  ],
+  "correct": [
+   "A",
+   "D"
+  ],
+  "explanation": "The knowledge source overview classifies each kind as indexed or remote. Remote knowledge sources connect directly to an external platform, content is never ingested into Foundry IQ, and it is retrieved at query time through the platform's native APIs; Web (Bing) and MCP server are remote kinds. Azure blob and OneLake are indexed kinds: Foundry IQ generates an indexer pipeline (data source, skillset, indexer, and index) that copies content into a search index.",
+  "source": {
+   "path": "Azure AI Search documentation",
+   "module": "Agentic retrieval",
+   "unit": "What is a Knowledge Source?",
+   "url": "https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-overview"
+  }
+ },
+ {
+  "id": 330,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "You create a Foundry IQ knowledge base over an existing search index. To keep Azure OpenAI costs down, retrieval must skip LLM-based query planning, search all candidate knowledge sources, and return extractive results. Which retrieval reasoning effort should you configure?",
+  "options": [
+   {
+    "id": "A",
+    "text": "medium"
+   },
+   {
+    "id": "B",
+    "text": "low"
+   },
+   {
+    "id": "C",
+    "text": "minimal"
+   },
+   {
+    "id": "D",
+    "text": "high"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The agentic retrieval overview explains that ordinary minimal retrieval bypasses model-based planning and searches all candidate sources, and that minimal extraction from an existing search index doesn't require a chat model. At low and medium effort, an LLM plans queries and selects sources, and medium runs deeper retrieval, which adds Azure OpenAI token charges. The GA REST contract supports minimal, low, and medium effort; there is no high level.",
+  "source": {
+   "path": "Azure AI Search documentation",
+   "module": "Agentic retrieval",
+   "unit": "Agentic Retrieval Overview",
+   "url": "https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-overview"
+  }
+ },
+ {
+  "id": 331,
+  "topic": "plan-and-manage",
+  "type": "hotspot",
+  "question": "You are designing knowledge integration for a customer support agent in Foundry Agent Service. Choose the capability for each requirement.\n\n[B1] Remember across sessions that a returning customer prefers email contact and has had two earlier issues resolved.\n[B2] Ground answers in the company's curated product manuals and support policies.\n[B3] Search a log file that the customer uploads during the current conversation.",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1: per-customer context across sessions",
+    "options": [
+     {
+      "id": "a",
+      "text": "Memory in Foundry Agent Service"
+     },
+     {
+      "id": "b",
+      "text": "Foundry IQ knowledge base"
+     },
+     {
+      "id": "c",
+      "text": "File search tool"
+     }
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2: curated organizational content",
+    "options": [
+     {
+      "id": "a",
+      "text": "Memory in Foundry Agent Service"
+     },
+     {
+      "id": "b",
+      "text": "Foundry IQ knowledge base"
+     },
+     {
+      "id": "c",
+      "text": "File search tool"
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3: document provided during the interaction",
+    "options": [
+     {
+      "id": "a",
+      "text": "Memory in Foundry Agent Service"
+     },
+     {
+      "id": "b",
+      "text": "Foundry IQ knowledge base"
+     },
+     {
+      "id": "c",
+      "text": "File search tool"
+     }
+    ],
+    "correct": "c"
+   }
+  ],
+  "explanation": "The memory concepts page gives this guidance: use memory to capture user-specific or agent context that is learned and persists through interactions over time; use a Foundry IQ (Azure AI Search) knowledge base to ground your agent on curated organizational content; and use the file search tool to search user-provided documents during an interaction. Memory is long-term storage that extracts and consolidates knowledge from conversations, so it isn't meant for curated manuals or per-conversation uploads.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service",
+   "unit": "What is Memory?",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-memory"
+  }
+ },
+ {
+  "id": 332,
+  "topic": "plan-and-manage",
+  "type": "mc_multi",
+  "question": "You plan to use Memory (preview) in Foundry Agent Service for a personal shopping agent. Which TWO statements about memory are correct? Each correct answer presents a complete solution.",
+  "options": [
+   {
+    "id": "A",
+    "text": "Memory requires compatible Azure OpenAI chat and embedding model deployments"
+   },
+   {
+    "id": "B",
+    "text": "Memory stores support virtual network (VNet) integration for network isolation"
+   },
+   {
+    "id": "C",
+    "text": "When you use the low-level memory store APIs, you must set scope explicitly in each request"
+   },
+   {
+    "id": "D",
+    "text": "Each scope in a memory store can hold a maximum of 100 memories"
+   }
+  ],
+  "correct": [
+   "A",
+   "C"
+  ],
+  "explanation": "The memory limitations state that memory requires compatible Azure OpenAI chat and embedding model deployments, and that you must set scope explicitly in each low-level API request (automatic scope resolution works only with the memory search tool and scope set to {{$userId}}). VNet integration isn't supported for memory stores. The quotas are a maximum of 100 scopes per memory store and 10,000 memories per scope, not 100 memories per scope.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service",
+   "unit": "What is Memory?",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-memory"
+  }
+ },
+ {
+  "id": 333,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "Your organization's Foundry Toolbox will grow to several hundred tools. You're concerned that sending every tool definition with every model request will increase input-token cost, crowd the context window, and reduce tool-selection accuracy. What should you enable?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Function calling for every tool"
+   },
+   {
+    "id": "B",
+    "text": "Tool search, which hides tools behind the tool_search and call_tool meta-tools"
+   },
+   {
+    "id": "C",
+    "text": "A separate toolbox version for each consuming agent"
+   },
+   {
+    "id": "D",
+    "text": "Skills (preview) that wrap each tool"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The Toolbox overview explains that tool search addresses the cost, context capacity, and selection-accuracy problems of large tool sets by hiding tools by default and exposing only two meta-tools: tool_search, which returns the most relevant tools for a description, and call_tool, which invokes a discovered tool by name. You can pin critical tools so they're always available. Toolbox versioning controls which configuration agents receive, and skills package multi-step workflows; neither reduces the number of tool definitions sent to the model.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service",
+   "unit": "What is Toolbox in Microsoft Foundry?",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/toolbox-overview"
+  }
+ },
+ {
+  "id": 334,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "You are moving an agent's tools into a Foundry Toolbox so that several agents can share them through one MCP-compatible endpoint. Which of the agent's current tools can't be added to the toolbox and must remain a direct tool integration?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Code interpreter"
+   },
+   {
+    "id": "B",
+    "text": "File search"
+   },
+   {
+    "id": "C",
+    "text": "OpenAPI"
+   },
+   {
+    "id": "D",
+    "text": "Function calling"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "The supported tools table in the Toolbox overview marks function calling as not supported in a toolbox because it uses client-side execution; it is available only as a direct tool integration. Code interpreter, file search, OpenAPI, MCP, web search, Foundry IQ, and agent-to-agent tools are supported both in a toolbox and as direct integrations. Grounding with Bing, SharePoint, and Azure Functions are other tools that remain direct-only.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service",
+   "unit": "What is Toolbox in Microsoft Foundry?",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/toolbox-overview"
+  }
+ },
+ {
+  "id": 335,
+  "topic": "plan-and-manage",
+  "type": "hotspot",
+  "question": "You connect a Foundry IQ knowledge base to a prompt agent by using the Python SDK. Complete the configuration.\n\nCreate a project connection with category [B1] and authType [B2] that targets the knowledge base MCP endpoint.\nIn the MCPTool definition, set allowed_tools to [B3].\nOn the Foundry IQ service, assign the project's managed identity the [B4] role for read-only access to the search indexes.",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1: connection category",
+    "options": [
+     {
+      "id": "a",
+      "text": "CognitiveSearch"
+     },
+     {
+      "id": "b",
+      "text": "RemoteTool"
+     },
+     {
+      "id": "c",
+      "text": "AzureOpenAI"
+     },
+     {
+      "id": "d",
+      "text": "CustomKeys"
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2: authentication type",
+    "options": [
+     {
+      "id": "a",
+      "text": "ApiKey"
+     },
+     {
+      "id": "b",
+      "text": "AAD"
+     },
+     {
+      "id": "c",
+      "text": "ProjectManagedIdentity"
+     },
+     {
+      "id": "d",
+      "text": "None"
+     }
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3: allowed tool",
+    "options": [
+     {
+      "id": "a",
+      "text": "[\"knowledge_base_retrieve\"]"
+     },
+     {
+      "id": "b",
+      "text": "[\"search\"]"
+     },
+     {
+      "id": "c",
+      "text": "[\"file_search\"]"
+     },
+     {
+      "id": "d",
+      "text": "[\"retrieve_documents\"]"
+     }
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B4",
+    "prompt": "B4: role on the Foundry IQ service",
+    "options": [
+     {
+      "id": "a",
+      "text": "Search Index Data Reader"
+     },
+     {
+      "id": "b",
+      "text": "Search Service Contributor"
+     },
+     {
+      "id": "c",
+      "text": "Cognitive Services User"
+     },
+     {
+      "id": "d",
+      "text": "Foundry User"
+     }
+    ],
+    "correct": "a"
+   }
+  ],
+  "explanation": "The Foundry IQ connection article creates a RemoteTool project connection with the ProjectManagedIdentity authentication type, targeting {search_service_endpoint}/knowledgebases/{knowledge_base_name}/mcp. Knowledge bases expose the knowledge_base_retrieve MCP tool, which is the only tool supported with Foundry Agent Service, so allowed_tools must include it. The project's managed identity needs Search Index Data Reader on the Foundry IQ service (plus Search Index Data Contributor only if it writes documents). Cognitive Services User is assigned to the search service's identity only when the knowledge base calls an LLM.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service",
+   "unit": "Connect Agents to Foundry IQ (Azure AI Search) Knowledge Bases",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/foundry-iq-connect"
+  }
+ },
+ {
+  "id": 336,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "Three product teams will build agents in Microsoft Foundry. IT must manage networking, security, and model deployments centrally, while each team works in an isolated development boundary that reuses existing model deployments and connections without repeated IT setup. What should you design?",
+  "options": [
+   {
+    "id": "A",
+    "text": "One Foundry resource with a separate project for each team"
+   },
+   {
+    "id": "B",
+    "text": "A separate standalone Azure OpenAI resource for each team"
+   },
+   {
+    "id": "C",
+    "text": "One hub-based project in the Foundry (classic) portal shared by all teams"
+   },
+   {
+    "id": "D",
+    "text": "A separate Foundry resource for each team, each with duplicate model deployments"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "The Foundry architecture article describes the Foundry resource as the top-level Azure resource where you manage governance settings such as networking, security, and model deployments, and the project as the development boundary where teams build and evaluate use cases while reusing existing deployments and connections without repeated IT setup. Multi-team access with shared deployments and centralized governance is listed as a scenario for this model. Separate resources per team duplicate governance and deployments, and hub-based projects belong to the classic experience.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Concepts",
+   "unit": "Microsoft Foundry architecture",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/architecture"
+  }
+ },
+ {
+  "id": 337,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "You use standard agent setup with an existing Azure Cosmos DB for NoSQL account. Two projects under the same Foundry account both use agents that use the Responses API, and no hosted agents use the durable state store. What is the minimum total throughput that the Cosmos DB account needs for the baseline containers?",
+  "options": [
+   {
+    "id": "A",
+    "text": "3,000 RU/s"
+   },
+   {
+    "id": "B",
+    "text": "6,000 RU/s"
+   },
+   {
+    "id": "C",
+    "text": "5,000 RU/s"
+   },
+   {
+    "id": "D",
+    "text": "10,000 RU/s"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "Use your own resources explains that each project gets up to five baseline containers, each needing at least 1000 RU/s: three when Agent Service provisions the infrastructure, plus agent-definitions-v1 and run-state-v1 when the first Responses API agent is invoked. Two such projects therefore need at least 10,000 RU/s (5 containers x 1000 RU/s x 2 projects). 6,000 RU/s is enough only when projects use only classic (Assistants API) agents, and 3,000 RU/s is the minimum total for an account. Insufficient RU/s causes provisioning failures.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service",
+   "unit": "Use your own resources in the Foundry Agent Service",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-your-own-resources"
+  }
+ },
+ {
+  "id": 338,
+  "topic": "plan-and-manage",
+  "type": "sequence",
+  "question": "You manually provision standard agent setup for Foundry Agent Service. Arrange the steps in the correct order.",
+  "items": [
+   {
+    "id": "S1",
+    "text": "Assign runtime roles, such as Cosmos DB Operator and Storage Account Contributor, to the project managed identity"
+   },
+   {
+    "id": "S2",
+    "text": "Create or reuse the Azure Cosmos DB for NoSQL, Azure Storage, Foundry IQ, and Azure Key Vault resources"
+   },
+   {
+    "id": "S3",
+    "text": "Create the project, which inherits the account capability settings"
+   },
+   {
+    "id": "S4",
+    "text": "Create the Microsoft Foundry resource and deploy an agent-compatible model"
+   },
+   {
+    "id": "S5",
+    "text": "Assign developers the Foundry User role on the project scope"
+   },
+   {
+    "id": "S6",
+    "text": "Set capability settings on the account that reference the Cosmos DB, Foundry IQ, and Storage resource IDs"
+   }
+  ],
+  "correct_order": [
+   "S2",
+   "S4",
+   "S6",
+   "S3",
+   "S1",
+   "S5"
+  ],
+  "explanation": "The standard agent setup article orders the phases as: create the dependent resources (Cosmos DB, Storage, Foundry IQ, Key Vault); create the Foundry resource, its connections, and a model deployment, then set capability settings on the account and create the project, which inherits those settings; assign runtime and granular roles to the project managed identity; and finally grant developers the Foundry User role on the project. Capability settings must exist before the project is created because they can't be updated on an existing project.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service",
+   "unit": "Set up standard agent resources for Foundry Agent Service",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/standard-agent-setup"
+  }
+ },
+ {
+  "id": 339,
+  "topic": "plan-and-manage",
+  "type": "mc_multi",
+  "question": "You use the REST API to manage capability hosts so that Foundry Agent Service stores agent data in your own resources. Which TWO statements are correct? Each correct answer presents a complete solution.",
+  "options": [
+   {
+    "id": "A",
+    "text": "A project capability host automatically inherits the BYO connections that the account capability host references"
+   },
+   {
+    "id": "B",
+    "text": "To change a capability host's configuration, you must delete it and then recreate it"
+   },
+   {
+    "id": "C",
+    "text": "You can create a second capability host with a different name in the same project to stage a new configuration"
+   },
+   {
+    "id": "D",
+    "text": "You can't create a project capability host unless an account-level capability host already exists"
+   }
+  ],
+  "correct": [
+   "B",
+   "D"
+  ],
+  "explanation": "The capability hosts article states that updating capability hosts isn't supported, so you delete and recreate them, and that a project capability host can't be created unless an account-level capability host exists. Each scope can have only one active capability host; creating one with a different name returns 409 Conflict. There is no automatic inheritance of BYO configuration from the account capability host: Agent Service uses only the connections explicitly referenced in the project capability host.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service",
+   "unit": "Capability hosts for Foundry Agent Service",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/capability-hosts"
+  }
+ },
+ {
+  "id": 340,
+  "topic": "plan-and-manage",
+  "type": "hotspot",
+  "question": "You are writing infrastructure as code for a Microsoft Foundry solution. Complete the statements.\n\nThe Foundry resource is the resource type Microsoft.CognitiveServices/accounts with kind [B1].\nA Foundry project is the resource type [B2].\nFoundry IQ (Azure AI Search) is provided by the [B3] resource provider.\nFor a customer-managed (BYO) virtual network, the agent subnet must be delegated to [B4].",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1: kind of the Foundry resource",
+    "options": [
+     {
+      "id": "a",
+      "text": "OpenAI"
+     },
+     {
+      "id": "b",
+      "text": "AIServices"
+     },
+     {
+      "id": "c",
+      "text": "CognitiveServices"
+     },
+     {
+      "id": "d",
+      "text": "Hub"
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2: project resource type",
+    "options": [
+     {
+      "id": "a",
+      "text": "Microsoft.CognitiveServices/accounts/projects"
+     },
+     {
+      "id": "b",
+      "text": "Microsoft.MachineLearningServices/workspaces"
+     },
+     {
+      "id": "c",
+      "text": "Microsoft.CognitiveServices/projects"
+     },
+     {
+      "id": "d",
+      "text": "Microsoft.Resources/deployments"
+     }
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3: resource provider for Foundry IQ",
+    "options": [
+     {
+      "id": "a",
+      "text": "Microsoft.CognitiveServices"
+     },
+     {
+      "id": "b",
+      "text": "Microsoft.Search"
+     },
+     {
+      "id": "c",
+      "text": "Microsoft.MachineLearningServices"
+     },
+     {
+      "id": "d",
+      "text": "Microsoft.DocumentDB"
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B4",
+    "prompt": "B4: subnet delegation",
+    "options": [
+     {
+      "id": "a",
+      "text": "Microsoft.ContainerInstance/containerGroups"
+     },
+     {
+      "id": "b",
+      "text": "Microsoft.Web/serverFarms"
+     },
+     {
+      "id": "c",
+      "text": "Microsoft.App/environments"
+     },
+     {
+      "id": "d",
+      "text": "Microsoft.Network/privateEndpoints"
+     }
+    ],
+    "correct": "c"
+   }
+  ],
+  "explanation": "The Foundry architecture article lists the Foundry resource as Microsoft.CognitiveServices/accounts with kind AIServices, and the Foundry project as Microsoft.CognitiveServices/accounts/projects, a subresource of the account. Foundry IQ (Azure AI Search) belongs to the Microsoft.Search provider, not Microsoft.CognitiveServices. For outbound isolation with a customer-managed VNet, you provide a dedicated subnet delegated to Microsoft.App/environments, and the platform injects into it.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Concepts",
+   "unit": "Microsoft Foundry architecture",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/architecture"
+  }
+ },
+ {
+  "id": 341,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "A European retailer deploys a chat model in Microsoft Foundry. Prompts and responses must be processed only within the EU, traffic is bursty, and the company wants pay-per-token billing with higher default quota than geography-based deployment types. Which deployment type should you choose?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Global Standard"
+   },
+   {
+    "id": "B",
+    "text": "Data Zone Standard"
+   },
+   {
+    "id": "C",
+    "text": "Regional Provisioned"
+   },
+   {
+    "id": "D",
+    "text": "Global Batch"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The deployment types article says Data Zone Standard routes traffic only to datacenters within the Microsoft-defined data zone (US, EU, or APAC), uses pay-per-token billing, and provides higher default quotas than geography-based deployment types. Global Standard may process data in any Azure region, so it doesn't meet the EU requirement. Regional Provisioned uses reserved PTUs, which suits consistent high volume rather than bursty traffic.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Models",
+   "unit": "Understanding deployment types in Microsoft Foundry Models",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types"
+  }
+ },
+ {
+  "id": 342,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "Every night a company generates product descriptions for 200,000 catalog items. Results are needed by the next day, there are no data residency restrictions, and cost is the main concern. The job must not consume the quota used by the company's real-time chat app. Which deployment type should you use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Global Provisioned"
+   },
+   {
+    "id": "B",
+    "text": "Standard"
+   },
+   {
+    "id": "C",
+    "text": "Developer"
+   },
+   {
+    "id": "D",
+    "text": "Global Batch"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "The deployment types article describes Global Batch as processing asynchronous groups of requests submitted in a file, with a 24-hour target turnaround at 50% less cost than Global Standard. Global Batch requests have a separate enqueued token quota, which avoids disrupting online workloads, and content generation is a listed use case. Global Provisioned reserves PTUs for predictable real-time throughput, and Developer is only for evaluating fine-tuned models.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Models",
+   "unit": "Understanding deployment types in Microsoft Foundry Models",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types"
+  }
+ },
+ {
+  "id": 343,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "You need to deploy an open-source Qwen model from the Hugging Face collection in the Foundry model catalog, running on dedicated GPU capacity that Microsoft manages. Which deployment option should you use, and how is it billed?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Managed compute, billed hourly per accelerator SKU"
+   },
+   {
+    "id": "B",
+    "text": "Serverless API with the Global Standard deployment type, billed per token"
+   },
+   {
+    "id": "C",
+    "text": "Serverless API with the Global Provisioned deployment type, billed per PTU per hour"
+   },
+   {
+    "id": "D",
+    "text": "Foundry Local on Azure Local, billed per token"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "The deployment overview says managed compute is for open-source, partner, and custom models that run on dedicated GPU capacity that Foundry manages, and lists Qwen models from the Hugging Face Collection as examples. Managed compute is billed hourly per accelerator SKU, with quota that is separate from Azure VM quota. Serverless API is for Foundry Models, including Foundry Models sold by Azure and select partner models, and Foundry Local on Azure Local runs on clusters that you own.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Models",
+   "unit": "Deployment overview for Microsoft Foundry Models",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/deployments-overview"
+  }
+ },
+ {
+  "id": 344,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "Your chat app uses a Global Provisioned deployment. During traffic bursts the deployment is fully utilized and returns 429 responses. You want overflow requests to be routed automatically to a standard deployment in the same Foundry resource, with per-request control for some calls. What should you configure?",
+  "options": [
+   {
+    "id": "A",
+    "text": "A Data Zone Batch deployment"
+   },
+   {
+    "id": "B",
+    "text": "Priority processing on the provisioned deployment"
+   },
+   {
+    "id": "C",
+    "text": "Spillover, by using the x-ms-spillover-deployment request header for per-request control"
+   },
+   {
+    "id": "D",
+    "text": "An Azure reservation for additional PTUs"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The provisioned throughput article describes spillover as an optional configuration that routes overflow requests to a corresponding standard deployment in the same Foundry resource when a provisioned deployment returns non-200 responses such as 429. Spillover can apply to all requests or be controlled per request with the x-ms-spillover-deployment header. An Azure reservation is only a billing discount and doesn't guarantee capacity, and batch deployments are asynchronous.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Models",
+   "unit": "Provisioned throughput for Foundry Models",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput"
+  }
+ },
+ {
+  "id": 345,
+  "topic": "plan-and-manage",
+  "type": "mc_multi",
+  "question": "You are planning a provisioned throughput deployment for a mission-critical copilot. Which TWO statements about PTU quota, capacity, and reservations are correct? Each correct answer presents a complete solution.",
+  "options": [
+   {
+    "id": "A",
+    "text": "PTU quota is model-independent; the same quota can be used to deploy any supported model"
+   },
+   {
+    "id": "B",
+    "text": "Purchasing an Azure reservation guarantees that PTU capacity is available in the region"
+   },
+   {
+    "id": "C",
+    "text": "PTU quota granted in East US can also be used for deployments in West Europe"
+   },
+   {
+    "id": "D",
+    "text": "Having PTU quota doesn't guarantee capacity, so you should create the deployment first and then purchase the reservation"
+   }
+  ],
+  "correct": [
+   "A",
+   "D"
+  ],
+  "explanation": "The provisioned throughput article states that PTUs are model-independent (you don't buy PTUs for a specific model) and that quota is granted per subscription, per region, and per deployment type, so East US quota doesn't carry over to West Europe. Quota doesn't guarantee capacity, and reservations are a financial discount that also doesn't guarantee capacity. The recommended order is to create deployments to confirm capacity, then purchase the reservation.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Models",
+   "unit": "Provisioned throughput for Foundry Models",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput"
+  }
+ },
+ {
+  "id": 346,
+  "topic": "plan-and-manage",
+  "type": "sequence",
+  "question": "You use the Azure CLI to add a Phi-4-mini-instruct deployment to an existing Foundry resource and then call it. Arrange the steps in the correct order.",
+  "items": [
+   {
+    "id": "S1",
+    "text": "Run az cognitiveservices account deployment show and confirm that provisioningState is Succeeded"
+   },
+   {
+    "id": "S2",
+    "text": "Sign in with az login and select the subscription with az account set"
+   },
+   {
+    "id": "S3",
+    "text": "Send requests to the /openai/v1/ route with the deployment name in the model field"
+   },
+   {
+    "id": "S4",
+    "text": "Run az cognitiveservices account list-models to find the model name, format, version, and SKU"
+   },
+   {
+    "id": "S5",
+    "text": "Run az cognitiveservices account deployment create with --model-name, --model-version, --model-format, --sku-name, and --sku-capacity"
+   }
+  ],
+  "correct_order": [
+   "S2",
+   "S4",
+   "S5",
+   "S1",
+   "S3"
+  ],
+  "explanation": "Deploy models using Azure CLI and Bicep walks through signing in and selecting the subscription, listing available models to identify the name, format, version, and SKU, creating the deployment, and verifying that provisioningState returns Succeeded. The model is ready to use only after provisioning completes, at which point you call the /openai/v1/ route and pass the deployment name in the model field.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Models",
+   "unit": "Deploy models using Azure CLI and Bicep",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/create-model-deployments"
+  }
+ },
+ {
+  "id": 347,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "You deploy Phi-4-mini-instruct by running az cognitiveservices account deployment create. Which parameter determines whether the deployment is Global Standard, Data Zone Standard, or a provisioned type?",
+  "options": [
+   {
+    "id": "A",
+    "text": "--model-format"
+   },
+   {
+    "id": "B",
+    "text": "--sku-name"
+   },
+   {
+    "id": "C",
+    "text": "--sku-capacity"
+   },
+   {
+    "id": "D",
+    "text": "--kind"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The CLI and Bicep article explains that each deployment type is represented by a SKU code in the CLI and ARM, such as GlobalStandard, so the --sku-name parameter selects the deployment type. --model-format indicates the provider offering the model (for example Microsoft), and --sku-capacity sets capacity. --kind AIServices is used with az cognitiveservices account create when you create the Foundry resource, not the deployment.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Models",
+   "unit": "Deploy models using Azure CLI and Bicep",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/create-model-deployments"
+  }
+ },
+ {
+  "id": 348,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "After deploying a model to your Foundry resource by using Bicep, you call it with the OpenAI v1 API. Which request pattern is correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Call https://<resource-name>.openai.azure.com/openai/v1/ with the model's catalog name and an api-version query parameter"
+   },
+   {
+    "id": "B",
+    "text": "Call the Azure Resource Manager endpoint management.azure.com with the deployment's resource ID"
+   },
+   {
+    "id": "C",
+    "text": "Call https://<resource-name>.openai.azure.com/openai/v1/ with the model version in a deployment-version header"
+   },
+   {
+    "id": "D",
+    "text": "Call https://<resource-name>.openai.azure.com/openai/v1/ and pass the deployment name in the model field, without an api-version parameter"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "The CLI and Bicep article says that to call the Foundry Models endpoint with the OpenAI v1 API, you call the /openai/v1/ route on https://<resource-name>.openai.azure.com and pass the deployment name in the model field of the request. The /openai/v1/ route uses implicit versioning, so you don't pass an api-version. Azure Resource Manager is the management plane for creating deployments, not for inference.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Models",
+   "unit": "Deploy models using Azure CLI and Bicep",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/create-model-deployments"
+  }
+ },
+ {
+  "id": 349,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "You saved version 3 of a prompt agent named support-agent in Microsoft Foundry. You now need to change its instructions while keeping the ability to roll back. What happens when you save the change?",
+  "options": [
+   {
+    "id": "A",
+    "text": "A new version is created because each saved version is immutable, and requests can target a specific version such as support-agent:3"
+   },
+   {
+    "id": "B",
+    "text": "Version 3 is updated in place, and the earlier configuration is discarded"
+   },
+   {
+    "id": "C",
+    "text": "You must rename the agent, for example to support-agent-v4, to create a new version"
+   },
+   {
+    "id": "D",
+    "text": "The change is stored as a draft of version 3 that persists after you leave the portal"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "The agent development lifecycle article states that each agent version is immutable after you save it, so any modification creates a new version, and that you can direct requests to specific versions for controlled deployment and rollback. In code you refer to an agent as <agent_name>:<version>. You can't change an agent's name after naming it, and unsaved draft changes are lost if you leave the Foundry portal.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service",
+   "unit": "Agent development lifecycle in Microsoft Foundry",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/development-lifecycle"
+  }
+ },
+ {
+  "id": 350,
+  "topic": "plan-and-manage",
+  "type": "sequence",
+  "question": "You follow the agent development lifecycle in Microsoft Foundry for a new prompt agent. Arrange the activities in the recommended order.",
+  "items": [
+   {
+    "id": "S1",
+    "text": "Save changes as versions"
+   },
+   {
+    "id": "S2",
+    "text": "Publish the agent as an agent application with a stable endpoint"
+   },
+   {
+    "id": "S3",
+    "text": "Choose an agent type: prompt, voice-based prompt, or hosted"
+   },
+   {
+    "id": "S4",
+    "text": "Evaluate quality and safety to catch regressions"
+   },
+   {
+    "id": "S5",
+    "text": "Add tools and data, and validate the configuration"
+   },
+   {
+    "id": "S6",
+    "text": "Create the agent and test it in the playground or in code"
+   }
+  ],
+  "correct_order": [
+   "S3",
+   "S6",
+   "S5",
+   "S1",
+   "S4",
+   "S2"
+  ],
+  "explanation": "The lifecycle checklist runs: choose an agent type; create the agent and start testing; add tools and data; save changes as versions; debug with tracing; evaluate quality and safety; publish and integrate; then monitor and iterate. Saving a version must come before full evaluations, because evaluations and conversation history require saved changes, and evaluation should happen before publishing to catch regressions.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Foundry Agent Service",
+   "unit": "Agent development lifecycle in Microsoft Foundry",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/development-lifecycle"
+  }
+ },
+ {
+  "id": 351,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "You add the microsoft/ai-agent-evals GitHub Action to a workflow to compare two versions of a Foundry agent named triage-agent. Which value should you set for the agent-ids input?",
+  "options": [
+   {
+    "id": "A",
+    "text": "triage-agent:1,triage-agent:2"
+   },
+   {
+    "id": "B",
+    "text": "triage-agent"
+   },
+   {
+    "id": "C",
+    "text": "asst_triage_agent_v1;asst_triage_agent_v2"
+   },
+   {
+    "id": "D",
+    "text": "/agents/triage-agent/versions/2"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "The GitHub Action article defines agent-ids as the ID of one or more agents in the format agent-name:version, with multiple agents comma-separated and compared by using statistical tests. The optional baseline-agent-id input sets the baseline; if it isn't provided, the first agent is used. A bare agent name doesn't identify the versions to compare.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Observability",
+   "unit": "How to run an evaluation in GitHub Action",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/evaluation-github-action"
+  }
+ },
+ {
+  "id": 352,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "A GitHub Actions workflow runs evaluations of Foundry agents. Security policy forbids storing client secrets in GitHub. What is the recommended way to authenticate the workflow?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Store a Foundry project API key as a repository secret"
+   },
+   {
+    "id": "B",
+    "text": "Use Microsoft Entra ID through the azure/login action with OpenID Connect federated credentials, and grant the job id-token: write permission"
+   },
+   {
+    "id": "C",
+    "text": "Store AZURE_CLIENT_SECRET in a protected GitHub environment"
+   },
+   {
+    "id": "D",
+    "text": "Use a GitHub personal access token that has access to the Foundry project"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The GitHub Action article recommends Microsoft Entra ID, automated with the Azure Login action and OpenID Connect; the sample workflow grants id-token: write and signs in with azure/login by using client, tenant, and subscription IDs. For the azd quality gate, the article explicitly says not to add AZURE_CLIENT_SECRET because OIDC replaces it. API keys and personal access tokens are long-lived secrets, which the policy forbids.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Observability",
+   "unit": "How to run an evaluation in GitHub Action",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/evaluation-github-action"
+  }
+ },
+ {
+  "id": 353,
+  "topic": "plan-and-manage",
+  "type": "sequence",
+  "question": "You configure a pull request quality gate that uses the azd evaluation extension for an evaluation-only project. Arrange the lifecycle steps in the correct order.",
+  "items": [
+   {
+    "id": "S1",
+    "text": "Run azd ai eval run show <run-id> --eval ci-f1-quality --wait --fail-on pass-rate=0.8"
+   },
+   {
+    "id": "S2",
+    "text": "Run azd ai eval create ci-f1-quality --no-prompt to register the checked-in datasets, evaluators, and evaluation"
+   },
+   {
+    "id": "S3",
+    "text": "Export the run with azd ai eval run output export, then validate it before uploading allowlisted evidence"
+   },
+   {
+    "id": "S4",
+    "text": "Run azd ai eval run start --eval ci-f1-quality --no-prompt --no-wait -o json"
+   },
+   {
+    "id": "S5",
+    "text": "Read .run_id from the captured JSON without writing it to the log"
+   }
+  ],
+  "correct_order": [
+   "S2",
+   "S4",
+   "S5",
+   "S1",
+   "S3"
+  ],
+  "explanation": "The GitHub Action article's \"Run the exact evaluation\" section gives this order: reconcile the checked-in definition (azd ai eval create for an evaluation-only project), start the run asynchronously with --no-wait, read .run_id from the captured JSON, run show with --wait and --fail-on pass-rate=0.8 to enforce the gate, export that exact run, and validate before uploading allowlisted evidence. The run ID is needed for both show and export, so it must be captured first.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Observability",
+   "unit": "How to run an evaluation in GitHub Action",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/evaluation-github-action"
+  }
+ },
+ {
+  "id": 354,
+  "topic": "plan-and-manage",
+  "type": "mc_multi",
+  "question": "You configure a GitHub OIDC identity for an azd evaluation quality gate that reconciles by using azd up. Following least privilege, which TWO role assignments should you make? Each correct answer presents part of the solution.",
+  "options": [
+   {
+    "id": "A",
+    "text": "Contributor at the subscription scope"
+   },
+   {
+    "id": "B",
+    "text": "Contributor at the dedicated resource group scope"
+   },
+   {
+    "id": "C",
+    "text": "Foundry User at the Foundry project scope"
+   },
+   {
+    "id": "D",
+    "text": "Foundry Account Owner at the subscription scope"
+   }
+  ],
+  "correct": [
+   "B",
+   "C"
+  ],
+  "explanation": "The GitHub Action article says to assign the identity only Foundry User at the Foundry project scope and, if you reconcile with azd up, Contributor at the dedicated resource group scope, because azd up records an Azure Resource Manager deployment. It explicitly says not to assign Contributor at the subscription scope. Foundry Account Owner is far broader than running evaluations requires.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Observability",
+   "unit": "How to run an evaluation in GitHub Action",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/evaluation-github-action"
+  }
+ },
+ {
+  "id": 355,
+  "topic": "plan-and-manage",
+  "type": "mc_single",
+  "question": "In a pull request workflow, the command azd ai eval run show <run-id> --eval ci-f1-quality --wait --fail-on pass-rate=0.8 exits with code 1. How can the workflow distinguish a quality regression from an operational failure?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Exit code 1 always means a quality breach; operational failures return exit code 2"
+   },
+   {
+    "id": "B",
+    "text": "Rerun the job by using the pull_request_target trigger, which reports the failure type"
+   },
+   {
+    "id": "C",
+    "text": "Operational failures are reported only in the uploaded evidence artifact"
+   },
+   {
+    "id": "D",
+    "text": "Check whether the output contains the message \"evaluation quality gate not met\", because the azd CLI exits with code 1 in both cases"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "The GitHub Action article explains that the azd CLI collapses an extension's exit code, so the command exits with code 1 both for a quality breach and for an operational failure. A quality breach prints the gate reason and the message \"evaluation quality gate not met\"; exit code 1 without that message indicates an operational failure such as authentication, network, or incomplete results. The workflow must not use pull_request_target.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Observability",
+   "unit": "How to run an evaluation in GitHub Action",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/evaluation-github-action"
+  }
+ }
+]

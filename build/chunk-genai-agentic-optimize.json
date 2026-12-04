@@ -1,0 +1,1734 @@
+[
+ {
+  "id": 276,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You are building an app on a non-reasoning GPT model in Azure OpenAI in Foundry Models that drafts legal contract clauses. The deployment is called with temperature 1.0 and top_p 1.0, and reviewers report that the wording varies too much from run to run. Following the Microsoft prompt engineering guidance, what should you do?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Raise temperature to 1.5 and lower top_p to 0.2 so that the model explores fewer tokens"
+   },
+   {
+    "id": "B",
+    "text": "Lower temperature to a low value such as 0.2 and leave top_p unchanged"
+   },
+   {
+    "id": "C",
+    "text": "Lower both temperature and top_p to 0.1 in the same change"
+   },
+   {
+    "id": "D",
+    "text": "Set presence_penalty to 2.0 so that the model reuses the same wording"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The prompt engineering techniques article says temperature can be set between 0 and 2: a higher value such as 0.7 makes output more random, while a lower value such as 0.2 makes it more focused, and a much lower temperature is recommended for legal documents. Top_p also controls randomness, but the general recommendation is to alter one of the two parameters at a time, not both. A positive presence_penalty pushes the model toward new topics rather than consistent wording.",
+  "source": {
+   "path": "Azure OpenAI in Foundry Models documentation",
+   "module": "Prompt engineering",
+   "unit": "Prompt engineering techniques",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+  }
+ },
+ {
+  "id": 277,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "A product-description generator that uses the Chat Completions API keeps repeating the same sentence verbatim in long outputs. You want to discourage this by penalizing tokens according to how often they have already appeared in the text so far. Which request parameter should you set to a positive value?",
+  "options": [
+   {
+    "id": "A",
+    "text": "presence_penalty"
+   },
+   {
+    "id": "B",
+    "text": "logit_bias"
+   },
+   {
+    "id": "C",
+    "text": "top_p"
+   },
+   {
+    "id": "D",
+    "text": "frequency_penalty"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "In the Create a chat completion reference, frequency_penalty is a number between -2.0 and 2.0, and positive values penalize new tokens based on their existing frequency in the text so far, decreasing the likelihood that the model repeats the same line verbatim. presence_penalty uses the same range but penalizes tokens based on whether they appear at all, which increases the likelihood of talking about new topics. logit_bias adjusts specific token IDs by a bias from -100 to 100 and is not a frequency-based penalty.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "REST API reference",
+   "unit": "Create a chat completion",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/reference/rest/chat-create-chat-completion"
+  }
+ },
+ {
+  "id": 278,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You are writing the system message for an internal technical support assistant built on Azure OpenAI. Testers find that when the assistant lacks the information to answer, it invents an answer. Following the system message design checklist, what should you add to the system message?",
+  "options": [
+   {
+    "id": "A",
+    "text": "More few-shot examples of successful answers so the model imitates them"
+   },
+   {
+    "id": "B",
+    "text": "An instruction to raise its own temperature when it is uncertain"
+   },
+   {
+    "id": "C",
+    "text": "A \"when unsure\" policy: ask a clarifying question if information is missing and, if it still can't answer, say that it doesn't know"
+   },
+   {
+    "id": "D",
+    "text": "A statement that the system message has priority, placed after the user message"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The system message design checklist includes adding a \"when unsure\" policy that tells the model what to do when a request is ambiguous, out of scope, or when the model lacks information, and the article's technical support example asks a clarifying question and otherwise says it doesn't know. The article stresses making fallback behavior explicit. Few-shot examples of good answers don't define what to do when information is missing, and the system message normally appears first in the conversation, not after the user message.",
+  "source": {
+   "path": "Azure OpenAI in Foundry Models documentation",
+   "module": "Prompt engineering",
+   "unit": "System message design for Azure OpenAI",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/advanced-prompt-engineering"
+  }
+ },
+ {
+  "id": 279,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "Your Python application calls an o-series reasoning model deployment through the Chat Completions API:\n\nclient.chat.completions.create(model=deployment, messages=msgs, max_tokens=800)\n\nThe request is rejected. You still need to cap the total number of tokens the model generates. What should you change?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Replace max_tokens with max_completion_tokens"
+   },
+   {
+    "id": "B",
+    "text": "Replace max_tokens with max_output_tokens in the Chat Completions request"
+   },
+   {
+    "id": "C",
+    "text": "Remove max_tokens and add four stop sequences instead"
+   },
+   {
+    "id": "D",
+    "text": "Keep max_tokens and set reasoning_effort to \"none\""
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "The reasoning models article states that reasoning models only work with the max_completion_tokens parameter when you use the Chat Completions API, and that you use max_output_tokens with the Responses API instead. max_tokens is in the list of unsupported parameters for reasoning models. Both max_completion_tokens and max_output_tokens cap reasoning tokens, visible output tokens and formatting tokens together.",
+  "source": {
+   "path": "Azure OpenAI in Foundry Models documentation",
+   "module": "Reasoning models",
+   "unit": "Azure OpenAI reasoning models - GPT-6 Astra and GPT-5",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning"
+  }
+ },
+ {
+  "id": 280,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "A Responses API call to a reasoning model returns the following, with no visible answer text:\n\n{\"status\": \"incomplete\", \"incomplete_details\": {\"reason\": \"max_output_tokens\"}}\n\nYou are still learning how many tokens this workload uses. What does Microsoft recommend?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Switch to max_tokens, because max_output_tokens doesn't include reasoning tokens"
+   },
+   {
+    "id": "B",
+    "text": "Set temperature to 0 so that the model spends fewer tokens on reasoning"
+   },
+   {
+    "id": "C",
+    "text": "Treat the result as an empty answer, because incomplete responses aren't billed"
+   },
+   {
+    "id": "D",
+    "text": "Reserve at least 25,000 tokens for reasoning and output, then tune the buffer once you know typical reasoning token use"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "The reasoning models article explains that hitting the token cap can happen before the model produces any visible output: you pay for input and reasoning tokens but receive no answer, so you should check status on every response. It recommends reserving at least 25,000 tokens for reasoning and output while you get a feel for a workload, and then tuning the buffer. max_output_tokens already covers reasoning tokens, and temperature isn't supported by most reasoning models.",
+  "source": {
+   "path": "Azure OpenAI in Foundry Models documentation",
+   "module": "Reasoning models",
+   "unit": "Azure OpenAI reasoning models - GPT-6 Astra and GPT-5",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning"
+  }
+ },
+ {
+  "id": 281,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "A travel agency's chat app already uses a detailed system message and few-shot examples, and it grounds answers in the hotel catalog with RAG. Answers are now factually accurate, but the model still follows the company's brand voice and response format inconsistently. Which optimization should you add next?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Fine-tune the model on high-quality examples that show the desired style, tone and format"
+   },
+   {
+    "id": "B",
+    "text": "Add more documents to the Azure AI Search index"
+   },
+   {
+    "id": "C",
+    "text": "Change the retrieval from hybrid search to keyword search"
+   },
+   {
+    "id": "D",
+    "text": "Raise the temperature so that the model varies its tone less"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "The fine-tuning unit says that when the model ignores or inconsistently follows instructions even with detailed system messages and few-shot examples, it might be time to fine-tune, and it lists consistent style and tone and specific output formats as common use cases. Fine-tuning adjusts the model's weights to match the patterns in the training data. Adding search content improves knowledge and accuracy (RAG), not behavioral consistency.",
+  "source": {
+   "path": "Develop generative AI apps in Azure",
+   "module": "Optimize generative AI model performance with Microsoft Foundry",
+   "unit": "Fine-tune a model for consistent behavior",
+   "url": "https://learn.microsoft.com/en-us/training/modules/optimize-generative-ai-model-performance/4-fine-tune-model"
+  }
+ },
+ {
+  "id": 282,
+  "topic": "genai-agentic",
+  "type": "mc_multi",
+  "question": "You are moving a Chat Completions workload from a GPT-4o deployment to an o3-mini reasoning model deployment. Which TWO request parameters must you remove because reasoning models other than GPT-6 Astra don't support them?",
+  "options": [
+   {
+    "id": "A",
+    "text": "temperature"
+   },
+   {
+    "id": "B",
+    "text": "reasoning_effort"
+   },
+   {
+    "id": "C",
+    "text": "presence_penalty"
+   },
+   {
+    "id": "D",
+    "text": "max_completion_tokens"
+   }
+  ],
+  "correct": [
+   "A",
+   "C"
+  ],
+  "explanation": "The reasoning models article lists the parameters that reasoning models other than GPT-6 Astra don't support: temperature, top_p, presence_penalty, frequency_penalty, logprobs, top_logprobs, logit_bias and max_tokens. reasoning_effort and max_completion_tokens are the controls you use with reasoning models instead: reasoning_effort sets how much the model thinks, and max_completion_tokens caps generated tokens on Chat Completions.",
+  "source": {
+   "path": "Azure OpenAI in Foundry Models documentation",
+   "module": "Reasoning models",
+   "unit": "Azure OpenAI reasoning models - GPT-6 Astra and GPT-5",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning"
+  }
+ },
+ {
+  "id": 283,
+  "topic": "genai-agentic",
+  "type": "mc_multi",
+  "question": "A chat completions deployment produces long responses and users complain that answers are slow. You want to reduce the number of tokens generated per request. Which TWO actions does the Azure OpenAI performance guidance recommend?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Set n to 3 and keep the shortest choice"
+   },
+   {
+    "id": "B",
+    "text": "Set max_tokens as low as possible on each call"
+   },
+   {
+    "id": "C",
+    "text": "Raise top_p to 1.0"
+   },
+   {
+    "id": "D",
+    "text": "Include stop sequences to prevent generating extra content"
+   }
+  ],
+  "correct": [
+   "B",
+   "D"
+  ],
+  "explanation": "The performance and latency article explains that generation is a sequential, token-by-token process, so fewer generated tokens means lower latency. Its ways to reduce tokens are setting max_tokens as low as possible, including stop sequences to prevent extra content, and generating fewer responses. Setting n above 1 produces multiple outputs per request and increases latency. The article also notes that max_tokens only changes the response length and might truncate it; it doesn't change quality.",
+  "source": {
+   "path": "Azure OpenAI in Foundry Models documentation",
+   "module": "Performance and monitoring",
+   "unit": "Azure OpenAI in Microsoft Foundry Models performance & latency",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/latency"
+  }
+ },
+ {
+  "id": 284,
+  "topic": "genai-agentic",
+  "type": "sequence",
+  "question": "You are optimizing a generative AI app in Microsoft Foundry and want to follow the recommended decision framework, which starts simple and adds complexity only when needed. Arrange the steps in the recommended order.",
+  "items": [
+   {
+    "id": "S1",
+    "text": "Add fine-tuning if the model doesn't reliably keep the desired style, tone or format despite detailed prompts"
+   },
+   {
+    "id": "S2",
+    "text": "Start with prompt engineering: test system messages, few-shot examples and parameter tuning, then evaluate the results"
+   },
+   {
+    "id": "S3",
+    "text": "Add RAG with Azure AI Search if the model needs specific, current or private data to answer correctly"
+   },
+   {
+    "id": "S4",
+    "text": "Combine the strategies as needed for the application's requirements"
+   }
+  ],
+  "correct_order": [
+   "S2",
+   "S3",
+   "S1",
+   "S4"
+  ],
+  "explanation": "The Compare and combine optimization strategies unit gives the decision framework: start with prompt engineering, add RAG if accuracy matters, add fine-tuning if consistency matters, and combine as needed. Prompt engineering has the lowest time, complexity and cost, while fine-tuning has the highest upfront investment. RAG optimizes for context (accuracy), and fine-tuning optimizes the model for consistent behavior.",
+  "source": {
+   "path": "Develop generative AI apps in Azure",
+   "module": "Optimize generative AI model performance with Microsoft Foundry",
+   "unit": "Compare and combine optimization strategies",
+   "url": "https://learn.microsoft.com/en-us/training/modules/optimize-generative-ai-model-performance/5-compare-combine-strategies"
+  }
+ },
+ {
+  "id": 285,
+  "topic": "genai-agentic",
+  "type": "hotspot",
+  "question": "You are improving prompts for a GPT-4-class chat model. Complete the statements.\n\nThe model gives more weight to text near the end of a long prompt, so you repeat the key instruction at the end. This addresses [B1].\nYou end the prompt with \"One possible search query is:\" so that the model returns a single query. This technique is [B2].\nYou instruct the model to respond with \"not found\" when the answer isn't in the supplied text, to avoid false answers. This best practice is [B3].\nYou separate sources with --- so that --- can also act as a stopping condition. This technique is [B4].",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1: what repeating the instruction addresses",
+    "options": [
+     {
+      "id": "a",
+      "text": "recency bias"
+     },
+     {
+      "id": "b",
+      "text": "token overflow"
+     },
+     {
+      "id": "c",
+      "text": "prompt injection"
+     },
+     {
+      "id": "d",
+      "text": "grounding loss"
+     }
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2: ending the prompt with a partial answer",
+    "options": [
+     {
+      "id": "a",
+      "text": "few-shot learning"
+     },
+     {
+      "id": "b",
+      "text": "chain-of-thought prompting"
+     },
+     {
+      "id": "c",
+      "text": "priming the output"
+     },
+     {
+      "id": "d",
+      "text": "use of affordances"
+     }
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3: offering an alternative path",
+    "options": [
+     {
+      "id": "a",
+      "text": "double down"
+     },
+     {
+      "id": "b",
+      "text": "give the model an \"out\""
+     },
+     {
+      "id": "c",
+      "text": "be descriptive"
+     },
+     {
+      "id": "d",
+      "text": "space efficiency"
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B4",
+    "prompt": "B4: separators between sections",
+    "options": [
+     {
+      "id": "a",
+      "text": "break the task down"
+     },
+     {
+      "id": "b",
+      "text": "supporting content"
+     },
+     {
+      "id": "c",
+      "text": "add clear syntax"
+     },
+     {
+      "id": "d",
+      "text": "specifying the output structure"
+     }
+    ],
+    "correct": "c"
+   }
+  ],
+  "explanation": "The prompt engineering techniques article says models can be susceptible to recency bias, so it's worth repeating instructions at the end of the prompt. Priming the output means adding a cue at the end, such as \"One possible search query is:\", to get the desired form. Giving the model an \"out\" (for example, respond with \"not found\") helps it avoid generating false responses, and adding clear syntax such as --- separators makes intent clear and lets --- serve as a stopping condition.",
+  "source": {
+   "path": "Azure OpenAI in Foundry Models documentation",
+   "module": "Prompt engineering",
+   "unit": "Prompt engineering techniques",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+  }
+ },
+ {
+  "id": 286,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You build a C# copywriter-reviewer group chat with Microsoft Agent Framework:\n\nvar workflow = AgentWorkflowBuilder\n    .CreateGroupChatBuilderWith(agents => new RoundRobinGroupChatManager(agents) { MaximumIterationCount = 10 })\n    .AddParticipants(writer, reviewer)\n    .Build();\n\nThe self-critique loop must end as soon as the Reviewer's latest message approves the draft, and must still stop after 10 turns at most. What should you do?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Lower MaximumIterationCount to 2 so that the reviewer always gets the last word"
+   },
+   {
+    "id": "B",
+    "text": "Replace the group chat with AgentWorkflowBuilder.BuildSequential(writer, reviewer)"
+   },
+   {
+    "id": "C",
+    "text": "Add a third agent that summarizes the conversation after every turn"
+   },
+   {
+    "id": "D",
+    "text": "Create a manager that derives from RoundRobinGroupChatManager, override ShouldTerminateAsync to check whether the last message is from the Reviewer and contains \"approve\", and keep MaximumIterationCount = 10"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "The group chat page's custom speaker selection example defines an ApprovalBasedManager that derives from RoundRobinGroupChatManager and overrides ShouldTerminateAsync. It ends the chat when the last message's AuthorName is the approver and its text contains \"approve\", and it's used with MaximumIterationCount = 10 so the turn cap still applies. Lowering the iteration count stops the loop whether or not the draft was approved. A sequential workflow can't loop back to the writer.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Workflow orchestrations",
+   "unit": "Microsoft Agent Framework Workflows Orchestrations - Group Chat",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/group-chat"
+  }
+ },
+ {
+  "id": 287,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You call a GPT-5 series reasoning model with the Responses API in Python and want the response to include a summary of the model's chain-of-thought reasoning. Which setting should you add to the request?",
+  "options": [
+   {
+    "id": "A",
+    "text": "reasoning={\"summary\": \"auto\"}"
+   },
+   {
+    "id": "B",
+    "text": "reasoning={\"summary\": \"concise\"}"
+   },
+   {
+    "id": "C",
+    "text": "text={\"verbosity\": \"high\"}"
+   },
+   {
+    "id": "D",
+    "text": "max_output_tokens=50000, so that the reasoning tokens appear in the message content"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "The reasoning models article shows the reasoning summary parameter with the Responses API: reasoning={\"effort\": ..., \"summary\": \"auto\"}, where the allowed values are auto, concise or detailed, and the GPT-5 series don't support concise. verbosity controls how concise the visible output is, not the reasoning summary. Reasoning tokens never appear in the message content, whatever token cap you set.",
+  "source": {
+   "path": "Azure OpenAI in Foundry Models documentation",
+   "module": "Reasoning models",
+   "unit": "Azure OpenAI reasoning models - GPT-6 Astra and GPT-5",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning"
+  }
+ },
+ {
+  "id": 288,
+  "topic": "genai-agentic",
+  "type": "hotspot",
+  "question": "You choose reasoning_effort values for three workloads that use reasoning models supporting all of the listed values. Select the value that the Azure OpenAI reasoning guidance recommends for each workload.",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1: latency-critical voice classification that doesn't benefit from reasoning",
+    "options": [
+     {
+      "id": "a",
+      "text": "none"
+     },
+     {
+      "id": "b",
+      "text": "medium"
+     },
+     {
+      "id": "c",
+      "text": "high"
+     },
+     {
+      "id": "d",
+      "text": "xhigh"
+     }
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2: a balanced starting point for a workload that involves planning and judgment",
+    "options": [
+     {
+      "id": "a",
+      "text": "none"
+     },
+     {
+      "id": "b",
+      "text": "low"
+     },
+     {
+      "id": "c",
+      "text": "medium"
+     },
+     {
+      "id": "d",
+      "text": "xhigh"
+     }
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3: deep research and long-running agentic tasks, where evaluations show a gain that justifies extra latency and cost",
+    "options": [
+     {
+      "id": "a",
+      "text": "low"
+     },
+     {
+      "id": "b",
+      "text": "medium"
+     },
+     {
+      "id": "c",
+      "text": "high"
+     },
+     {
+      "id": "d",
+      "text": "xhigh"
+     }
+    ],
+    "correct": "d"
+   }
+  ],
+  "explanation": "The reasoning effort table recommends none for latency-critical work that doesn't benefit from reasoning or chained tool calls, such as voice, fast retrieval and classification. medium is described as a balanced starting point for most workloads, especially those that involve planning, complex reasoning or judgment. xhigh is for deep research, asynchronous workflows and long-running agentic tasks when evaluations show a gain that justifies the extra latency and cost. Supported values and defaults vary by model.",
+  "source": {
+   "path": "Azure OpenAI in Foundry Models documentation",
+   "module": "Reasoning models",
+   "unit": "Azure OpenAI reasoning models - GPT-6 Astra and GPT-5",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning"
+  }
+ },
+ {
+  "id": 289,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You are writing the developer message for a reasoning model that runs a long, research-heavy agentic workflow. According to the prompting guidance for reasoning models, what should the message contain?",
+  "options": [
+   {
+    "id": "A",
+    "text": "A prescribed list of every intermediate reasoning step that the model must follow"
+   },
+   {
+    "id": "B",
+    "text": "A clear goal, firm constraints, an explicit output contract, a definition of what counts as done, and how the model should verify its own work"
+   },
+   {
+    "id": "C",
+    "text": "\"Think step by step\" instructions combined with a low temperature"
+   },
+   {
+    "id": "D",
+    "text": "An instruction to print its complete reasoning before the final answer"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The reasoning models article says these models work best with a clear goal, firm constraints and an explicit output contract, and unlike non-reasoning models they don't need every intermediate step prescribed. For agentic or research-heavy workflows, it recommends defining what counts as done and how the model should verify its own work. It also advises treating reasoning_effort as a tuning knob rather than the first thing to change when quality drops.",
+  "source": {
+   "path": "Azure OpenAI in Foundry Models documentation",
+   "module": "Reasoning models",
+   "unit": "Azure OpenAI reasoning models - GPT-6 Astra and GPT-5",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning"
+  }
+ },
+ {
+  "id": 290,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You build a marketing workflow with Microsoft Agent Framework. A writer agent drafts a slogan, a reviewer agent critiques it, and the writer revises over several rounds until the reviewer approves. All agents must see the full conversation history. Which built-in orchestration should you use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Sequential"
+   },
+   {
+    "id": "B",
+    "text": "Concurrent"
+   },
+   {
+    "id": "C",
+    "text": "Handoff"
+   },
+   {
+    "id": "D",
+    "text": "Group chat"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "The group chat orchestration page describes a collaborative conversation coordinated by an orchestrator that selects the next speaker, and lists iterative refinement and writer-reviewer workflows as ideal uses. All agents see the full, synchronized conversation history. The page recommends sequential orchestration only when strict sequential processing is needed. Concurrent orchestration is for independent work, and handoff is for direct agent-to-agent transfers of control.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Workflow orchestrations",
+   "unit": "Microsoft Agent Framework Workflows Orchestrations - Group Chat",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/group-chat"
+  }
+ },
+ {
+  "id": 291,
+  "topic": "genai-agentic",
+  "type": "hotspot",
+  "question": "You build a writer-reviewer self-critique loop in Python with Agent Framework:\n\nworkflow = GroupChatBuilder(\n    participants=[writer, reviewer],\n    [B1]=lambda conversation: len(conversation) >= 6,\n    [B2]=round_robin_selector,\n    [B3]=[writer, reviewer],\n).build()\n\nB1 must stop the conversation after six messages, B2 must select the next speaker with a plain Python function, and B3 must surface each participant's response as \"intermediate\" events.",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1",
+    "options": [
+     {
+      "id": "a",
+      "text": "max_rounds"
+     },
+     {
+      "id": "b",
+      "text": "termination_condition"
+     },
+     {
+      "id": "c",
+      "text": "stop_after"
+     },
+     {
+      "id": "d",
+      "text": "manager"
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2",
+    "options": [
+     {
+      "id": "a",
+      "text": "orchestrator_agent"
+     },
+     {
+      "id": "b",
+      "text": "speaker_selector"
+     },
+     {
+      "id": "c",
+      "text": "selection_func"
+     },
+     {
+      "id": "d",
+      "text": "manager"
+     }
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3",
+    "options": [
+     {
+      "id": "a",
+      "text": "output_from"
+     },
+     {
+      "id": "b",
+      "text": "intermediate_output_from"
+     },
+     {
+      "id": "c",
+      "text": "stream_from"
+     },
+     {
+      "id": "d",
+      "text": "participants_output"
+     }
+    ],
+    "correct": "b"
+   }
+  ],
+  "explanation": "In the Python group chat samples, GroupChatBuilder takes participants, a termination_condition callable such as lambda conversation: len(conversation) >= 4, and a speaker-selection strategy supplied as selection_func (a simple function that receives GroupChatState), orchestrator_agent (an agent-based orchestrator) or orchestrator (custom logic). Passing intermediate_output_from=[...] surfaces the listed participants' outputs as \"intermediate\" events, in addition to the orchestrator's terminal \"output\" event.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Workflow orchestrations",
+   "unit": "Microsoft Agent Framework Workflows Orchestrations - Group Chat",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/group-chat"
+  }
+ },
+ {
+  "id": 292,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You want to evaluate whether a support agent in Microsoft Foundry keeps consistent reasoning and topic flow across an entire multi-turn conversation, not just within individual responses. You use the builtin.coherence evaluator. What must you configure?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Set evaluation_level=\"conversation\" on the evaluation run and map a messages field that contains the full conversation in OpenAI message format"
+   },
+   {
+    "id": "B",
+    "text": "Map query and response for the last turn only and lower the pass threshold to 1"
+   },
+   {
+    "id": "C",
+    "text": "Replace builtin.coherence with builtin.fluency, because only fluency supports conversations"
+   },
+   {
+    "id": "D",
+    "text": "Remove deployment_name, because conversation-level scoring doesn't use an LLM judge"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "The general purpose evaluators page says coherence can evaluate full conversations when you set evaluation_level=\"conversation\" on the evaluation run, so the evaluator assesses logical flow across the whole interaction. Conversation-level evaluation requires the messages field in the data mapping, containing the full conversation array in OpenAI message format. Coherence is an LLM-as-judge evaluator that requires deployment_name, and mapping only the last turn wouldn't capture consistency across turns.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Evaluation evaluators",
+   "unit": "General Purpose Evaluators for Generative AI",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/general-purpose-evaluators"
+  }
+ },
+ {
+  "id": 293,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You add integration tests for a multi-agent orchestration that drafts customer replies. Tests fail intermittently because the wording of agent outputs changes between runs, even when the answers are acceptable. According to the Azure Architecture Center, how should these tests assess output quality?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Use exact-match assertions against stored golden outputs"
+   },
+   {
+    "id": "B",
+    "text": "Test only the final agent's output and skip individual agents"
+   },
+   {
+    "id": "C",
+    "text": "Use scoring rubrics or language-model-as-judge evaluations"
+   },
+   {
+    "id": "D",
+    "text": "Disable instrumentation during tests so that runs are reproducible"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The observability and testing guidance in AI Agent Orchestration Patterns says agent outputs are nondeterministic, so integration tests for multi-agent workflows should use scoring rubrics or language-model-as-judge evaluations rather than exact-match assertions. The same guidance recommends instrumenting all agent operations and handoffs, and monitoring and testing each agent individually as well as the system as a whole.",
+  "source": {
+   "path": "Azure Architecture Center",
+   "module": "AI and machine learning guides",
+   "unit": "AI Agent Orchestration Patterns",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+  }
+ },
+ {
+  "id": 294,
+  "topic": "genai-agentic",
+  "type": "mc_multi",
+  "question": "You design a maker-checker loop (also called a reflection or critic loop) in which a checker agent evaluates a maker agent's drafts and sends feedback until it approves. Which THREE design elements does the Azure Architecture Center recommend?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Clear acceptance criteria so that the checker makes consistent pass or fail decisions"
+   },
+   {
+    "id": "B",
+    "text": "An iteration cap to prevent infinite refinement loops"
+   },
+   {
+    "id": "C",
+    "text": "Fallback behavior for when the cap is reached, such as escalation to a human reviewer"
+   },
+   {
+    "id": "D",
+    "text": "Free-form turn order with no turn-based sequence driven by the chat manager"
+   }
+  ],
+  "correct": [
+   "A",
+   "B",
+   "C"
+  ],
+  "explanation": "The AI Agent Orchestration Patterns article describes maker-checker loops as a type of group chat orchestration. They need clear acceptance criteria for the checker, an iteration cap to prevent infinite refinement, and fallback behavior when the cap is reached, such as escalation to a human reviewer or a quality warning alongside the best result. Although group chat generally doesn't require agents to take turns, the maker-checker loop requires a formal turn-based sequence driven by the chat manager.",
+  "source": {
+   "path": "Azure Architecture Center",
+   "module": "AI and machine learning guides",
+   "unit": "AI Agent Orchestration Patterns",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+  }
+ },
+ {
+  "id": 295,
+  "topic": "genai-agentic",
+  "type": "sequence",
+  "question": "In an Agent Framework group chat used for iterative self-critique, agents don't share one session instance; the orchestrator keeps their context synchronized. Arrange what happens after a participant's turn, in order.",
+  "items": [
+   {
+    "id": "S1",
+    "text": "The orchestrator broadcasts the response to all other participating agents"
+   },
+   {
+    "id": "S2",
+    "text": "A participant agent completes its turn and returns a response"
+   },
+   {
+    "id": "S3",
+    "text": "The selected agent generates its response by using the updated conversation history"
+   },
+   {
+    "id": "S4",
+    "text": "The orchestrator decides the next speaker and sends a request to that agent"
+   }
+  ],
+  "correct_order": [
+   "S2",
+   "S1",
+   "S4",
+   "S3"
+  ],
+  "explanation": "The Context Synchronization section of the group chat page explains that agents don't share the same session instance. Instead, the orchestrator broadcasts each agent's response to all other agents after its turn. It then decides the next speaker and sends a request to the selected agent, which now has the updated conversation history for its response. Separate sessions are used because different agent types might implement the AgentSession abstraction differently.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Workflow orchestrations",
+   "unit": "Microsoft Agent Framework Workflows Orchestrations - Group Chat",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/group-chat"
+  }
+ },
+ {
+  "id": 296,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "Your Python agent built with Microsoft Agent Framework exports OpenTelemetry telemetry to Application Insights. You need a chart of the number of tokens consumed by the agent's model calls. Which Agent Framework metric should you chart?",
+  "options": [
+   {
+    "id": "A",
+    "text": "agent_framework.function.invocation.duration"
+   },
+   {
+    "id": "B",
+    "text": "gen_ai.client.operation.duration"
+   },
+   {
+    "id": "C",
+    "text": "invoke_agent"
+   },
+   {
+    "id": "D",
+    "text": "gen_ai.client.token.usage"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "The Agent Framework observability page lists the metrics created for chat operations: gen_ai.client.operation.duration (histogram of operation duration in seconds) and gen_ai.client.token.usage (histogram of token usage in number of tokens). agent_framework.function.invocation.duration measures function tool execution time. invoke_agent <agent_name> is the top-level span for each agent invocation, not a metric.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Agents",
+   "unit": "Observability",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/agents/observability"
+  }
+ },
+ {
+  "id": 297,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "A Python app uses FoundryChatClient from agent_framework.foundry with a Microsoft Foundry project that is connected to Application Insights. You want traces to appear in Foundry with minimal setup and without copying the Application Insights connection string into the app. What should the app call?",
+  "options": [
+   {
+    "id": "A",
+    "text": "await client.configure_azure_monitor(enable_live_metrics=True)"
+   },
+   {
+    "id": "B",
+    "text": "configure_otel_providers(exporters=[OTLPSpanExporter(endpoint=\"http://localhost:4317\")])"
+   },
+   {
+    "id": "C",
+    "text": "enable_instrumentation(enable_sensitive_data=True) and nothing else"
+   },
+   {
+    "id": "D",
+    "text": "opentelemetry-instrument --traces_exporter console python app.py"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "The observability page shows that for Foundry projects you can call configure_azure_monitor() directly on FoundryChatClient. It configures Azure Monitor with the connection string from the Foundry project and sets the resource for you, and it requires the azure-monitor-opentelemetry package. enable_instrumentation() only activates Agent Framework's telemetry code paths and doesn't configure an exporter. The OTLP exporter and console examples send telemetry elsewhere.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Agents",
+   "unit": "Observability",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/agents/observability"
+  }
+ },
+ {
+  "id": 298,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "Your application already sets up Azure Monitor with configure_azure_monitor() from the azure-monitor-opentelemetry package, including its own resource and exporters. You add Microsoft Agent Framework agents and want their telemetry emitted through the existing setup without replacing your providers. What is the documented pattern?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Call configure_otel_providers() afterwards so that Agent Framework replaces the providers"
+   },
+   {
+    "id": "B",
+    "text": "Call enable_instrumentation() after configure_azure_monitor() to activate Agent Framework's telemetry code paths"
+   },
+   {
+    "id": "C",
+    "text": "Set ENABLE_CONSOLE_EXPORTERS=true"
+   },
+   {
+    "id": "D",
+    "text": "Remove configure_azure_monitor() and run the app with the opentelemetry-instrument CLI"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The observability page's third-party setup pattern says to run the third-party package's own setup first, such as configure_azure_monitor(), and then call enable_instrumentation() to activate Agent Framework instrumentation. The page also notes that configure_otel_providers() installs its own logging handler, so if your application already owns its OpenTelemetry setup, you should prefer that setup plus enable_instrumentation() to avoid exporting the same logs twice. ENABLE_CONSOLE_EXPORTERS only adds console output.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Agents",
+   "unit": "Observability",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/agents/observability"
+  }
+ },
+ {
+  "id": 299,
+  "topic": "genai-agentic",
+  "type": "hotspot",
+  "question": "You are building an Azure Monitor workbook that breaks down latency for an Azure OpenAI deployment serving both streaming and non-streaming traffic. Select the metric for each chart.",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1: first-token responsiveness for streaming requests",
+    "options": [
+     {
+      "id": "a",
+      "text": "Time to Response"
+     },
+     {
+      "id": "b",
+      "text": "Time to Last Byte"
+     },
+     {
+      "id": "c",
+      "text": "Latency (Cognitive Services - HTTP Requests)"
+     },
+     {
+      "id": "d",
+      "text": "Normalized Time to First Byte"
+     }
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2: overall response time for non-streaming requests",
+    "options": [
+     {
+      "id": "a",
+      "text": "Time Between Tokens"
+     },
+     {
+      "id": "b",
+      "text": "Time to Last Byte"
+     },
+     {
+      "id": "c",
+      "text": "Latency (Cognitive Services - HTTP Requests)"
+     },
+     {
+      "id": "d",
+      "text": "Tokens per Second"
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3: average milliseconds between consecutive generated tokens",
+    "options": [
+     {
+      "id": "a",
+      "text": "Time to Response"
+     },
+     {
+      "id": "b",
+      "text": "Active Tokens"
+     },
+     {
+      "id": "c",
+      "text": "Time Between Tokens"
+     },
+     {
+      "id": "d",
+      "text": "Normalized Time to First Byte"
+     }
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B4",
+    "prompt": "B4: output token volume to pair with the latency charts",
+    "options": [
+     {
+      "id": "a",
+      "text": "Processed Prompt Tokens"
+     },
+     {
+      "id": "b",
+      "text": "Prompt Token Cache Match Rate"
+     },
+     {
+      "id": "c",
+      "text": "Active Tokens"
+     },
+     {
+      "id": "d",
+      "text": "Generated Completion Tokens"
+     }
+    ],
+    "correct": "d"
+   }
+  ],
+  "explanation": "The monitoring data reference maps first-token responsiveness to Time to Response (AzureOpenAITimeToResponse), overall response time to Time to Last Byte (AzureOpenAITTLTInMS), token generation speed to Time Between Tokens (AzureOpenAINormalizedTBTInMS), and output token volume to Generated Completion Tokens (GeneratedTokens). It warns that the legacy Cognitive Services Latency metric isn't designed for Azure OpenAI and gives misleading results. Normalized Time to First Byte is only for comparing first-token efficiency across prompt sizes, and you should always pair latency with a token-count metric.",
+  "source": {
+   "path": "Azure OpenAI in Foundry Models documentation",
+   "module": "Performance and monitoring",
+   "unit": "Monitoring data reference for Azure OpenAI",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/monitor-openai-reference"
+  }
+ },
+ {
+  "id": 300,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "Over the past week, the Time to Last Byte metric for an Azure OpenAI deployment doubled. During the same period, users started requesting much longer reports. Before you report a performance regression, what should you check first?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Whether Generated Completion Tokens rose in proportion, because TTLT = TTFT + (TBT x tokens generated)"
+   },
+   {
+    "id": "B",
+    "text": "The legacy Latency metric under Cognitive Services - HTTP Requests"
+   },
+   {
+    "id": "C",
+    "text": "The Blocked Volume metric for content filtering"
+   },
+   {
+    "id": "D",
+    "text": "The Prompt Token Cache Match Rate metric"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "The performance and latency article gives the formula TTLT = TTFT + (TBT x Tokens Generated) and explains that an increase in TTLT is often fully explained by more output tokens rather than a system problem, so you should always check token counts first. Its evaluation steps chart Time to Last Byte alongside Generated Completion Tokens. If TTLT rises without a token increase, you then check capacity pressure, such as Provisioned-managed Utilization V2 or 429 throttling.",
+  "source": {
+   "path": "Azure OpenAI in Foundry Models documentation",
+   "module": "Performance and monitoring",
+   "unit": "Azure OpenAI in Microsoft Foundry Models performance & latency",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/latency"
+  }
+ },
+ {
+  "id": 301,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You need one Azure Monitor metric that shows the total number of tokens processed by an Azure OpenAI deployment per minute, counting both prompt tokens and generated tokens, to track overall throughput. Which metric should you use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Processed Prompt Tokens"
+   },
+   {
+    "id": "B",
+    "text": "Active Tokens"
+   },
+   {
+    "id": "C",
+    "text": "Processed Inference Tokens"
+   },
+   {
+    "id": "D",
+    "text": "Azure OpenAI Requests"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The monitoring data reference defines Processed Inference Tokens (TokenTransaction) as the number of inference tokens processed, calculated as prompt tokens (input) plus generated tokens (output). Processed Prompt Tokens counts input only. Active Tokens is total tokens minus cached tokens for PTU deployments. Azure OpenAI Requests counts calls rather than tokens.",
+  "source": {
+   "path": "Azure OpenAI in Foundry Models documentation",
+   "module": "Performance and monitoring",
+   "unit": "Monitoring data reference for Azure OpenAI",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/monitor-openai-reference"
+  }
+ },
+ {
+  "id": 302,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "Your application calls a model router deployment. To break down end-to-end latency, you want to measure how long model router spends deciding which model should handle each request, separately from the selected model's generation time. Which Azure Monitor metric should you chart?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Model Router Fallback Count"
+   },
+   {
+    "id": "B",
+    "text": "Time to Response"
+   },
+   {
+    "id": "C",
+    "text": "Time Between Tokens"
+   },
+   {
+    "id": "D",
+    "text": "Model Router Latency"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "The Model Router category of the monitoring data reference defines Model Router Latency (ModelRouterLatency) as the time taken by model router to make a routing decision, with dimensions such as RouterMode. Model Router Fallback Count counts requests that required fallback to an alternative model. Time to Response and Time Between Tokens measure the model response itself, not the routing decision.",
+  "source": {
+   "path": "Azure OpenAI in Foundry Models documentation",
+   "module": "Performance and monitoring",
+   "unit": "Monitoring data reference for Azure OpenAI",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/monitor-openai-reference"
+  }
+ },
+ {
+  "id": 303,
+  "topic": "genai-agentic",
+  "type": "mc_multi",
+  "question": "Your compliance team wants an Azure Monitor dashboard of safety signals for an Azure OpenAI deployment: the number of calls rejected by the content filter, and the number of calls detected as harmful in both block and annotate mode. Which TWO metrics should you add?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Provisioned-managed Utilization V2"
+   },
+   {
+    "id": "B",
+    "text": "Blocked Volume"
+   },
+   {
+    "id": "C",
+    "text": "Prompt Token Cache Match Rate"
+   },
+   {
+    "id": "D",
+    "text": "Harmful Volume Detected"
+   }
+  ],
+  "correct": [
+   "B",
+   "D"
+  ],
+  "explanation": "The monitoring data reference lists ContentSafety - Risks&Safety metrics. Blocked Volume (RAIRejectedRequests) counts calls rejected by the content filter, and Harmful Volume Detected (RAIHarmfulRequests) counts calls detected as harmful in both block and annotate mode, which you can split by Category and Severity. Provisioned-managed Utilization V2 measures PTU capacity, and Prompt Token Cache Match Rate measures prompt caching.",
+  "source": {
+   "path": "Azure OpenAI in Foundry Models documentation",
+   "module": "Performance and monitoring",
+   "unit": "Monitoring data reference for Azure OpenAI",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/monitor-openai-reference"
+  }
+ },
+ {
+  "id": 304,
+  "topic": "genai-agentic",
+  "type": "sequence",
+  "question": "You want to check whether first-token latency for a streaming chat workload on Azure OpenAI is behaving as expected. Arrange the steps from the Microsoft guidance for evaluating streaming workloads.",
+  "items": [
+   {
+    "id": "S1",
+    "text": "Add Time Between Tokens to see per-token generation throughput"
+   },
+   {
+    "id": "S2",
+    "text": "In the Azure portal, open the Azure OpenAI resource and select Monitoring > Metrics"
+   },
+   {
+    "id": "S3",
+    "text": "Add Processed Prompt Tokens, because larger prompts increase TTFT"
+   },
+   {
+    "id": "S4",
+    "text": "Add Time to Response, split by ModelDeploymentName"
+   },
+   {
+    "id": "S5",
+    "text": "Compare the charts; if Time to Response rises while prompt size stays flat, check deployment utilization and concurrent request volume"
+   }
+  ],
+  "correct_order": [
+   "S2",
+   "S4",
+   "S1",
+   "S3",
+   "S5"
+  ],
+  "explanation": "The performance and latency article's streaming path is: open the resource and select Monitoring > Metrics, add Time to Response split by ModelDeploymentName, add Time Between Tokens, add Processed Prompt Tokens, and then compare. If Time to Response rises while prompt size stays flat, you check utilization and concurrency. If Time Between Tokens rises, the deployment is likely under load.",
+  "source": {
+   "path": "Azure OpenAI in Foundry Models documentation",
+   "module": "Performance and monitoring",
+   "unit": "Azure OpenAI in Microsoft Foundry Models performance & latency",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/latency"
+  }
+ },
+ {
+  "id": 305,
+  "topic": "genai-agentic",
+  "type": "sequence",
+  "question": "You want to view traces and metrics from a Python Agent Framework app locally, without any Azure resources, by using the Aspire Dashboard. Arrange the steps in order.",
+  "items": [
+   {
+    "id": "S1",
+    "text": "Set ENABLE_INSTRUMENTATION=true and OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4317"
+   },
+   {
+    "id": "S2",
+    "text": "Run the agent so that it emits telemetry"
+   },
+   {
+    "id": "S3",
+    "text": "Start the Aspire Dashboard container with docker run, mapping port 18888 for the UI and port 4317 for OTLP"
+   },
+   {
+    "id": "S4",
+    "text": "Call configure_otel_providers() at application start-up so that it reads the OTEL_EXPORTER_OTLP_* variables"
+   },
+   {
+    "id": "S5",
+    "text": "Open http://localhost:18888 to explore the traces, logs and metrics"
+   }
+  ],
+  "correct_order": [
+   "S3",
+   "S1",
+   "S4",
+   "S2",
+   "S5"
+  ],
+  "explanation": "The observability page runs the Aspire Dashboard in Docker, with the web UI at http://localhost:18888 and the OTLP endpoint at http://localhost:4317. It then sets ENABLE_INSTRUMENTATION=true and OTEL_EXPORTER_OTLP_ENDPOINT. configure_otel_providers() reads the OTEL_EXPORTER_OTLP_* environment variables automatically. After the run, you browse to port 18888. Agent Framework doesn't load .env files automatically, so call load_dotenv() if you keep the variables in a .env file.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Agents",
+   "unit": "Observability",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/agents/observability"
+  }
+ },
+ {
+  "id": 306,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "In a Python Agent Framework workflow, a classifier executor labels each support ticket as Billing, Technical or something else. Each ticket must go to exactly one handler, and any unexpected label must go to a manual-review executor so that messages never get stuck. Which builder call should you use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "add_multi_selection_edge_group with a selection_func"
+   },
+   {
+    "id": "B",
+    "text": "add_switch_case_edge_group with Case entries and a Default target"
+   },
+   {
+    "id": "C",
+    "text": "add_fan_in_edges from the classifier to all handlers"
+   },
+   {
+    "id": "D",
+    "text": "Three add_edge calls with condition lambdas and no fallback edge"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The Edges page describes switch-case edges for multi-branch routing to exactly one destination. Cases are evaluated sequentially and routing stops at the first match, and Default handles messages when every case predicate returns False. Multi-selection edges can activate several targets at once, and fan-in edges aggregate messages from several sources into one target. Separate conditional edges without a default leave unmatched messages with nowhere to go.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Workflows",
+   "unit": "Microsoft Agent Framework Workflows - Edges",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/edges"
+  }
+ },
+ {
+  "id": 307,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "A Python Agent Framework workflow analyzes incoming emails. Legitimate emails must always go to the reply assistant, and long legitimate emails must also go to a summarizer in parallel. Spam goes only to the spam handler. Which routing approach should you use?",
+  "options": [
+   {
+    "id": "A",
+    "text": "add_multi_selection_edge_group with a selection_func that returns a list of target executor IDs"
+   },
+   {
+    "id": "B",
+    "text": "add_switch_case_edge_group with a Default target"
+   },
+   {
+    "id": "C",
+    "text": "A single add_edge from the analyzer to the reply assistant with a condition"
+   },
+   {
+    "id": "D",
+    "text": "add_fan_in_edges from the reply assistant and summarizer to the analyzer"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "explanation": "The Edges page shows multi-selection edge groups for this exact scenario. add_multi_selection_edge_group(source, targets, selection_func=select_targets) calls a selection function that returns a list of executor IDs to activate: only the spam handler for spam, the email assistant for legitimate mail, plus the summarizer when the email is long. Selected branches can run in parallel. A switch-case group routes each message to exactly one destination.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Workflows",
+   "unit": "Microsoft Agent Framework Workflows - Edges",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/edges"
+  }
+ },
+ {
+  "id": 308,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You build a Python workflow with ConcurrentBuilder(participants=[researcher, marketer, legal]).build(). Product managers want a single consolidated summary of under 200 words instead of the default output. What should you do?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Pass intermediate_output_from=[researcher, marketer, legal] to the builder"
+   },
+   {
+    "id": "B",
+    "text": "Replace ConcurrentBuilder with SequentialBuilder so that the last agent summarizes"
+   },
+   {
+    "id": "C",
+    "text": "Add .with_aggregator(...) with a callback that receives the AgentExecutorResponse results and uses a summarizer agent to consolidate them"
+   },
+   {
+    "id": "D",
+    "text": "Add the summarizer as a fourth participant in the concurrent workflow"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The Concurrent orchestration page explains that the default aggregator produces a single AgentResponse with one assistant message per participant, and that you override it with a custom aggregator through .with_aggregator(callback). The callback can be synchronous or asynchronous, and the sample uses a summarizer agent to consolidate the experts' outputs. intermediate_output_from only surfaces each participant's output as intermediate events, and a fourth participant would run in parallel on the original input rather than summarize the others.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Workflow orchestrations",
+   "unit": "Microsoft Agent Framework Workflows Orchestrations - Concurrent",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/concurrent"
+  }
+ },
+ {
+  "id": 309,
+  "topic": "genai-agentic",
+  "type": "mc_multi",
+  "question": "You are choosing between handoff orchestration and a simple dispatcher that first classifies the input and then sends it to the appropriate agent. According to the Azure Architecture Center, which TWO conditions mean you should avoid handoff and use deterministic routing?",
+  "options": [
+   {
+    "id": "A",
+    "text": "The appropriate agent, or sequence of agents, can be identified from the initial input"
+   },
+   {
+    "id": "B",
+    "text": "The number of agents needed or their order can't be predetermined"
+   },
+   {
+    "id": "C",
+    "text": "Task routing is deterministic and rule-based rather than based on dynamic interpretation"
+   },
+   {
+    "id": "D",
+    "text": "Agents must transfer control as they reach the limits of their capabilities"
+   }
+  ],
+  "correct": [
+   "A",
+   "C"
+  ],
+  "explanation": "The AI Agent Orchestration Patterns article says to avoid handoff when the appropriate agent or sequence of agents is identifiable from the initial input, in which case you use deterministic routing or a simpler dispatcher that classifies the input. It also says to avoid handoff when task routing is deterministic and rule-based. Handoff suits tasks where the number or order of agents can't be predetermined and where agents can signal that they've reached their capability limit.",
+  "source": {
+   "path": "Azure Architecture Center",
+   "module": "AI and machine learning guides",
+   "unit": "AI Agent Orchestration Patterns",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+  }
+ },
+ {
+  "id": 310,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You add a rules-based validation step, with no LLM call, to a Python Agent Framework workflow as a class derived from Executor with a @handler method. The handler must pass the validated text on to the next connected executor rather than return it to the workflow caller. Which call should the handler make?",
+  "options": [
+   {
+    "id": "A",
+    "text": "await ctx.yield_output(text)"
+   },
+   {
+    "id": "B",
+    "text": "await ctx.yield_intermediate(text)"
+   },
+   {
+    "id": "C",
+    "text": "await ctx.send_message(text)"
+   },
+   {
+    "id": "D",
+    "text": "await ctx.request_info(text)"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "explanation": "The Executors page says executors can be custom logic components or AI agents. WorkflowContext.send_message sends messages to connected executors, while yield_output produces workflow outputs that are returned or streamed to the caller. The page states that there is no ctx.yield_intermediate(...) API: whether a yielded output is \"output\" or \"intermediate\" is set at build time with output_from and intermediate_output_from on WorkflowBuilder.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Workflows",
+   "unit": "Microsoft Agent Framework Workflows - Executors",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/executors"
+  }
+ },
+ {
+  "id": 311,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "You deploy model router in Microsoft Foundry for a high-volume, budget-sensitive content classification workload. A slightly wider quality band than the default is acceptable if it lowers cost. Which routing mode should you set on the deployment?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Balanced"
+   },
+   {
+    "id": "B",
+    "text": "Quality"
+   },
+   {
+    "id": "C",
+    "text": "Auto"
+   },
+   {
+    "id": "D",
+    "text": "Cost"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "explanation": "The model router overview defines three routing modes. Balanced (the default) picks the most cost-effective model within a small quality range of the best model, about 1-2%. Quality picks the highest-quality model and ignores cost. Cost considers a wider quality band, about 5-6%, and suits high-volume, budget-sensitive workloads such as content classification. Auto isn't a routing mode: it's the option to set model to auto without a deployment, and it uses Balanced.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Model router",
+   "unit": "What is model router in Microsoft Foundry?",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router"
+  }
+ },
+ {
+  "id": 312,
+  "topic": "genai-agentic",
+  "type": "mc_single",
+  "question": "Your app sends temperature=0.3 to a model router deployment, and some requests are routed to reasoning models. What happens to the parameter, and how can you make every parameter you send required?",
+  "options": [
+   {
+    "id": "A",
+    "text": "The request fails with an error; switch the routing mode to Quality"
+   },
+   {
+    "id": "B",
+    "text": "Model router drops the unsupported optional parameter; use routing_config.require_parameters (preview) to make every parameter required"
+   },
+   {
+    "id": "C",
+    "text": "Model router converts temperature into an equivalent reasoning_effort value; no action is needed"
+   },
+   {
+    "id": "D",
+    "text": "Model router routes every request that includes temperature to a non-reasoning model; no action is needed"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "explanation": "The Limitations table in the model router overview states that when the selected model doesn't support an optional parameter, such as temperature on a reasoning model, model router drops it. To make every parameter required, you use routing_config.require_parameters, which is in preview. Routing modes change the quality-cost tradeoff, not parameter handling.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Model router",
+   "unit": "What is model router in Microsoft Foundry?",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router"
+  }
+ },
+ {
+  "id": 313,
+  "topic": "genai-agentic",
+  "type": "mc_multi",
+  "question": "You are evaluating model router for a workload that sends very long documents and some audio input. Which TWO statements about model router are correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "The effective context window is the smallest among the models in the pool, so use a model subset of large-context models for long context"
+   },
+   {
+    "id": "B",
+    "text": "Routing decisions are based on both the text and the images in a request"
+   },
+   {
+    "id": "C",
+    "text": "Audio input isn't supported, so use a direct model deployment for audio"
+   },
+   {
+    "id": "D",
+    "text": "You must configure a separate content filter for each underlying model"
+   }
+  ],
+  "correct": [
+   "A",
+   "C"
+  ],
+  "explanation": "The model router overview lists these limitations: the effective context window is the smallest context window in your pool, so use a model subset of large-context models when you need long context, and audio input isn't supported, so use a direct model deployment for audio. Model router accepts text and image input but bases its routing decision on the text only. Content filters are set on the model router deployment and apply to all its traffic, not per underlying model.",
+  "source": {
+   "path": "Microsoft Foundry documentation",
+   "module": "Model router",
+   "unit": "What is model router in Microsoft Foundry?",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router"
+  }
+ },
+ {
+  "id": 314,
+  "topic": "genai-agentic",
+  "type": "sequence",
+  "question": "A Python Agent Framework email workflow mixes LLM agents with deterministic executors and uses a multi-selection edge group. A long, legitimate email arrives. Arrange the processing steps on the reply branch in order.",
+  "items": [
+   {
+    "id": "S1",
+    "text": "email_analysis_agent analyzes the email"
+   },
+   {
+    "id": "S2",
+    "text": "store_email, the start executor, stores the incoming email"
+   },
+   {
+    "id": "S3",
+    "text": "select_targets returns the IDs of submit_to_email_assistant and summarize_email"
+   },
+   {
+    "id": "S4",
+    "text": "to_analysis_result converts the agent's response into an AnalysisResult"
+   },
+   {
+    "id": "S5",
+    "text": "email_assistant_agent drafts the reply and finalize_and_send completes it"
+   }
+  ],
+  "correct_order": [
+   "S2",
+   "S1",
+   "S4",
+   "S3",
+   "S5"
+  ],
+  "explanation": "In the multi-selection sample on the Edges page, the workflow is WorkflowBuilder(start_executor=store_email) with edges store_email -> email_analysis_agent -> to_analysis_result. Next comes add_multi_selection_edge_group(to_analysis_result, [...], selection_func=select_targets). For a NotSpam email longer than the threshold, select_targets returns the email assistant and summarizer targets, and the reply branch continues submit_to_email_assistant -> email_assistant_agent -> finalize_and_send.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Workflows",
+   "unit": "Microsoft Agent Framework Workflows - Edges",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/edges"
+  }
+ },
+ {
+  "id": 315,
+  "topic": "genai-agentic",
+  "type": "hotspot",
+  "question": "Match each requirement to the built-in Microsoft Agent Framework orchestration pattern.",
+  "blanks": [
+   {
+    "id": "B1",
+    "prompt": "B1: several expert agents analyze the same input independently, in parallel",
+    "options": [
+     {
+      "id": "a",
+      "text": "Sequential"
+     },
+     {
+      "id": "b",
+      "text": "Concurrent"
+     },
+     {
+      "id": "c",
+      "text": "Handoff"
+     },
+     {
+      "id": "d",
+      "text": "Group chat"
+     },
+     {
+      "id": "e",
+      "text": "Magentic"
+     }
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "B2: agents transfer control to each other based on context",
+    "options": [
+     {
+      "id": "a",
+      "text": "Sequential"
+     },
+     {
+      "id": "b",
+      "text": "Concurrent"
+     },
+     {
+      "id": "c",
+      "text": "Handoff"
+     },
+     {
+      "id": "d",
+      "text": "Group chat"
+     },
+     {
+      "id": "e",
+      "text": "Magentic"
+     }
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B3",
+    "prompt": "B3: a manager agent dynamically coordinates specialized agents",
+    "options": [
+     {
+      "id": "a",
+      "text": "Sequential"
+     },
+     {
+      "id": "b",
+      "text": "Concurrent"
+     },
+     {
+      "id": "c",
+      "text": "Handoff"
+     },
+     {
+      "id": "d",
+      "text": "Group chat"
+     },
+     {
+      "id": "e",
+      "text": "Magentic"
+     }
+    ],
+    "correct": "e"
+   },
+   {
+    "id": "B4",
+    "prompt": "B4: agents run one after another in a defined order",
+    "options": [
+     {
+      "id": "a",
+      "text": "Sequential"
+     },
+     {
+      "id": "b",
+      "text": "Concurrent"
+     },
+     {
+      "id": "c",
+      "text": "Handoff"
+     },
+     {
+      "id": "d",
+      "text": "Group chat"
+     },
+     {
+      "id": "e",
+      "text": "Magentic"
+     }
+    ],
+    "correct": "a"
+   }
+  ],
+  "explanation": "The Workflow orchestrations page lists the built-in patterns: Sequential (agents execute one after another in a defined order), Concurrent (agents execute in parallel), Handoff (agents transfer control to each other based on context), Group Chat (agents collaborate in a shared conversation), and Magentic (a manager agent dynamically coordinates specialized agents). Orchestrations also support human-in-the-loop interactions through tool approval and request info.",
+  "source": {
+   "path": "Microsoft Agent Framework documentation",
+   "module": "Workflow orchestrations",
+   "unit": "Workflow orchestrations in Agent Framework",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/"
+  }
+ }
+]
