@@ -47,7 +47,28 @@ const harness = `
     }
     showView('home'); renderHome();
     const cards = document.querySelectorAll('#view-home .topic-card');
-    out.push('home-cards=' + cards.length + ' enabled=' + [...cards].filter(c => !c.disabled).length);
+    out.push('home-cards=' + cards.length + ' enabled=' + [...cards].filter(c => !c.hasAttribute('data-empty')).length);
+    for (const t of TOPICS) {
+      const total = questionsForTopic(t.id).length;
+      const btns = [...document.querySelectorAll('#view-home .set-btn[data-topic="' + t.id + '"]')];
+      const want = Math.ceil(total / SET_SIZE);
+      const sizes = topicSets(t.id).map(s => s.length);
+      const covered = new Set(topicSets(t.id).flat().map(q => q.id)).size;
+      out.push('sets[' + t.id + ']=' + sizes.join('+') + (btns.length === want && covered === total && sizes.every(n => n <= SET_SIZE) ? '' : ' MISMATCH missing'));
+    }
+    const lastSetBtn = [...document.querySelectorAll('#view-home .set-btn[data-topic="plan-and-manage"]')].pop();
+    document.querySelector('#view-home .set-btn[data-topic="plan-and-manage"][data-set="0"]').click();
+    out.push('set-session=' + (session.mode === 'set' && session.set === 0 && session.queue.length === SET_SIZE ? 'ok' : 'MISMATCH missing'));
+    finishSession();
+    out.push('next-set-btn=' + (document.getElementById('btn-next-set') ? 'ok' : 'missing'));
+    document.getElementById('btn-next-set').click();
+    out.push('next-set-session=' + (session.mode === 'set' && session.set === 1 ? 'ok' : 'MISMATCH missing'));
+    showView('home'); renderHome();
+    document.querySelector('#view-home .set-btn[data-topic="plan-and-manage"][data-set="' + lastSetBtn.dataset.set + '"]').click();
+    finishSession();
+    out.push('last-set-no-next=' + (document.getElementById('btn-next-set') ? 'MISMATCH next button on last set' : 'ok'));
+    session = null; persistSession(false);
+    showView('home'); renderHome();
     for (const btn of [...document.querySelectorAll('#view-home .weak-btn')].map(b => b.dataset.skill)) {
       showView('home'); renderHome();
       document.querySelector('#view-home .weak-btn[data-skill="' + btn + '"]').click();
