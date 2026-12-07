@@ -1,0 +1,190 @@
+[
+  {
+    "id": 396,
+    "topic": "information-extraction",
+    "type": "mc_single",
+    "question": "A media company is building a RAG assistant over several thousand recorded podcast episodes (.mp3). For each episode they want a speaker-separated transcript plus a one-paragraph summary of the conversation that they can embed and index in Azure AI Search. They don't want to define a custom field schema. Which Azure Content Understanding analyzer should they call?",
+    "options": [
+      {"id": "A", "text": "prebuilt-callCenter"},
+      {"id": "B", "text": "prebuilt-documentSearch"},
+      {"id": "C", "text": "prebuilt-audioSearch"},
+      {"id": "D", "text": "prebuilt-videoSearch"}
+    ],
+    "correct": ["C"],
+    "explanation": "prebuilt-audioSearch is one of the Content Understanding RAG analyzers: it transcribes conversations from audio and video files, generates a one-paragraph summary of the conversation, and supports multiple locales, which makes it the ingestion analyzer for audio in search and RAG workflows. prebuilt-callCenter is a domain-specific analyzer for call recordings that adds speaker role detection, sentiment, categories and mentioned people and companies, which suits post-call analytics rather than general podcast indexing. prebuilt-documentSearch handles documents such as PDFs and Office files, and prebuilt-videoSearch segments video and describes scenes.",
+    "source": {
+      "path": "Azure Content Understanding documentation",
+      "module": "Concepts",
+      "unit": "Azure Content Understanding in Foundry Tools prebuilt analyzers",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/prebuilt-analyzers"
+    }
+  },
+  {
+    "id": 397,
+    "topic": "information-extraction",
+    "type": "mc_single",
+    "question": "Your Azure AI Search indexer already uses the Azure Content Understanding skill (#Microsoft.Skills.Util.ContentUnderstandingSkill) to chunk PDFs and PPTX files from a blob container. The team now drops .mp4 training videos into the same container and expects the skill to produce transcript chunks for them. What should you tell the team?",
+    "options": [
+      {"id": "A", "text": "The skill recognizes only document and image formats such as PDF, DOCX, PPTX, JPEG and PNG, so the videos must be analyzed by a Content Understanding video analyzer outside the skillset and the output pushed to the index"},
+      {"id": "B", "text": "Add \"video\" to the skill's extractionOptions parameter so that the skill returns transcript sections"},
+      {"id": "C", "text": "Set chunkingProperties.method to semantic so that the skill splits the videos at scene changes"},
+      {"id": "D", "text": "Set allowSkillsetToReadFileData to true on the indexer so that the skill receives the video bytes"}
+    ],
+    "correct": ["A"],
+    "explanation": "The Azure Content Understanding skill uses Content Understanding document analyzers, and its supported file formats are PDF, JPEG, JPG, PNG, BMP, HEIF, TIFF, DOCX, XLSX, PPTX, HTML, TXT, MD, RTF and EML; audio and video formats aren't listed. extractionOptions accepts only images and locationMetadata, and semantic chunking follows layout, paragraph and heading boundaries in documents, not video scenes. allowSkillsetToReadFileData only exposes the original file as /document/file_data and doesn't extend which formats the skill supports. For audio and video, the Content Understanding RAG tutorial instead runs an analyzer per modality from application code and embeds and indexes the results itself.",
+    "source": {
+      "path": "Azure AI Search documentation",
+      "module": "Skills reference",
+      "unit": "Azure Content Understanding skill",
+      "url": "https://learn.microsoft.com/en-us/azure/search/cognitive-search-skill-content-understanding"
+    }
+  },
+  {
+    "id": 398,
+    "topic": "information-extraction",
+    "type": "mc_single",
+    "question": "You ingest recorded webinars into a RAG index by sending them to an Azure Content Understanding video analyzer. A 1.5 GB, 90-minute .mp4 file is rejected when your app uploads it in the request body with the analyzeBinary API. Which change lets the file be analyzed?",
+    "options": [
+      {"id": "A", "text": "Convert the file to .mkv, because analyzeBinary allows larger files for Matroska containers"},
+      {"id": "B", "text": "Re-encode the video at 4K resolution so that fewer frames need to be sampled"},
+      {"id": "C", "text": "Set returnDetails to false to reduce the size of the request"},
+      {"id": "D", "text": "Store the file in Azure Blob Storage and call the analyze API with a URL reference to the file"}
+    ],
+    "correct": ["D"],
+    "explanation": "The Content Understanding service limits allow up to 200 MB and 30 minutes when a video is uploaded directly in the request body with analyzeBinary, but up to 4 GB and two hours when the analyze API references the file by URL, for example from Azure Blob Storage. Changing the container format doesn't change the analyzeBinary limits; .mkv is simply one of the supported video types. Resolution doesn't help either, because supported video resolution is at most 1920 x 1080 and sampled frames are scaled to 512 x 512 anyway. returnDetails controls extra output detail, not input size.",
+    "source": {
+      "path": "Azure Content Understanding documentation",
+      "module": "Reference",
+      "unit": "Service quotas and limits",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/service-limits"
+    }
+  },
+  {
+    "id": 399,
+    "topic": "information-extraction",
+    "type": "mc_single",
+    "question": "You are indexing recorded news broadcasts for a grounding pipeline. Each news story in a broadcast should become its own retrievable unit with its own description, and advertisements should be ignored. You are creating a custom Azure Content Understanding video analyzer. Which configuration should you use?",
+    "options": [
+      {"id": "A", "text": "\"config\": { \"enableSegment\": false } and a Summary field in fieldSchema"},
+      {"id": "B", "text": "\"config\": { \"enableSegment\": true, \"contentCategories\": { \"news-story\": { \"description\": \"Segment the video based on each distinct news segment... Ignore non-news segments like ads or promotion.\" } } }"},
+      {"id": "C", "text": "\"config\": { \"returnDetails\": true } so that cameraShotTimesMs splits the broadcast into stories"},
+      {"id": "D", "text": "\"config\": { \"locales\": [\"auto\"] } so that each story is detected as a separate language segment"}
+    ],
+    "correct": ["B"],
+    "explanation": "Content Understanding supports custom segmentation for video by setting enableSegment to true and describing the segmentation logic in natural language in contentCategories; the documented example breaks a news broadcast into stories and ignores ads. When segmentation is enabled, a content object is returned for each segment, so each story can be indexed as its own chunk. enableSegment false treats the whole video as a single segment. returnDetails adds cameraShotTimesMs, which marks camera cuts rather than topic boundaries, and locales controls transcription language handling.",
+    "source": {
+      "path": "Azure Content Understanding documentation",
+      "module": "Video",
+      "unit": "Azure Content Understanding in Foundry Tools video overview",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/overview"
+    }
+  },
+  {
+    "id": 400,
+    "topic": "information-extraction",
+    "type": "mc_single",
+    "question": "Your ingestion code analyzes interview recordings with a custom Azure Content Understanding audio analyzer and splits the transcript into chunks at speaker changes, storing startTimeMs and endTimeMs on each chunk so answers can cite a timestamp. The result contains markdown and fields but no transcriptPhrases array. What should you change?",
+    "options": [
+      {"id": "A", "text": "Set enableSegment to true in the analyzer config"},
+      {"id": "B", "text": "Switch the base analyzer to prebuilt-callCenter so that speaker roles are detected"},
+      {"id": "C", "text": "Set locales to auto in the analyzer config"},
+      {"id": "D", "text": "Set returnDetails to true in the analyzer config"}
+    ],
+    "correct": ["D"],
+    "explanation": "The transcriptPhrases element holds the transcript broken into phrases with speaker, startTimeMs, endTimeMs and text, and it's only included when \"returnDetails\": true is set in the analyzer definition. Markdown content, timing information and field extraction don't require returnDetails, which is why they were already present. enableSegment controls whether one content object is returned per segment, locales controls transcription language handling, and switching to prebuilt-callCenter adds call analytics fields but isn't what makes phrases appear in a custom analyzer.",
+    "source": {
+      "path": "Azure Content Understanding documentation",
+      "module": "Video",
+      "unit": "AudioVisual analysis: extracting structured content with Azure Content Understanding in Foundry Tools",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/elements"
+    }
+  },
+  {
+    "id": 401,
+    "topic": "information-extraction",
+    "type": "mc_multi",
+    "question": "You plan to embed the markdown that Azure Content Understanding returns for audio and video files directly into a vector index. Which statements correctly describe that markdown? (Select all that apply.)",
+    "options": [
+      {"id": "A", "text": "Audio and video markdown both include a Key Frames list of image references"},
+      {"id": "B", "text": "Transcripts are represented in WebVTT format, with speakers shown as <v Speaker N> or <Speaker N>"},
+      {"id": "C", "text": "Video markdown begins with a header such as # Video: 00:00.000 => 00:42.520 followed by the width and height in pixels"},
+      {"id": "D", "text": "Transcripts are returned as SRT subtitles, and speaker diarization must be requested separately from Azure Speech"},
+      {"id": "E", "text": "Key frames are embedded as markdown image references with timestamps, for example - 00:01.800 ![](keyFrame.1800.jpg)"}
+    ],
+    "correct": ["B", "C", "E"],
+    "explanation": "Content Understanding converts audiovisual content to GitHub Flavored Markdown. Every result starts with a header giving the content type and duration, and video headers add Width and Height. Transcripts use the standard WebVTT format for both audio and video, and speaker diarization runs automatically, with speakers labelled <v Speaker N> or <Speaker N>. Key frames are a video-only element, embedded as markdown image references with timestamps, so audio markdown doesn't contain them. The format is WebVTT, not SRT.",
+    "source": {
+      "path": "Azure Content Understanding documentation",
+      "module": "Video",
+      "unit": "Content Understanding audiovisual modality markdown representation",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/markdown"
+    }
+  },
+  {
+    "id": 402,
+    "topic": "information-extraction",
+    "type": "sequence",
+    "question": "You are following the Azure Content Understanding RAG tutorial to build a multimodal RAG solution over documents, images, audio and video, using Python, LangChain and an Azure AI Search index. Arrange the steps in the correct order.",
+    "items": [
+      {"id": "S1", "text": "Embed the documents with AzureOpenAIEmbeddings and add them to an AzureSearch vector store with add_documents"},
+      {"id": "S2", "text": "Create one Content Understanding analyzer per modality from analyzer templates with begin_create_analyzer"},
+      {"id": "S3", "text": "Build a RAG chain that passes the retrieved chunks and the question to an AzureChatOpenAI chat model"},
+      {"id": "S4", "text": "Analyze each file with begin_analyze and poll_result, collecting the contents of each result"},
+      {"id": "S5", "text": "Convert each analyzer's JSON contents into strings that include the source file location, and wrap them as LangChain Document objects"},
+      {"id": "S6", "text": "Run similarity and hybrid searches against the vector store to retrieve relevant chunks"}
+    ],
+    "correct_order": ["S2", "S4", "S5", "S1", "S6", "S3"],
+    "explanation": "The tutorial first creates reusable analyzers for each modality, then analyzes the files and collects the result contents. It preprocesses the output by converting each JSON content object, such as an audio segment with transcription or a video segment with scene description and transcript, into a string that names the source file, wrapped as a LangChain Document. Next, it embeds and indexes the documents into the Azure AI Search vector store, retrieves chunks with similarity_search and hybrid_search, and finally sets up a RAG chain with an Azure OpenAI chat model. You can't embed content before preprocessing it, and you can't retrieve it before it's indexed.",
+    "source": {
+      "path": "Azure Content Understanding documentation",
+      "module": "Tutorials",
+      "unit": "Build a retrieval-augmented generation solution with Azure Content Understanding in Foundry Tools",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/tutorial/build-rag-solution"
+    }
+  },
+  {
+    "id": 403,
+    "topic": "information-extraction",
+    "type": "hotspot",
+    "question": "You configure the locales setting of custom Azure Content Understanding audio analyzers that transcribe recordings before the transcripts are indexed for RAG. Choose the locales setting for each scenario.",
+    "blanks": [
+      {
+        "id": "B1",
+        "prompt": "[B1] Meeting recordings where participants switch between English and Spanish within the same file, and each phrase must be transcribed in its own language",
+        "options": [
+          {"id": "a", "text": "A single locale such as en-US"},
+          {"id": "b", "text": "auto (or leave locales empty)"},
+          {"id": "c", "text": "Multiple locales such as en-US and es-ES"}
+        ],
+        "correct": "b"
+      },
+      {
+        "id": "B2",
+        "prompt": "[B2] Each recording is entirely in one language, either French or German, and the service should detect the dominant language and transcribe the file in it",
+        "options": [
+          {"id": "a", "text": "A single locale such as fr-FR"},
+          {"id": "b", "text": "auto (or leave locales empty)"},
+          {"id": "c", "text": "Multiple locales such as fr-FR and de-DE"}
+        ],
+        "correct": "c"
+      },
+      {
+        "id": "B3",
+        "prompt": "[B3] All recordings are in Danish (da-DK), which isn't in the list of locales supported for multilingual transcription",
+        "options": [
+          {"id": "a", "text": "A single locale: da-DK"},
+          {"id": "b", "text": "auto (or leave locales empty)"},
+          {"id": "c", "text": "Multiple locales such as da-DK and en-US"}
+        ],
+        "correct": "a"
+      }
+    ],
+    "explanation": "Multilingual transcription, which applies a language and locale per phrase, is enabled when locales is auto or empty. Specifying multiple locales enables language detection: the service detects the dominant locale and transcribes the whole file in that single language, so it doesn't suit files that switch languages. When multilingual transcription is used, files in unsupported locales might be transcribed with the closest supported locale, which might be incorrect, so the docs recommend configuring locales. A single locale supports all Azure Speech speech-to-text languages.",
+    "source": {
+      "path": "Azure Content Understanding documentation",
+      "module": "Audio",
+      "unit": "Azure Content Understanding in Foundry Tools audio overview",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/audio/overview"
+    }
+  }
+]

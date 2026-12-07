@@ -1,0 +1,269 @@
+[
+  {
+    "id": 410,
+    "topic": "computer-vision",
+    "type": "mc_single",
+    "question": "An online marketplace sends every listing photo to a gpt-4.1 deployment through the Chat Completions API to generate a one-line caption for search result thumbnails. Fine detail in the photos isn't important, and the team wants faster responses and lower input token consumption. Which change should you make to each image content part?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add \"detail\": \"high\" to the image_url object so the model processes the image as 512x512 segments"
+      },
+      {
+        "id": "B",
+        "text": "Remove the detail property so the model always processes the image at its lowest resolution"
+      },
+      {
+        "id": "C",
+        "text": "Add \"detail\": \"low\" to the image_url object so the model processes a lower resolution 512x512 version of the image"
+      },
+      {
+        "id": "D",
+        "text": "Set max_tokens to 20 in the request so the model reads fewer image tiles"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "The detail parameter is set inside the image_url field and accepts low, high or auto. With low, the model doesn't activate high res mode and instead processes a lower resolution 512x512 version, giving quicker responses and reduced token consumption when fine detail isn't crucial. Omitting detail gives the default auto, where the model chooses low or high based on the image size, and high generates detailed 512x512 segments that each use double the token budget. max_tokens limits the output, not how the image is processed.",
+    "source": {
+      "path": "Azure OpenAI in Foundry Models documentation",
+      "module": "How-to",
+      "unit": "How to use vision-enabled chat models",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-with-vision"
+    }
+  },
+  {
+    "id": 411,
+    "topic": "computer-vision",
+    "type": "hotspot",
+    "question": "A museum app sends several artwork images in one Chat Completions request to a vision-enabled model in Azure OpenAI in Foundry Models and asks for a detailed caption of each one. Complete the statements about the request.\n\nThe user message content is [B1].\nIf you don't set the detail property on an image, the model [B2].\nWith \"detail\": \"high\", the model [B3].\nOne of the uploaded files is an animated GIF; the model [B4].",
+    "blanks": [
+      {
+        "id": "B1",
+        "prompt": "The user message content is",
+        "options": [
+          {
+            "id": "a",
+            "text": "a single string that lists the image URLs separated by commas"
+          },
+          {
+            "id": "b",
+            "text": "an array containing a text part and one image_url part per image"
+          },
+          {
+            "id": "c",
+            "text": "a separate user message for each image, each with an images array"
+          }
+        ],
+        "correct": "b"
+      },
+      {
+        "id": "B2",
+        "prompt": "If you don't set the detail property on an image, the model",
+        "options": [
+          {
+            "id": "a",
+            "text": "always uses low"
+          },
+          {
+            "id": "b",
+            "text": "always uses high"
+          },
+          {
+            "id": "c",
+            "text": "uses auto and decides between low and high based on the image size"
+          }
+        ],
+        "correct": "c"
+      },
+      {
+        "id": "B3",
+        "prompt": "With \"detail\": \"high\", the model",
+        "options": [
+          {
+            "id": "a",
+            "text": "first views the low-resolution image and then generates detailed 512x512 segments, each using double the token budget"
+          },
+          {
+            "id": "b",
+            "text": "processes only a single 512x512 version, reducing token consumption"
+          },
+          {
+            "id": "c",
+            "text": "upscales the image to 2048x2048 at no additional token cost"
+          }
+        ],
+        "correct": "a"
+      },
+      {
+        "id": "B4",
+        "prompt": "One of the uploaded files is an animated GIF; the model",
+        "options": [
+          {
+            "id": "a",
+            "text": "analyzes every frame of the animation"
+          },
+          {
+            "id": "b",
+            "text": "rejects the request because GIF isn't a supported format"
+          },
+          {
+            "id": "c",
+            "text": "analyzes only the first frame"
+          }
+        ],
+        "correct": "c"
+      }
+    ],
+    "explanation": "The how-to explains that the request format is the same as chat completions except that the message content can be an array containing text and images (each an image_url part with a URL or base64 data URL). The detail parameter defaults to auto, where the model chooses low or high based on the image size; high makes the model view the low-resolution image and then generate detailed 512x512 segments, each using double the token budget. Supported formats are JPEG, PNG, GIF (first frame only) and WEBP, so an animated GIF isn't rejected, but only its first frame is analyzed.",
+    "source": {
+      "path": "Azure OpenAI in Foundry Models documentation",
+      "module": "How-to",
+      "unit": "How to use vision-enabled chat models",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-with-vision"
+    }
+  },
+  {
+    "id": 412,
+    "topic": "computer-vision",
+    "type": "mc_single",
+    "question": "You move a product-catalog captioning job from a gpt-4o deployment to an o-series reasoning model deployment. The request sends three product photos with the prompt \"Write a detailed caption for each image\" and still sets max_tokens. The detailed captions are often cut off, and the response's finish_reason is length. What should you change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Set \"detail\": \"low\" on each image so that more tokens remain for the output"
+      },
+      {
+        "id": "B",
+        "text": "Set stream to true so the model returns the full caption in chunks"
+      },
+      {
+        "id": "C",
+        "text": "Send each image as a separate system message instead of in the user message"
+      },
+      {
+        "id": "D",
+        "text": "Replace max_tokens with a larger max_completion_tokens value"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The how-to warns that you must set max_tokens or max_completion_tokens or the output will be cut off, and that o-series reasoning models use max_completion_tokens instead of max_tokens. A finish_reason of length means the output is incomplete because of the token limit, so you raise the limit using max_completion_tokens. Lowering image detail reduces input token consumption and recognition accuracy but doesn't lift the output limit, and streaming doesn't change it either.",
+    "source": {
+      "path": "Azure OpenAI in Foundry Models documentation",
+      "module": "How-to",
+      "unit": "How to use vision-enabled chat models",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-with-vision"
+    }
+  },
+  {
+    "id": 413,
+    "topic": "computer-vision",
+    "type": "mc_single",
+    "question": "A sports network uses a custom Azure Content Understanding video analyzer to extract a PlayersVisible field. Editors want to open the exact video frames that the generative model used as input for the custom fields so they can verify the values. The analyzer does NOT set returnDetails. Which element of the audioVisual content should your app read?",
+    "options": [
+      {
+        "id": "A",
+        "text": "cameraShotTimesMs"
+      },
+      {
+        "id": "B",
+        "text": "keyFrameTimesMs"
+      },
+      {
+        "id": "C",
+        "text": "transcriptPhrases"
+      },
+      {
+        "id": "D",
+        "text": "The source polygon on each field value"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The audiovisual elements page describes keyFrameTimesMs as the timestamps, in milliseconds from the start of the video, of the visual frames extracted at key moments, and states that these frames are used as input to generate custom fields. Key frames are returned for video without returnDetails. cameraShotTimesMs (cut points between shots) and transcriptPhrases both require returnDetails to be true, and transcript phrases describe speech rather than frames.",
+    "source": {
+      "path": "Azure Content Understanding documentation",
+      "module": "Video",
+      "unit": "AudioVisual analysis: extracting structured content with Azure Content Understanding",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/elements"
+    }
+  },
+  {
+    "id": 414,
+    "topic": "computer-vision",
+    "type": "mc_multi",
+    "question": "You are building a highlight-reel editor on top of Azure Content Understanding video analysis with returnDetails enabled. Which THREE statements about key frames and camera shots in the analysis result are correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Key frames are selected uniformly from each camera shot."
+      },
+      {
+        "id": "B",
+        "text": "Camera shot detection reliably captures gradual visual transitions such as slow fades."
+      },
+      {
+        "id": "C",
+        "text": "Every camera shot has at least one sampled key frame, even a shot shorter than one second."
+      },
+      {
+        "id": "D",
+        "text": "cameraShotTimesMs lists the start time of each shot except the first shot, which always starts at 0 ms."
+      },
+      {
+        "id": "E",
+        "text": "The number of key frames returned for the same video varies from run to run."
+      }
+    ],
+    "correct": [
+      "A",
+      "C",
+      "D"
+    ],
+    "explanation": "The audiovisual elements page states that key frames are uniformly selected from each camera shot, that each shot includes at least one sampled key frame even for shots under one second, and that cameraShotTimesMs holds the start times of all camera shots excluding the first, which always starts at 0 ms. The page also notes that the shot model may miss visually gradual transitions, and that the number of key frames is consistent across runs (only timestamp values can differ minimally).",
+    "source": {
+      "path": "Azure Content Understanding documentation",
+      "module": "Video",
+      "unit": "AudioVisual analysis: extracting structured content with Azure Content Understanding",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/elements"
+    }
+  },
+  {
+    "id": 415,
+    "topic": "computer-vision",
+    "type": "mc_single",
+    "question": "A retailer analyzes in-store promotional videos with a custom Azure Content Understanding video analyzer that has enableSegment set to true and a field named ProductShown. The app must report the time range of the video in which each ProductShown value was found. How should the app read the result?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Iterate over result.contents, where each segment is a separate content object, and pair its ProductShown field with that object's startTimeMs and endTimeMs."
+      },
+      {
+        "id": "B",
+        "text": "Read the single content object and parse the D(page,x,y,...) source value of ProductShown to get the time range."
+      },
+      {
+        "id": "C",
+        "text": "Read cameraShotTimesMs from the first content object, because fields are always returned once for the whole video."
+      },
+      {
+        "id": "D",
+        "text": "Match the ProductShown value against the speaker names in transcriptPhrases to find its start and end times."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The audiovisual elements page explains that when segmentation is enabled (enableSegment = true), a content object is returned for each segment found, and fields are populated for each segment. Each audioVisual content object carries startTimeMs and endTimeMs timing information, so pairing the field with those values gives the time range. Fields cover the whole content only when segmentation isn't enabled, and the documented audioVisual result doesn't encode segment time ranges in a D(...) source value; those come from startTimeMs and endTimeMs.",
+    "source": {
+      "path": "Azure Content Understanding documentation",
+      "module": "Video",
+      "unit": "AudioVisual analysis: extracting structured content with Azure Content Understanding",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/elements"
+    }
+  }
+]

@@ -81,7 +81,12 @@
       "https://learn.microsoft.com/en-us/azure/search/search-how-to-managed-identities",
       "https://learn.microsoft.com/en-us/azure/search/search-monitor-indexers",
       "https://learn.microsoft.com/en-us/azure/search/search-performance-analysis",
-      "https://learn.microsoft.com/en-us/azure/search/search-security-enable-roles"
+      "https://learn.microsoft.com/en-us/azure/search/search-security-enable-roles",
+      "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/decision-model-judge",
+      "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/cloud-evaluation-results",
+      "https://learn.microsoft.com/en-us/azure/foundry/how-to/evaluate-results",
+      "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/model-migration",
+      "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/continuous-scheduled-evaluation"
     ]
   },
   "genai-agentic": {
@@ -263,7 +268,9 @@
       "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/provenance-detection",
       "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/how-to/custom-categories-rapid",
       "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/guardrails",
-      "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/custom-categories"
+      "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/custom-categories",
+      "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-with-vision",
+      "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/elements"
     ]
   },
   "text-analysis": {
@@ -358,7 +365,12 @@
       "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live",
       "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to",
       "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to-customize",
-      "https://learn.microsoft.com/en-us/azure/foundry/openai/audio-completions-quickstart"
+      "https://learn.microsoft.com/en-us/azure/foundry/openai/audio-completions-quickstart",
+      "https://learn.microsoft.com/en-us/azure/ai-services/language-service/custom-named-entity-recognition/overview",
+      "https://learn.microsoft.com/en-us/azure/ai-services/language-service/summarization/how-to/summarize",
+      "https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/overview",
+      "https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/natural-language-processing",
+      "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
     ]
   },
   "information-extraction": {
@@ -420,7 +432,13 @@
       "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
       "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/document/overview",
       "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/analyzer-templates",
-      "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/prebuilt-analyzers"
+      "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/prebuilt-analyzers",
+      "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/service-limits",
+      "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/overview",
+      "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/elements",
+      "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/markdown",
+      "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/tutorial/build-rag-solution",
+      "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/audio/overview"
     ]
   }
 }

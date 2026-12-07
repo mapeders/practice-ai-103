@@ -16847,6 +16847,1086 @@
       "unit": "Configure a managed identity",
       "url": "https://learn.microsoft.com/en-us/azure/search/search-how-to-managed-identities"
     }
+  },
+  {
+    "id": 396,
+    "topic": "information-extraction",
+    "type": "mc_single",
+    "question": "A media company is building a RAG assistant over several thousand recorded podcast episodes (.mp3). For each episode they want a speaker-separated transcript plus a one-paragraph summary of the conversation that they can embed and index in Azure AI Search. They don't want to define a custom field schema. Which Azure Content Understanding analyzer should they call?",
+    "options": [
+      {
+        "id": "A",
+        "text": "prebuilt-callCenter"
+      },
+      {
+        "id": "B",
+        "text": "prebuilt-documentSearch"
+      },
+      {
+        "id": "C",
+        "text": "prebuilt-audioSearch"
+      },
+      {
+        "id": "D",
+        "text": "prebuilt-videoSearch"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "prebuilt-audioSearch is one of the Content Understanding RAG analyzers: it transcribes conversations from audio and video files, generates a one-paragraph summary of the conversation, and supports multiple locales, which makes it the ingestion analyzer for audio in search and RAG workflows. prebuilt-callCenter is a domain-specific analyzer for call recordings that adds speaker role detection, sentiment, categories and mentioned people and companies, which suits post-call analytics rather than general podcast indexing. prebuilt-documentSearch handles documents such as PDFs and Office files, and prebuilt-videoSearch segments video and describes scenes.",
+    "source": {
+      "path": "Azure Content Understanding documentation",
+      "module": "Concepts",
+      "unit": "Azure Content Understanding in Foundry Tools prebuilt analyzers",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/prebuilt-analyzers"
+    }
+  },
+  {
+    "id": 397,
+    "topic": "information-extraction",
+    "type": "mc_single",
+    "question": "Your Azure AI Search indexer already uses the Azure Content Understanding skill (#Microsoft.Skills.Util.ContentUnderstandingSkill) to chunk PDFs and PPTX files from a blob container. The team now drops .mp4 training videos into the same container and expects the skill to produce transcript chunks for them. What should you tell the team?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The skill recognizes only document and image formats such as PDF, DOCX, PPTX, JPEG and PNG, so the videos must be analyzed by a Content Understanding video analyzer outside the skillset and the output pushed to the index"
+      },
+      {
+        "id": "B",
+        "text": "Add \"video\" to the skill's extractionOptions parameter so that the skill returns transcript sections"
+      },
+      {
+        "id": "C",
+        "text": "Set chunkingProperties.method to semantic so that the skill splits the videos at scene changes"
+      },
+      {
+        "id": "D",
+        "text": "Set allowSkillsetToReadFileData to true on the indexer so that the skill receives the video bytes"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The Azure Content Understanding skill uses Content Understanding document analyzers, and its supported file formats are PDF, JPEG, JPG, PNG, BMP, HEIF, TIFF, DOCX, XLSX, PPTX, HTML, TXT, MD, RTF and EML; audio and video formats aren't listed. extractionOptions accepts only images and locationMetadata, and semantic chunking follows layout, paragraph and heading boundaries in documents, not video scenes. allowSkillsetToReadFileData only exposes the original file as /document/file_data and doesn't extend which formats the skill supports. For audio and video, the Content Understanding RAG tutorial instead runs an analyzer per modality from application code and embeds and indexes the results itself.",
+    "source": {
+      "path": "Azure AI Search documentation",
+      "module": "Skills reference",
+      "unit": "Azure Content Understanding skill",
+      "url": "https://learn.microsoft.com/en-us/azure/search/cognitive-search-skill-content-understanding"
+    }
+  },
+  {
+    "id": 398,
+    "topic": "information-extraction",
+    "type": "mc_single",
+    "question": "You ingest recorded webinars into a RAG index by sending them to an Azure Content Understanding video analyzer. A 1.5 GB, 90-minute .mp4 file is rejected when your app uploads it in the request body with the analyzeBinary API. Which change lets the file be analyzed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Convert the file to .mkv, because analyzeBinary allows larger files for Matroska containers"
+      },
+      {
+        "id": "B",
+        "text": "Re-encode the video at 4K resolution so that fewer frames need to be sampled"
+      },
+      {
+        "id": "C",
+        "text": "Set returnDetails to false to reduce the size of the request"
+      },
+      {
+        "id": "D",
+        "text": "Store the file in Azure Blob Storage and call the analyze API with a URL reference to the file"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The Content Understanding service limits allow up to 200 MB and 30 minutes when a video is uploaded directly in the request body with analyzeBinary, but up to 4 GB and two hours when the analyze API references the file by URL, for example from Azure Blob Storage. Changing the container format doesn't change the analyzeBinary limits; .mkv is simply one of the supported video types. Resolution doesn't help either, because supported video resolution is at most 1920 x 1080 and sampled frames are scaled to 512 x 512 anyway. returnDetails controls extra output detail, not input size.",
+    "source": {
+      "path": "Azure Content Understanding documentation",
+      "module": "Reference",
+      "unit": "Service quotas and limits",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/service-limits"
+    }
+  },
+  {
+    "id": 399,
+    "topic": "information-extraction",
+    "type": "mc_single",
+    "question": "You are indexing recorded news broadcasts for a grounding pipeline. Each news story in a broadcast should become its own retrievable unit with its own description, and advertisements should be ignored. You are creating a custom Azure Content Understanding video analyzer. Which configuration should you use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"config\": { \"enableSegment\": false } and a Summary field in fieldSchema"
+      },
+      {
+        "id": "B",
+        "text": "\"config\": { \"enableSegment\": true, \"contentCategories\": { \"news-story\": { \"description\": \"Segment the video based on each distinct news segment... Ignore non-news segments like ads or promotion.\" } } }"
+      },
+      {
+        "id": "C",
+        "text": "\"config\": { \"returnDetails\": true } so that cameraShotTimesMs splits the broadcast into stories"
+      },
+      {
+        "id": "D",
+        "text": "\"config\": { \"locales\": [\"auto\"] } so that each story is detected as a separate language segment"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Content Understanding supports custom segmentation for video by setting enableSegment to true and describing the segmentation logic in natural language in contentCategories; the documented example breaks a news broadcast into stories and ignores ads. When segmentation is enabled, a content object is returned for each segment, so each story can be indexed as its own chunk. enableSegment false treats the whole video as a single segment. returnDetails adds cameraShotTimesMs, which marks camera cuts rather than topic boundaries, and locales controls transcription language handling.",
+    "source": {
+      "path": "Azure Content Understanding documentation",
+      "module": "Video",
+      "unit": "Azure Content Understanding in Foundry Tools video overview",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/overview"
+    }
+  },
+  {
+    "id": 400,
+    "topic": "information-extraction",
+    "type": "mc_single",
+    "question": "Your ingestion code analyzes interview recordings with a custom Azure Content Understanding audio analyzer and splits the transcript into chunks at speaker changes, storing startTimeMs and endTimeMs on each chunk so answers can cite a timestamp. The result contains markdown and fields but no transcriptPhrases array. What should you change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Set enableSegment to true in the analyzer config"
+      },
+      {
+        "id": "B",
+        "text": "Switch the base analyzer to prebuilt-callCenter so that speaker roles are detected"
+      },
+      {
+        "id": "C",
+        "text": "Set locales to auto in the analyzer config"
+      },
+      {
+        "id": "D",
+        "text": "Set returnDetails to true in the analyzer config"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The transcriptPhrases element holds the transcript broken into phrases with speaker, startTimeMs, endTimeMs and text, and it's only included when \"returnDetails\": true is set in the analyzer definition. Markdown content, timing information and field extraction don't require returnDetails, which is why they were already present. enableSegment controls whether one content object is returned per segment, locales controls transcription language handling, and switching to prebuilt-callCenter adds call analytics fields but isn't what makes phrases appear in a custom analyzer.",
+    "source": {
+      "path": "Azure Content Understanding documentation",
+      "module": "Video",
+      "unit": "AudioVisual analysis: extracting structured content with Azure Content Understanding in Foundry Tools",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/elements"
+    }
+  },
+  {
+    "id": 401,
+    "topic": "information-extraction",
+    "type": "mc_multi",
+    "question": "You plan to embed the markdown that Azure Content Understanding returns for audio and video files directly into a vector index. Which statements correctly describe that markdown? (Select all that apply.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Audio and video markdown both include a Key Frames list of image references"
+      },
+      {
+        "id": "B",
+        "text": "Transcripts are represented in WebVTT format, with speakers shown as <v Speaker N> or <Speaker N>"
+      },
+      {
+        "id": "C",
+        "text": "Video markdown begins with a header such as # Video: 00:00.000 => 00:42.520 followed by the width and height in pixels"
+      },
+      {
+        "id": "D",
+        "text": "Transcripts are returned as SRT subtitles, and speaker diarization must be requested separately from Azure Speech"
+      },
+      {
+        "id": "E",
+        "text": "Key frames are embedded as markdown image references with timestamps, for example - 00:01.800 ![](keyFrame.1800.jpg)"
+      }
+    ],
+    "correct": [
+      "B",
+      "C",
+      "E"
+    ],
+    "explanation": "Content Understanding converts audiovisual content to GitHub Flavored Markdown. Every result starts with a header giving the content type and duration, and video headers add Width and Height. Transcripts use the standard WebVTT format for both audio and video, and speaker diarization runs automatically, with speakers labelled <v Speaker N> or <Speaker N>. Key frames are a video-only element, embedded as markdown image references with timestamps, so audio markdown doesn't contain them. The format is WebVTT, not SRT.",
+    "source": {
+      "path": "Azure Content Understanding documentation",
+      "module": "Video",
+      "unit": "Content Understanding audiovisual modality markdown representation",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/markdown"
+    }
+  },
+  {
+    "id": 402,
+    "topic": "information-extraction",
+    "type": "sequence",
+    "question": "You are following the Azure Content Understanding RAG tutorial to build a multimodal RAG solution over documents, images, audio and video, using Python, LangChain and an Azure AI Search index. Arrange the steps in the correct order.",
+    "items": [
+      {
+        "id": "S1",
+        "text": "Embed the documents with AzureOpenAIEmbeddings and add them to an AzureSearch vector store with add_documents"
+      },
+      {
+        "id": "S2",
+        "text": "Create one Content Understanding analyzer per modality from analyzer templates with begin_create_analyzer"
+      },
+      {
+        "id": "S3",
+        "text": "Build a RAG chain that passes the retrieved chunks and the question to an AzureChatOpenAI chat model"
+      },
+      {
+        "id": "S4",
+        "text": "Analyze each file with begin_analyze and poll_result, collecting the contents of each result"
+      },
+      {
+        "id": "S5",
+        "text": "Convert each analyzer's JSON contents into strings that include the source file location, and wrap them as LangChain Document objects"
+      },
+      {
+        "id": "S6",
+        "text": "Run similarity and hybrid searches against the vector store to retrieve relevant chunks"
+      }
+    ],
+    "correct_order": [
+      "S2",
+      "S4",
+      "S5",
+      "S1",
+      "S6",
+      "S3"
+    ],
+    "explanation": "The tutorial first creates reusable analyzers for each modality, then analyzes the files and collects the result contents. It preprocesses the output by converting each JSON content object, such as an audio segment with transcription or a video segment with scene description and transcript, into a string that names the source file, wrapped as a LangChain Document. Next, it embeds and indexes the documents into the Azure AI Search vector store, retrieves chunks with similarity_search and hybrid_search, and finally sets up a RAG chain with an Azure OpenAI chat model. You can't embed content before preprocessing it, and you can't retrieve it before it's indexed.",
+    "source": {
+      "path": "Azure Content Understanding documentation",
+      "module": "Tutorials",
+      "unit": "Build a retrieval-augmented generation solution with Azure Content Understanding in Foundry Tools",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/tutorial/build-rag-solution"
+    }
+  },
+  {
+    "id": 403,
+    "topic": "information-extraction",
+    "type": "hotspot",
+    "question": "You configure the locales setting of custom Azure Content Understanding audio analyzers that transcribe recordings before the transcripts are indexed for RAG. Choose the locales setting for each scenario.",
+    "blanks": [
+      {
+        "id": "B1",
+        "prompt": "[B1] Meeting recordings where participants switch between English and Spanish within the same file, and each phrase must be transcribed in its own language",
+        "options": [
+          {
+            "id": "a",
+            "text": "A single locale such as en-US"
+          },
+          {
+            "id": "b",
+            "text": "auto (or leave locales empty)"
+          },
+          {
+            "id": "c",
+            "text": "Multiple locales such as en-US and es-ES"
+          }
+        ],
+        "correct": "b"
+      },
+      {
+        "id": "B2",
+        "prompt": "[B2] Each recording is entirely in one language, either French or German, and the service should detect the dominant language and transcribe the file in it",
+        "options": [
+          {
+            "id": "a",
+            "text": "A single locale such as fr-FR"
+          },
+          {
+            "id": "b",
+            "text": "auto (or leave locales empty)"
+          },
+          {
+            "id": "c",
+            "text": "Multiple locales such as fr-FR and de-DE"
+          }
+        ],
+        "correct": "c"
+      },
+      {
+        "id": "B3",
+        "prompt": "[B3] All recordings are in Danish (da-DK), which isn't in the list of locales supported for multilingual transcription",
+        "options": [
+          {
+            "id": "a",
+            "text": "A single locale: da-DK"
+          },
+          {
+            "id": "b",
+            "text": "auto (or leave locales empty)"
+          },
+          {
+            "id": "c",
+            "text": "Multiple locales such as da-DK and en-US"
+          }
+        ],
+        "correct": "a"
+      }
+    ],
+    "explanation": "Multilingual transcription, which applies a language and locale per phrase, is enabled when locales is auto or empty. Specifying multiple locales enables language detection: the service detects the dominant locale and transcribes the whole file in that single language, so it doesn't suit files that switch languages. When multilingual transcription is used, files in unsupported locales might be transcribed with the closest supported locale, which might be incorrect, so the docs recommend configuring locales. A single locale supports all Azure Speech speech-to-text languages.",
+    "source": {
+      "path": "Azure Content Understanding documentation",
+      "module": "Audio",
+      "unit": "Azure Content Understanding in Foundry Tools audio overview",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/audio/overview"
+    }
+  },
+  {
+    "id": 404,
+    "topic": "text-analysis",
+    "type": "mc_single",
+    "question": "The audit and compliance team of a bank must automatically extract domain-specific items such as clause types, governing-law jurisdictions and obligation deadlines from thousands of loan agreements. The prebuilt entity categories in Azure Language don't cover these items. The team can label a set of sample agreements and wants a managed Azure Language capability that it can train, evaluate and deploy behind the Analyze API. Which capability should you use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Prebuilt named entity recognition (NER) with a custom confidence threshold"
+      },
+      {
+        "id": "B",
+        "text": "Key phrase extraction"
+      },
+      {
+        "id": "C",
+        "text": "Custom named entity recognition (CNER)"
+      },
+      {
+        "id": "D",
+        "text": "PII detection with custom entity categories"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Custom named entity recognition (CNER) lets you build models that extract domain-specific entities from unstructured text, such as contracts or financial documents, and the docs list audit and compliance as an example scenario. You define a schema, label data, train, review performance, deploy the model so the Analyze API can use it, and then extract entities. Prebuilt NER only returns predefined categories such as people, organizations, locations and dates, and key phrase extraction returns main concepts rather than typed domain entities.",
+    "source": {
+      "path": "Azure Language documentation",
+      "module": "Custom named entity recognition",
+      "unit": "What is the custom named entity recognition (CNER) feature in Azure Language?",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/custom-named-entity-recognition/overview"
+    }
+  },
+  {
+    "id": 405,
+    "topic": "text-analysis",
+    "type": "mc_single",
+    "question": "A compliance team uses Azure Language text summarization on long policy documents. For each document, they need a summary that focuses only on the topic \"data retention\", and the summary must contain exactly four sentences so that it fits a fixed report template. How should you configure the analyze-text job task?",
+    "options": [
+      {
+        "id": "A",
+        "text": "kind: AbstractiveSummarization with parameters query: \"data retention\" and sentenceCount: 4"
+      },
+      {
+        "id": "B",
+        "text": "kind: ExtractiveSummarization with parameters query: \"data retention\" and sentenceCount: 4"
+      },
+      {
+        "id": "C",
+        "text": "kind: ExtractiveSummarization with parameters sortby: Rank and sentenceCount: 4, with no query"
+      },
+      {
+        "id": "D",
+        "text": "kind: ConversationalSummarizationTask with the narrative aspect and sentenceCount: 4"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Query-based summarization adds a query field under tasks > parameters > query to focus the summary on a topic. Query-based extractive summarization supports length control through sentenceCount (1 to 20), but query-based abstractive summarization doesn't support length control, so option A can't guarantee the sentence count. Without a query (option C), the summary isn't focused on data retention. Conversation summarization is for conversations, not policy documents.",
+    "source": {
+      "path": "Azure Language documentation",
+      "module": "Summarization",
+      "unit": "Summarize text, documents, and conversations",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/summarization/how-to/summarize"
+    }
+  },
+  {
+    "id": 406,
+    "topic": "text-analysis",
+    "type": "hotspot",
+    "question": "You are building two Azure Language summarization tasks for a regulatory reporting app. Task 1 must generate new sentences that capture the main idea of each filing, in about two to three sentences (around 120 tokens). Task 2 must return five sentences taken word for word from the filing, in the same order in which they appear in the filing. Complete the task definitions in the analyze-text job request.",
+    "blanks": [
+      {
+        "id": "B1",
+        "prompt": "Task 1 \"kind\":",
+        "options": [
+          {
+            "id": "a",
+            "text": "ExtractiveSummarization"
+          },
+          {
+            "id": "b",
+            "text": "AbstractiveSummarization"
+          },
+          {
+            "id": "c",
+            "text": "KeyPhraseExtraction"
+          },
+          {
+            "id": "d",
+            "text": "ConversationalSummarizationTask"
+          }
+        ],
+        "correct": "b"
+      },
+      {
+        "id": "B2",
+        "prompt": "Task 1 length parameter:",
+        "options": [
+          {
+            "id": "a",
+            "text": "\"summaryLength\": \"short\""
+          },
+          {
+            "id": "b",
+            "text": "\"summaryLength\": \"medium\""
+          },
+          {
+            "id": "c",
+            "text": "\"sentenceCount\": 3"
+          },
+          {
+            "id": "d",
+            "text": "\"maxTokens\": 120"
+          }
+        ],
+        "correct": "a"
+      },
+      {
+        "id": "B3",
+        "prompt": "Task 2 parameters (kind ExtractiveSummarization):",
+        "options": [
+          {
+            "id": "a",
+            "text": "\"sentenceCount\": 5, \"sortby\": \"Rank\""
+          },
+          {
+            "id": "b",
+            "text": "\"summaryLength\": \"long\""
+          },
+          {
+            "id": "c",
+            "text": "\"sentenceCount\": 5, \"sortby\": \"Offset\""
+          },
+          {
+            "id": "d",
+            "text": "\"sentenceCount\": 5, \"query\": \"original order\""
+          }
+        ],
+        "correct": "c"
+      }
+    ],
+    "explanation": "Abstractive summarization generates summarized sentences that capture the main idea. Its summaryLength parameter accepts short (mostly two to three sentences, around 120 tokens), medium (four to six sentences, around 170 tokens) and long (over seven sentences, around 210 tokens). Extractive summarization returns sentences extracted from the source; sentenceCount sets how many (1 to 20, default 3), and sortby Offset keeps the original order, whereas Rank orders sentences by relevance. Offset is the default, but setting it explicitly is correct.",
+    "source": {
+      "path": "Azure Language documentation",
+      "module": "Summarization",
+      "unit": "Summarize text, documents, and conversations",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/summarization/how-to/summarize"
+    }
+  },
+  {
+    "id": 407,
+    "topic": "text-analysis",
+    "type": "mc_single",
+    "question": "An insurer uses a gpt-4.1-mini deployment in Microsoft Foundry to summarize claims files for compliance reviewers. It has two requirements. First, every summary must follow the same house tone and a fixed output schema, and the team has thousands of high-quality example summaries, which is more than fits in a prompt. Second, summaries must reflect regulatory guidance that changes every week. Which approach meets both requirements?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Fine-tune the model with supervised fine-tuning on the example summaries, and retrieve the current regulatory guidance into the prompt at request time"
+      },
+      {
+        "id": "B",
+        "text": "Fine-tune the model on the example summaries and the current guidance, because training keeps the model up to date with the latest regulations"
+      },
+      {
+        "id": "C",
+        "text": "Use retrieval only, because fine-tuning can't influence the tone or format of responses"
+      },
+      {
+        "id": "D",
+        "text": "Raise the temperature to 1.5 and add all the example summaries to the system message"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Training in Microsoft Foundry adjusts the model's weights. It helps when you have more task-specific examples than fit in a prompt and want responses to follow a consistent tone, format or schema. Supervised fine-tuning fits when you can demonstrate the desired output. However, the docs state that training doesn't replace retrieval for current information, so weekly-changing guidance must still be retrieved at request time. Option B wrongly assumes that training keeps the model current, and option C wrongly states that fine-tuning can't influence tone or format.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Fine-tuning",
+      "unit": "Training in Microsoft Foundry",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/overview"
+    }
+  },
+  {
+    "id": 408,
+    "topic": "text-analysis",
+    "type": "mc_single",
+    "question": "A customer service team wants to route incoming emails based on the writer's tone, using its own labels: frustrated, urgent, polite or sarcastic. A developer proposes using Azure Language sentiment analysis with opinion mining enabled. Why doesn't this proposal meet the requirement, and what should you use instead?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Opinion mining only works on conversation transcripts; use Azure Language conversation summarization with the issue aspect"
+      },
+      {
+        "id": "B",
+        "text": "Opinion mining returns sentiment only (positive, negative or neutral) linked to specific aspects and has no dedicated emotion detection; use a chat model in Azure OpenAI in Foundry Models with a system message that defines the tone labels and few-shot examples"
+      },
+      {
+        "id": "C",
+        "text": "Opinion mining requires a custom-trained model; use prebuilt named entity recognition to tag tone words"
+      },
+      {
+        "id": "D",
+        "text": "Opinion mining already returns joy, anger and sadness scores; only the label names need to be remapped in code"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Azure Language sentiment analysis classifies text as positive, negative or neutral, and opinion mining links those sentiments to specific aspects. Azure Language doesn't provide dedicated emotion detection such as joy, anger or sadness classification, so option D is wrong. Custom tone categories can be handled by prompting a chat model with a system message that defines the labels and few-shot examples, which show the model the desired classification behavior.",
+    "source": {
+      "path": "Azure Architecture Center",
+      "module": "Technology choices",
+      "unit": "Choose a Natural Language Processing Technology",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/natural-language-processing"
+    }
+  },
+  {
+    "id": 409,
+    "topic": "text-analysis",
+    "type": "mc_multi",
+    "question": "You are writing the prompt for a gpt-4.1 Chat Completions deployment in Azure OpenAI in Foundry Models. The deployment classifies the tone of support agents in call transcripts for a quality-assurance report. Reviewers need consistent, focused output and a stated reason for each label. Which three practices does the prompt engineering guidance recommend? (Choose three.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add few-shot examples to the messages array as example user and assistant interactions after the system message"
+      },
+      {
+        "id": "B",
+        "text": "Specify an output structure such as TONE(\"reason\") so that each label comes with the reason behind the classification"
+      },
+      {
+        "id": "C",
+        "text": "Use a low temperature, such as 0.2, for more focused and concrete output"
+      },
+      {
+        "id": "D",
+        "text": "Increase temperature and top_p together to make labels more consistent"
+      },
+      {
+        "id": "E",
+        "text": "Rely on the system message alone, because a system message guarantees the model follows every labeling rule"
+      }
+    ],
+    "correct": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "With the Chat Completion API, you typically add few-shot examples to the messages array as example user and assistant interactions after the system message. The guidance shows how to classify a support agent's behaviors and cite the reason by using a format such as BEHAVIOR(\"reason\"). Lower temperature values such as 0.2 make output more focused, but the guidance recommends changing temperature or top_p, not both. A system message influences the model but doesn't guarantee compliance, so you still need to test and iterate.",
+    "source": {
+      "path": "Azure OpenAI in Foundry Models documentation",
+      "module": "Concepts",
+      "unit": "Prompt engineering techniques",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+    }
+  },
+  {
+    "id": 410,
+    "topic": "computer-vision",
+    "type": "mc_single",
+    "question": "An online marketplace sends every listing photo to a gpt-4.1 deployment through the Chat Completions API to generate a one-line caption for search result thumbnails. Fine detail in the photos isn't important, and the team wants faster responses and lower input token consumption. Which change should you make to each image content part?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add \"detail\": \"high\" to the image_url object so the model processes the image as 512x512 segments"
+      },
+      {
+        "id": "B",
+        "text": "Remove the detail property so the model always processes the image at its lowest resolution"
+      },
+      {
+        "id": "C",
+        "text": "Add \"detail\": \"low\" to the image_url object so the model processes a lower resolution 512x512 version of the image"
+      },
+      {
+        "id": "D",
+        "text": "Set max_tokens to 20 in the request so the model reads fewer image tiles"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "The detail parameter is set inside the image_url field and accepts low, high or auto. With low, the model doesn't activate high res mode and instead processes a lower resolution 512x512 version, giving quicker responses and reduced token consumption when fine detail isn't crucial. Omitting detail gives the default auto, where the model chooses low or high based on the image size, and high generates detailed 512x512 segments that each use double the token budget. max_tokens limits the output, not how the image is processed.",
+    "source": {
+      "path": "Azure OpenAI in Foundry Models documentation",
+      "module": "How-to",
+      "unit": "How to use vision-enabled chat models",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-with-vision"
+    }
+  },
+  {
+    "id": 411,
+    "topic": "computer-vision",
+    "type": "hotspot",
+    "question": "A museum app sends several artwork images in one Chat Completions request to a vision-enabled model in Azure OpenAI in Foundry Models and asks for a detailed caption of each one. Complete the statements about the request.\n\nThe user message content is [B1].\nIf you don't set the detail property on an image, the model [B2].\nWith \"detail\": \"high\", the model [B3].\nOne of the uploaded files is an animated GIF; the model [B4].",
+    "blanks": [
+      {
+        "id": "B1",
+        "prompt": "The user message content is",
+        "options": [
+          {
+            "id": "a",
+            "text": "a single string that lists the image URLs separated by commas"
+          },
+          {
+            "id": "b",
+            "text": "an array containing a text part and one image_url part per image"
+          },
+          {
+            "id": "c",
+            "text": "a separate user message for each image, each with an images array"
+          }
+        ],
+        "correct": "b"
+      },
+      {
+        "id": "B2",
+        "prompt": "If you don't set the detail property on an image, the model",
+        "options": [
+          {
+            "id": "a",
+            "text": "always uses low"
+          },
+          {
+            "id": "b",
+            "text": "always uses high"
+          },
+          {
+            "id": "c",
+            "text": "uses auto and decides between low and high based on the image size"
+          }
+        ],
+        "correct": "c"
+      },
+      {
+        "id": "B3",
+        "prompt": "With \"detail\": \"high\", the model",
+        "options": [
+          {
+            "id": "a",
+            "text": "first views the low-resolution image and then generates detailed 512x512 segments, each using double the token budget"
+          },
+          {
+            "id": "b",
+            "text": "processes only a single 512x512 version, reducing token consumption"
+          },
+          {
+            "id": "c",
+            "text": "upscales the image to 2048x2048 at no additional token cost"
+          }
+        ],
+        "correct": "a"
+      },
+      {
+        "id": "B4",
+        "prompt": "One of the uploaded files is an animated GIF; the model",
+        "options": [
+          {
+            "id": "a",
+            "text": "analyzes every frame of the animation"
+          },
+          {
+            "id": "b",
+            "text": "rejects the request because GIF isn't a supported format"
+          },
+          {
+            "id": "c",
+            "text": "analyzes only the first frame"
+          }
+        ],
+        "correct": "c"
+      }
+    ],
+    "explanation": "The how-to explains that the request format is the same as chat completions except that the message content can be an array containing text and images (each an image_url part with a URL or base64 data URL). The detail parameter defaults to auto, where the model chooses low or high based on the image size; high makes the model view the low-resolution image and then generate detailed 512x512 segments, each using double the token budget. Supported formats are JPEG, PNG, GIF (first frame only) and WEBP, so an animated GIF isn't rejected, but only its first frame is analyzed.",
+    "source": {
+      "path": "Azure OpenAI in Foundry Models documentation",
+      "module": "How-to",
+      "unit": "How to use vision-enabled chat models",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-with-vision"
+    }
+  },
+  {
+    "id": 412,
+    "topic": "computer-vision",
+    "type": "mc_single",
+    "question": "You move a product-catalog captioning job from a gpt-4o deployment to an o-series reasoning model deployment. The request sends three product photos with the prompt \"Write a detailed caption for each image\" and still sets max_tokens. The detailed captions are often cut off, and the response's finish_reason is length. What should you change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Set \"detail\": \"low\" on each image so that more tokens remain for the output"
+      },
+      {
+        "id": "B",
+        "text": "Set stream to true so the model returns the full caption in chunks"
+      },
+      {
+        "id": "C",
+        "text": "Send each image as a separate system message instead of in the user message"
+      },
+      {
+        "id": "D",
+        "text": "Replace max_tokens with a larger max_completion_tokens value"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The how-to warns that you must set max_tokens or max_completion_tokens or the output will be cut off, and that o-series reasoning models use max_completion_tokens instead of max_tokens. A finish_reason of length means the output is incomplete because of the token limit, so you raise the limit using max_completion_tokens. Lowering image detail reduces input token consumption and recognition accuracy but doesn't lift the output limit, and streaming doesn't change it either.",
+    "source": {
+      "path": "Azure OpenAI in Foundry Models documentation",
+      "module": "How-to",
+      "unit": "How to use vision-enabled chat models",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-with-vision"
+    }
+  },
+  {
+    "id": 413,
+    "topic": "computer-vision",
+    "type": "mc_single",
+    "question": "A sports network uses a custom Azure Content Understanding video analyzer to extract a PlayersVisible field. Editors want to open the exact video frames that the generative model used as input for the custom fields so they can verify the values. The analyzer does NOT set returnDetails. Which element of the audioVisual content should your app read?",
+    "options": [
+      {
+        "id": "A",
+        "text": "cameraShotTimesMs"
+      },
+      {
+        "id": "B",
+        "text": "keyFrameTimesMs"
+      },
+      {
+        "id": "C",
+        "text": "transcriptPhrases"
+      },
+      {
+        "id": "D",
+        "text": "The source polygon on each field value"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The audiovisual elements page describes keyFrameTimesMs as the timestamps, in milliseconds from the start of the video, of the visual frames extracted at key moments, and states that these frames are used as input to generate custom fields. Key frames are returned for video without returnDetails. cameraShotTimesMs (cut points between shots) and transcriptPhrases both require returnDetails to be true, and transcript phrases describe speech rather than frames.",
+    "source": {
+      "path": "Azure Content Understanding documentation",
+      "module": "Video",
+      "unit": "AudioVisual analysis: extracting structured content with Azure Content Understanding",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/elements"
+    }
+  },
+  {
+    "id": 414,
+    "topic": "computer-vision",
+    "type": "mc_multi",
+    "question": "You are building a highlight-reel editor on top of Azure Content Understanding video analysis with returnDetails enabled. Which THREE statements about key frames and camera shots in the analysis result are correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Key frames are selected uniformly from each camera shot."
+      },
+      {
+        "id": "B",
+        "text": "Camera shot detection reliably captures gradual visual transitions such as slow fades."
+      },
+      {
+        "id": "C",
+        "text": "Every camera shot has at least one sampled key frame, even a shot shorter than one second."
+      },
+      {
+        "id": "D",
+        "text": "cameraShotTimesMs lists the start time of each shot except the first shot, which always starts at 0 ms."
+      },
+      {
+        "id": "E",
+        "text": "The number of key frames returned for the same video varies from run to run."
+      }
+    ],
+    "correct": [
+      "A",
+      "C",
+      "D"
+    ],
+    "explanation": "The audiovisual elements page states that key frames are uniformly selected from each camera shot, that each shot includes at least one sampled key frame even for shots under one second, and that cameraShotTimesMs holds the start times of all camera shots excluding the first, which always starts at 0 ms. The page also notes that the shot model may miss visually gradual transitions, and that the number of key frames is consistent across runs (only timestamp values can differ minimally).",
+    "source": {
+      "path": "Azure Content Understanding documentation",
+      "module": "Video",
+      "unit": "AudioVisual analysis: extracting structured content with Azure Content Understanding",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/elements"
+    }
+  },
+  {
+    "id": 415,
+    "topic": "computer-vision",
+    "type": "mc_single",
+    "question": "A retailer analyzes in-store promotional videos with a custom Azure Content Understanding video analyzer that has enableSegment set to true and a field named ProductShown. The app must report the time range of the video in which each ProductShown value was found. How should the app read the result?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Iterate over result.contents, where each segment is a separate content object, and pair its ProductShown field with that object's startTimeMs and endTimeMs."
+      },
+      {
+        "id": "B",
+        "text": "Read the single content object and parse the D(page,x,y,...) source value of ProductShown to get the time range."
+      },
+      {
+        "id": "C",
+        "text": "Read cameraShotTimesMs from the first content object, because fields are always returned once for the whole video."
+      },
+      {
+        "id": "D",
+        "text": "Match the ProductShown value against the speaker names in transcriptPhrases to find its start and end times."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The audiovisual elements page explains that when segmentation is enabled (enableSegment = true), a content object is returned for each segment found, and fields are populated for each segment. Each audioVisual content object carries startTimeMs and endTimeMs timing information, so pairing the field with those values gives the time range. Fields cover the whole content only when segmentation isn't enabled, and the documented audioVisual result doesn't encode segment time ranges in a D(...) source value; those come from startTimeMs and endTimeMs.",
+    "source": {
+      "path": "Azure Content Understanding documentation",
+      "module": "Video",
+      "unit": "AudioVisual analysis: extracting structured content with Azure Content Understanding",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/elements"
+    }
+  },
+  {
+    "id": 416,
+    "topic": "plan-and-manage",
+    "skill": "responsible-ai-genai",
+    "type": "mc_single",
+    "question": "To cut evaluation cost, your team uses a Microsoft-Decision-1 deployment as the judge for builtin.task_adherence on every production response of an agent. A compliance reviewer now needs a written explanation of why each failing response failed. The reason on each failed row is only a standard summary that ends with \"No model rationale is available.\" What should you do while keeping the low-cost judge for the bulk of the traffic?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Raise probability_threshold on the TaskAdherenceEvaluator so that the decision model writes a rationale for failed rows"
+      },
+      {
+        "id": "B",
+        "text": "Read the probabilities under task_adherence_properties.decision_model, because they contain the model's written explanation"
+      },
+      {
+        "id": "C",
+        "text": "Re-evaluate the failed and borderline responses with a generative model judge, such as a GPT deployment, to get a written explanation for each result"
+      },
+      {
+        "id": "D",
+        "text": "Switch the judge deployment to Microsoft-Decision-1.1, which adds written explanations to the reason field"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "The decision model judge page states that a decision model doesn't explain its answer: the reason field contains only a short, standard summary of how the score was chosen. It recommends a generative judge when you need a written explanation of why responses fail, and suggests combining judges by running the decision model on every response and re-evaluating failed or borderline responses with a generative judge. The probability threshold only changes how sure the model must be before a response passes, the probabilities are numbers rather than a rationale, and Microsoft-Decision-1.1 isn't supported as an evaluation judge.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Observability - Evaluation",
+      "unit": "Use a decision model as an evaluation judge (preview)",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/decision-model-judge"
+    }
+  },
+  {
+    "id": 417,
+    "topic": "plan-and-manage",
+    "skill": "responsible-ai-genai",
+    "type": "mc_multi",
+    "question": "You retrieve the output items of a completed cloud evaluation run with openai_client.evals.runs.output_items.list(...). One item contains:\n\n{\"type\": \"azure_ai_evaluator\", \"name\": \"Coherence\", \"metric\": \"coherence\", \"score\": 4.0, \"label\": \"pass\", \"reason\": \"The response is well-structured...\", \"threshold\": 3, \"passed\": true}\n\nWhich TWO statements about interpreting this result are correct? Each correct answer presents a complete solution.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The reason field is output by all LLM-judge evaluators to explain why the score was given"
+      },
+      {
+        "id": "B",
+        "text": "The label is produced by binarizing the nonbinary score to pass or fail by using the threshold, which you can override in the SDK"
+      },
+      {
+        "id": "C",
+        "text": "Every evaluator, including F1-based textual similarity evaluators, returns a written reason for its score"
+      },
+      {
+        "id": "D",
+        "text": "The details field that explains tool-call issues is always present for every evaluator"
+      }
+    ],
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation": "The cloud evaluation results page says every evaluator outputs a label, score and threshold, and that to improve intelligibility all LLM-judge evaluators also output a reasoning field that explains why a score was given. Nonbinary scores are binarized to pass or fail based on a default threshold that the user can override in the SDK. Textual similarity evaluators such as F1 produce float scores rather than LLM-judge reasoning, and the details field is optional, present only for some evaluators such as tool_call_accuracy.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Observability - Evaluation",
+      "unit": "Get cloud evaluation results with the Microsoft Foundry SDK",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/cloud-evaluation-results"
+    }
+  },
+  {
+    "id": 418,
+    "topic": "plan-and-manage",
+    "skill": "responsible-ai-genai",
+    "type": "hotspot",
+    "question": "In the Microsoft Foundry portal you select a baseline evaluation run and a candidate run, and then select Compare. Higher scores are better for every evaluator shown. Select the legend value that the comparison view displays for each cell.",
+    "blanks": [
+      {
+        "id": "B1",
+        "prompt": "B1: Groundedness score dropped versus the baseline, p = 0.0004",
+        "options": [
+          {
+            "id": "a",
+            "text": "DegradedWeak"
+          },
+          {
+            "id": "b",
+            "text": "DegradedStrong"
+          },
+          {
+            "id": "c",
+            "text": "ChangedStrong"
+          },
+          {
+            "id": "d",
+            "text": "Inconclusive"
+          }
+        ],
+        "correct": "b"
+      },
+      {
+        "id": "B2",
+        "prompt": "B2: Relevance score rose versus the baseline, p = 0.03",
+        "options": [
+          {
+            "id": "a",
+            "text": "ImprovedStrong"
+          },
+          {
+            "id": "b",
+            "text": "ChangedWeak"
+          },
+          {
+            "id": "c",
+            "text": "ImprovedWeak"
+          },
+          {
+            "id": "d",
+            "text": "Inconclusive"
+          }
+        ],
+        "correct": "c"
+      },
+      {
+        "id": "B3",
+        "prompt": "B3: Coherence score rose slightly versus the baseline, p = 0.2",
+        "options": [
+          {
+            "id": "a",
+            "text": "ImprovedWeak"
+          },
+          {
+            "id": "b",
+            "text": "ChangedWeak"
+          },
+          {
+            "id": "c",
+            "text": "ImprovedStrong"
+          },
+          {
+            "id": "d",
+            "text": "Inconclusive"
+          }
+        ],
+        "correct": "d"
+      }
+    ],
+    "explanation": "The page on viewing evaluation results in the Foundry portal says the comparison view uses statistical t-testing against a baseline run, with color-coded cells. Strong means highly stat-sig (p<=0.001) and Weak means stat-sig (0.001<p<=0.05); Improved and Degraded indicate movement in the desired or wrong direction, Changed is used when the desired direction is neutral, and Inconclusive means too few examples or p>=0.05. So a drop at p = 0.0004 is DegradedStrong, a rise at p = 0.03 is ImprovedWeak, and p = 0.2 is Inconclusive even though the score moved up.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Evaluation",
+      "unit": "See Evaluation Results in Microsoft Foundry portal",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/evaluate-results"
+    }
+  },
+  {
+    "id": 419,
+    "topic": "plan-and-manage",
+    "type": "mc_single",
+    "question": "The GPT model behind your Global Standard deployment is retiring, and you are moving a tool-calling agent to the suggested replacement model. You have a frozen test dataset and success criteria. Following the Microsoft Foundry model migration guidance, what should you do first in the Adapt phase so you can tell model-driven behavior changes apart from changes you introduce?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Run the Prompt Optimizer on the system instructions and then evaluate the optimized prompt on the new model"
+      },
+      {
+        "id": "B",
+        "text": "Set versionUpgradeOption to OnceNewDefaultVersionAvailable and compare continuous evaluation scores after the upgrade"
+      },
+      {
+        "id": "C",
+        "text": "Rewrite the tool definitions and output schemas for the new model family before running any traffic"
+      },
+      {
+        "id": "D",
+        "text": "Replay the current workload unchanged on the new model to establish a baseline of what the model changed"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The model migration article says to replay the existing workload unchanged first, running the current configuration on the target model without any changes, to separate the behavior that the model changed from the changes you introduce and to get a baseline. Only then should you diagnose what shifted and re-engineer prompts, parameters, tool definitions and schemas. Running the Prompt Optimizer or rewriting tools first mixes your changes with the model's, and relying on auto-upgrade is described as a safety net, not a migration plan.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Foundry Models",
+      "unit": "Model migration: upgrade or switch models in Microsoft Foundry",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/model-migration"
+    }
+  },
+  {
+    "id": 420,
+    "topic": "plan-and-manage",
+    "type": "mc_single",
+    "question": "You created a continuous evaluation rule for a Foundry agent by using ContinuousEvaluationRuleAction with the default settings and EvaluationRuleEventType.RESPONSE_COMPLETED. During busy hours, the Monitor tab shows fewer evaluated responses than completed responses, and some runs are skipped. The rule is enabled and the project managed identity has the Foundry User role. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Increase max_hourly_runs on the ContinuousEvaluationRuleAction, because the default limit is 100 runs per hour"
+      },
+      {
+        "id": "B",
+        "text": "Increase max_traces on the TracesEvalRunDataSource, because the default is 10 traces per run"
+      },
+      {
+        "id": "C",
+        "text": "Change the event type to TIMER_TRIGGER with an HourlyRecurrenceSchedule so every response is evaluated"
+      },
+      {
+        "id": "D",
+        "text": "Increase the TPM quota of the judge model deployment, because continuous evaluation skips runs that receive HTTP 429"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The continuous and scheduled evaluation page lists \"Continuous evaluation runs are skipped\" with the cause \"Hourly run limit reached\" and the resolution to increase max_hourly_runs in the continuous evaluation rule or wait for the next hour; the default limit is 100 runs per hour. max_traces belongs to a scheduled trace evaluation (TracesEvalRunDataSource), and a TIMER_TRIGGER rule runs on a schedule rather than evaluating each response as it completes.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Observability - Evaluation",
+      "unit": "Set up continuous and scheduled evaluation for agents",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/continuous-scheduled-evaluation"
+    }
   }
 ];
     // ============================================================

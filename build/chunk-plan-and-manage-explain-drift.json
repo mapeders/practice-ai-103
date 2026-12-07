@@ -1,0 +1,133 @@
+[
+  {
+    "id": 416,
+    "topic": "plan-and-manage",
+    "skill": "responsible-ai-genai",
+    "type": "mc_single",
+    "question": "To cut evaluation cost, your team uses a Microsoft-Decision-1 deployment as the judge for builtin.task_adherence on every production response of an agent. A compliance reviewer now needs a written explanation of why each failing response failed. The reason on each failed row is only a standard summary that ends with \"No model rationale is available.\" What should you do while keeping the low-cost judge for the bulk of the traffic?",
+    "options": [
+      {"id": "A", "text": "Raise probability_threshold on the TaskAdherenceEvaluator so that the decision model writes a rationale for failed rows"},
+      {"id": "B", "text": "Read the probabilities under task_adherence_properties.decision_model, because they contain the model's written explanation"},
+      {"id": "C", "text": "Re-evaluate the failed and borderline responses with a generative model judge, such as a GPT deployment, to get a written explanation for each result"},
+      {"id": "D", "text": "Switch the judge deployment to Microsoft-Decision-1.1, which adds written explanations to the reason field"}
+    ],
+    "correct": ["C"],
+    "explanation": "The decision model judge page states that a decision model doesn't explain its answer: the reason field contains only a short, standard summary of how the score was chosen. It recommends a generative judge when you need a written explanation of why responses fail, and suggests combining judges by running the decision model on every response and re-evaluating failed or borderline responses with a generative judge. The probability threshold only changes how sure the model must be before a response passes, the probabilities are numbers rather than a rationale, and Microsoft-Decision-1.1 isn't supported as an evaluation judge.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Observability - Evaluation",
+      "unit": "Use a decision model as an evaluation judge (preview)",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/decision-model-judge"
+    }
+  },
+  {
+    "id": 417,
+    "topic": "plan-and-manage",
+    "skill": "responsible-ai-genai",
+    "type": "mc_multi",
+    "question": "You retrieve the output items of a completed cloud evaluation run with openai_client.evals.runs.output_items.list(...). One item contains:\n\n{\"type\": \"azure_ai_evaluator\", \"name\": \"Coherence\", \"metric\": \"coherence\", \"score\": 4.0, \"label\": \"pass\", \"reason\": \"The response is well-structured...\", \"threshold\": 3, \"passed\": true}\n\nWhich TWO statements about interpreting this result are correct? Each correct answer presents a complete solution.",
+    "options": [
+      {"id": "A", "text": "The reason field is output by all LLM-judge evaluators to explain why the score was given"},
+      {"id": "B", "text": "The label is produced by binarizing the nonbinary score to pass or fail by using the threshold, which you can override in the SDK"},
+      {"id": "C", "text": "Every evaluator, including F1-based textual similarity evaluators, returns a written reason for its score"},
+      {"id": "D", "text": "The details field that explains tool-call issues is always present for every evaluator"}
+    ],
+    "correct": ["A", "B"],
+    "explanation": "The cloud evaluation results page says every evaluator outputs a label, score and threshold, and that to improve intelligibility all LLM-judge evaluators also output a reasoning field that explains why a score was given. Nonbinary scores are binarized to pass or fail based on a default threshold that the user can override in the SDK. Textual similarity evaluators such as F1 produce float scores rather than LLM-judge reasoning, and the details field is optional, present only for some evaluators such as tool_call_accuracy.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Observability - Evaluation",
+      "unit": "Get cloud evaluation results with the Microsoft Foundry SDK",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/cloud-evaluation-results"
+    }
+  },
+  {
+    "id": 418,
+    "topic": "plan-and-manage",
+    "skill": "responsible-ai-genai",
+    "type": "hotspot",
+    "question": "In the Microsoft Foundry portal you select a baseline evaluation run and a candidate run, and then select Compare. Higher scores are better for every evaluator shown. Select the legend value that the comparison view displays for each cell.",
+    "blanks": [
+      {
+        "id": "B1",
+        "prompt": "B1: Groundedness score dropped versus the baseline, p = 0.0004",
+        "options": [
+          {"id": "a", "text": "DegradedWeak"},
+          {"id": "b", "text": "DegradedStrong"},
+          {"id": "c", "text": "ChangedStrong"},
+          {"id": "d", "text": "Inconclusive"}
+        ],
+        "correct": "b"
+      },
+      {
+        "id": "B2",
+        "prompt": "B2: Relevance score rose versus the baseline, p = 0.03",
+        "options": [
+          {"id": "a", "text": "ImprovedStrong"},
+          {"id": "b", "text": "ChangedWeak"},
+          {"id": "c", "text": "ImprovedWeak"},
+          {"id": "d", "text": "Inconclusive"}
+        ],
+        "correct": "c"
+      },
+      {
+        "id": "B3",
+        "prompt": "B3: Coherence score rose slightly versus the baseline, p = 0.2",
+        "options": [
+          {"id": "a", "text": "ImprovedWeak"},
+          {"id": "b", "text": "ChangedWeak"},
+          {"id": "c", "text": "ImprovedStrong"},
+          {"id": "d", "text": "Inconclusive"}
+        ],
+        "correct": "d"
+      }
+    ],
+    "explanation": "The page on viewing evaluation results in the Foundry portal says the comparison view uses statistical t-testing against a baseline run, with color-coded cells. Strong means highly stat-sig (p<=0.001) and Weak means stat-sig (0.001<p<=0.05); Improved and Degraded indicate movement in the desired or wrong direction, Changed is used when the desired direction is neutral, and Inconclusive means too few examples or p>=0.05. So a drop at p = 0.0004 is DegradedStrong, a rise at p = 0.03 is ImprovedWeak, and p = 0.2 is Inconclusive even though the score moved up.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Evaluation",
+      "unit": "See Evaluation Results in Microsoft Foundry portal",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/evaluate-results"
+    }
+  },
+  {
+    "id": 419,
+    "topic": "plan-and-manage",
+    "type": "mc_single",
+    "question": "The GPT model behind your Global Standard deployment is retiring, and you are moving a tool-calling agent to the suggested replacement model. You have a frozen test dataset and success criteria. Following the Microsoft Foundry model migration guidance, what should you do first in the Adapt phase so you can tell model-driven behavior changes apart from changes you introduce?",
+    "options": [
+      {"id": "A", "text": "Run the Prompt Optimizer on the system instructions and then evaluate the optimized prompt on the new model"},
+      {"id": "B", "text": "Set versionUpgradeOption to OnceNewDefaultVersionAvailable and compare continuous evaluation scores after the upgrade"},
+      {"id": "C", "text": "Rewrite the tool definitions and output schemas for the new model family before running any traffic"},
+      {"id": "D", "text": "Replay the current workload unchanged on the new model to establish a baseline of what the model changed"}
+    ],
+    "correct": ["D"],
+    "explanation": "The model migration article says to replay the existing workload unchanged first, running the current configuration on the target model without any changes, to separate the behavior that the model changed from the changes you introduce and to get a baseline. Only then should you diagnose what shifted and re-engineer prompts, parameters, tool definitions and schemas. Running the Prompt Optimizer or rewriting tools first mixes your changes with the model's, and relying on auto-upgrade is described as a safety net, not a migration plan.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Foundry Models",
+      "unit": "Model migration: upgrade or switch models in Microsoft Foundry",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/model-migration"
+    }
+  },
+  {
+    "id": 420,
+    "topic": "plan-and-manage",
+    "type": "mc_single",
+    "question": "You created a continuous evaluation rule for a Foundry agent by using ContinuousEvaluationRuleAction with the default settings and EvaluationRuleEventType.RESPONSE_COMPLETED. During busy hours, the Monitor tab shows fewer evaluated responses than completed responses, and some runs are skipped. The rule is enabled and the project managed identity has the Foundry User role. What should you do?",
+    "options": [
+      {"id": "A", "text": "Increase max_hourly_runs on the ContinuousEvaluationRuleAction, because the default limit is 100 runs per hour"},
+      {"id": "B", "text": "Increase max_traces on the TracesEvalRunDataSource, because the default is 10 traces per run"},
+      {"id": "C", "text": "Change the event type to TIMER_TRIGGER with an HourlyRecurrenceSchedule so every response is evaluated"},
+      {"id": "D", "text": "Increase the TPM quota of the judge model deployment, because continuous evaluation skips runs that receive HTTP 429"}
+    ],
+    "correct": ["A"],
+    "explanation": "The continuous and scheduled evaluation page lists \"Continuous evaluation runs are skipped\" with the cause \"Hourly run limit reached\" and the resolution to increase max_hourly_runs in the continuous evaluation rule or wait for the next hour; the default limit is 100 runs per hour. max_traces belongs to a scheduled trace evaluation (TracesEvalRunDataSource), and a TIMER_TRIGGER rule runs on a schedule rather than evaluating each response as it completes.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Observability - Evaluation",
+      "unit": "Set up continuous and scheduled evaluation for agents",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/continuous-scheduled-evaluation"
+    }
+  }
+]

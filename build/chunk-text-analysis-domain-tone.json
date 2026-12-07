@@ -1,0 +1,262 @@
+[
+  {
+    "id": 404,
+    "topic": "text-analysis",
+    "type": "mc_single",
+    "question": "The audit and compliance team of a bank must automatically extract domain-specific items such as clause types, governing-law jurisdictions and obligation deadlines from thousands of loan agreements. The prebuilt entity categories in Azure Language don't cover these items. The team can label a set of sample agreements and wants a managed Azure Language capability that it can train, evaluate and deploy behind the Analyze API. Which capability should you use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Prebuilt named entity recognition (NER) with a custom confidence threshold"
+      },
+      {
+        "id": "B",
+        "text": "Key phrase extraction"
+      },
+      {
+        "id": "C",
+        "text": "Custom named entity recognition (CNER)"
+      },
+      {
+        "id": "D",
+        "text": "PII detection with custom entity categories"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Custom named entity recognition (CNER) lets you build models that extract domain-specific entities from unstructured text, such as contracts or financial documents, and the docs list audit and compliance as an example scenario. You define a schema, label data, train, review performance, deploy the model so the Analyze API can use it, and then extract entities. Prebuilt NER only returns predefined categories such as people, organizations, locations and dates, and key phrase extraction returns main concepts rather than typed domain entities.",
+    "source": {
+      "path": "Azure Language documentation",
+      "module": "Custom named entity recognition",
+      "unit": "What is the custom named entity recognition (CNER) feature in Azure Language?",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/custom-named-entity-recognition/overview"
+    }
+  },
+  {
+    "id": 405,
+    "topic": "text-analysis",
+    "type": "mc_single",
+    "question": "A compliance team uses Azure Language text summarization on long policy documents. For each document, they need a summary that focuses only on the topic \"data retention\", and the summary must contain exactly four sentences so that it fits a fixed report template. How should you configure the analyze-text job task?",
+    "options": [
+      {
+        "id": "A",
+        "text": "kind: AbstractiveSummarization with parameters query: \"data retention\" and sentenceCount: 4"
+      },
+      {
+        "id": "B",
+        "text": "kind: ExtractiveSummarization with parameters query: \"data retention\" and sentenceCount: 4"
+      },
+      {
+        "id": "C",
+        "text": "kind: ExtractiveSummarization with parameters sortby: Rank and sentenceCount: 4, with no query"
+      },
+      {
+        "id": "D",
+        "text": "kind: ConversationalSummarizationTask with the narrative aspect and sentenceCount: 4"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Query-based summarization adds a query field under tasks > parameters > query to focus the summary on a topic. Query-based extractive summarization supports length control through sentenceCount (1 to 20), but query-based abstractive summarization doesn't support length control, so option A can't guarantee the sentence count. Without a query (option C), the summary isn't focused on data retention. Conversation summarization is for conversations, not policy documents.",
+    "source": {
+      "path": "Azure Language documentation",
+      "module": "Summarization",
+      "unit": "Summarize text, documents, and conversations",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/summarization/how-to/summarize"
+    }
+  },
+  {
+    "id": 406,
+    "topic": "text-analysis",
+    "type": "hotspot",
+    "question": "You are building two Azure Language summarization tasks for a regulatory reporting app. Task 1 must generate new sentences that capture the main idea of each filing, in about two to three sentences (around 120 tokens). Task 2 must return five sentences taken word for word from the filing, in the same order in which they appear in the filing. Complete the task definitions in the analyze-text job request.",
+    "blanks": [
+      {
+        "id": "B1",
+        "prompt": "Task 1 \"kind\":",
+        "options": [
+          {
+            "id": "a",
+            "text": "ExtractiveSummarization"
+          },
+          {
+            "id": "b",
+            "text": "AbstractiveSummarization"
+          },
+          {
+            "id": "c",
+            "text": "KeyPhraseExtraction"
+          },
+          {
+            "id": "d",
+            "text": "ConversationalSummarizationTask"
+          }
+        ],
+        "correct": "b"
+      },
+      {
+        "id": "B2",
+        "prompt": "Task 1 length parameter:",
+        "options": [
+          {
+            "id": "a",
+            "text": "\"summaryLength\": \"short\""
+          },
+          {
+            "id": "b",
+            "text": "\"summaryLength\": \"medium\""
+          },
+          {
+            "id": "c",
+            "text": "\"sentenceCount\": 3"
+          },
+          {
+            "id": "d",
+            "text": "\"maxTokens\": 120"
+          }
+        ],
+        "correct": "a"
+      },
+      {
+        "id": "B3",
+        "prompt": "Task 2 parameters (kind ExtractiveSummarization):",
+        "options": [
+          {
+            "id": "a",
+            "text": "\"sentenceCount\": 5, \"sortby\": \"Rank\""
+          },
+          {
+            "id": "b",
+            "text": "\"summaryLength\": \"long\""
+          },
+          {
+            "id": "c",
+            "text": "\"sentenceCount\": 5, \"sortby\": \"Offset\""
+          },
+          {
+            "id": "d",
+            "text": "\"sentenceCount\": 5, \"query\": \"original order\""
+          }
+        ],
+        "correct": "c"
+      }
+    ],
+    "explanation": "Abstractive summarization generates summarized sentences that capture the main idea. Its summaryLength parameter accepts short (mostly two to three sentences, around 120 tokens), medium (four to six sentences, around 170 tokens) and long (over seven sentences, around 210 tokens). Extractive summarization returns sentences extracted from the source; sentenceCount sets how many (1 to 20, default 3), and sortby Offset keeps the original order, whereas Rank orders sentences by relevance. Offset is the default, but setting it explicitly is correct.",
+    "source": {
+      "path": "Azure Language documentation",
+      "module": "Summarization",
+      "unit": "Summarize text, documents, and conversations",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/summarization/how-to/summarize"
+    }
+  },
+  {
+    "id": 407,
+    "topic": "text-analysis",
+    "type": "mc_single",
+    "question": "An insurer uses a gpt-4.1-mini deployment in Microsoft Foundry to summarize claims files for compliance reviewers. It has two requirements. First, every summary must follow the same house tone and a fixed output schema, and the team has thousands of high-quality example summaries, which is more than fits in a prompt. Second, summaries must reflect regulatory guidance that changes every week. Which approach meets both requirements?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Fine-tune the model with supervised fine-tuning on the example summaries, and retrieve the current regulatory guidance into the prompt at request time"
+      },
+      {
+        "id": "B",
+        "text": "Fine-tune the model on the example summaries and the current guidance, because training keeps the model up to date with the latest regulations"
+      },
+      {
+        "id": "C",
+        "text": "Use retrieval only, because fine-tuning can't influence the tone or format of responses"
+      },
+      {
+        "id": "D",
+        "text": "Raise the temperature to 1.5 and add all the example summaries to the system message"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Training in Microsoft Foundry adjusts the model's weights. It helps when you have more task-specific examples than fit in a prompt and want responses to follow a consistent tone, format or schema. Supervised fine-tuning fits when you can demonstrate the desired output. However, the docs state that training doesn't replace retrieval for current information, so weekly-changing guidance must still be retrieved at request time. Option B wrongly assumes that training keeps the model current, and option C wrongly states that fine-tuning can't influence tone or format.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Fine-tuning",
+      "unit": "Training in Microsoft Foundry",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/overview"
+    }
+  },
+  {
+    "id": 408,
+    "topic": "text-analysis",
+    "type": "mc_single",
+    "question": "A customer service team wants to route incoming emails based on the writer's tone, using its own labels: frustrated, urgent, polite or sarcastic. A developer proposes using Azure Language sentiment analysis with opinion mining enabled. Why doesn't this proposal meet the requirement, and what should you use instead?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Opinion mining only works on conversation transcripts; use Azure Language conversation summarization with the issue aspect"
+      },
+      {
+        "id": "B",
+        "text": "Opinion mining returns sentiment only (positive, negative or neutral) linked to specific aspects and has no dedicated emotion detection; use a chat model in Azure OpenAI in Foundry Models with a system message that defines the tone labels and few-shot examples"
+      },
+      {
+        "id": "C",
+        "text": "Opinion mining requires a custom-trained model; use prebuilt named entity recognition to tag tone words"
+      },
+      {
+        "id": "D",
+        "text": "Opinion mining already returns joy, anger and sadness scores; only the label names need to be remapped in code"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Azure Language sentiment analysis classifies text as positive, negative or neutral, and opinion mining links those sentiments to specific aspects. Azure Language doesn't provide dedicated emotion detection such as joy, anger or sadness classification, so option D is wrong. Custom tone categories can be handled by prompting a chat model with a system message that defines the labels and few-shot examples, which show the model the desired classification behavior.",
+    "source": {
+      "path": "Azure Architecture Center",
+      "module": "Technology choices",
+      "unit": "Choose a Natural Language Processing Technology",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/natural-language-processing"
+    }
+  },
+  {
+    "id": 409,
+    "topic": "text-analysis",
+    "type": "mc_multi",
+    "question": "You are writing the prompt for a gpt-4.1 Chat Completions deployment in Azure OpenAI in Foundry Models. The deployment classifies the tone of support agents in call transcripts for a quality-assurance report. Reviewers need consistent, focused output and a stated reason for each label. Which three practices does the prompt engineering guidance recommend? (Choose three.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add few-shot examples to the messages array as example user and assistant interactions after the system message"
+      },
+      {
+        "id": "B",
+        "text": "Specify an output structure such as TONE(\"reason\") so that each label comes with the reason behind the classification"
+      },
+      {
+        "id": "C",
+        "text": "Use a low temperature, such as 0.2, for more focused and concrete output"
+      },
+      {
+        "id": "D",
+        "text": "Increase temperature and top_p together to make labels more consistent"
+      },
+      {
+        "id": "E",
+        "text": "Rely on the system message alone, because a system message guarantees the model follows every labeling rule"
+      }
+    ],
+    "correct": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "With the Chat Completion API, you typically add few-shot examples to the messages array as example user and assistant interactions after the system message. The guidance shows how to classify a support agent's behaviors and cite the reason by using a format such as BEHAVIOR(\"reason\"). Lower temperature values such as 0.2 make output more focused, but the guidance recommends changing temperature or top_p, not both. A system message influences the model but doesn't guarantee compliance, so you still need to test and iterate.",
+    "source": {
+      "path": "Azure OpenAI in Foundry Models documentation",
+      "module": "Concepts",
+      "unit": "Prompt engineering techniques",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+    }
+  }
+]

@@ -9,11 +9,11 @@ Source: https://learn.microsoft.com/en-gb/credentials/certifications/resources/s
 
 | Topic id | Skill area | Weight | Status |
 |---|---|---|---|
-| plan-and-manage | Plan and manage an Azure AI solution | 25–30% | 120 questions (ids 121–150, 186–195, 316–395) |
+| plan-and-manage | Plan and manage an Azure AI solution | 25–30% | 125 questions (ids 121–150, 186–195, 316–395, 416–420) |
 | genai-agentic | Implement generative AI and agentic solutions | 30–35% | 120 questions (ids 196–315) |
-| computer-vision | Implement computer vision solutions | 10–15% | 55 questions (ids 1–40, 151–165) |
-| text-analysis | Implement text analysis solutions | 10–15% | 60 questions (ids 41–80, 166–185) |
-| information-extraction | Implement information extraction solutions | 10–15% | 40 questions (ids 81–120) |
+| computer-vision | Implement computer vision solutions | 10–15% | 61 questions (ids 1–40, 151–165, 410–415) |
+| text-analysis | Implement text analysis solutions | 10–15% | 66 questions (ids 41–80, 166–185, 404–409) |
+| information-extraction | Implement information extraction solutions | 10–15% | 48 questions (ids 81–120, 396–403) |
 
 The first iteration covers the three areas the user asked to start with. The home screen lists all five in official
 order so the remaining two can be filled in later without touching the app code.
@@ -70,7 +70,7 @@ before its sources are merged into `url-list.json`.
 Questions that drill one of the three score-report skills carry an optional `skill` field
 (`responsible-ai-genai`, `responsible-ai-multimodal`, `speech`); `WEAK_SKILLS` in `build/template.html` holds the
 titles and `build/validate.js` rejects unknown values. The home screen shows a "Weak areas only" card with one button
-for all 98 tagged questions and one per skill. A weak-area session is shuffled and then ordered unanswered first,
+for all 101 tagged questions and one per skill. A weak-area session is shuffled and then ordered unanswered first,
 previously wrong second, previously correct last. Tagged questions show a "weak area" badge in every mode.
 
 ## Coverage gap fill (2026-12-04)
@@ -88,3 +88,18 @@ in Learn modules and Foundry / Agent Framework / Azure AI Search docs fetched on
 
 Foundry visual workflows retired on 1 December 2026, so agent-workflow questions target Microsoft Agent Framework
 workflows instead of the designer/Power Fx material still in the Learn module.
+
+## Study-guide recheck (2026-12-07)
+The live study guide still shows "Skills measured as of April 16, 2026" with an unchanged outline (page refreshed
+2026-11-30, no change log). A per-bullet sweep found six thinly covered bullets; four small top-up chunks fill them,
+grounded in Learn pages fetched on the day (added to the `docs` arrays of `url-list.json`).
+
+| Gap | Topic | Ids | Chunk |
+|---|---|---|---|
+| Ingest and index audio and video (Content Understanding audio/video analyzers, limits, RAG push to AI Search) | information-extraction | 396–403 | `chunk-information-extraction-av-ingest.json` |
+| Customize outputs for domain tasks; detect tone | text-analysis | 404–409 | `chunk-text-analysis-domain-tone.json` |
+| Captions for single/multiple images; locate regions and segments in video | computer-vision | 410–415 | `chunk-computer-vision-captions-regions.json` |
+| Explanation tooling (tagged `responsible-ai-genai`); monitor drift | plan-and-manage | 416–420 | `chunk-plan-and-manage-explain-drift.json` |
+
+The Azure AI Search Content Understanding skill does not accept audio or video, so audio/video grounding goes through
+application code that calls the analyzer and pushes results into the index (question 397).
