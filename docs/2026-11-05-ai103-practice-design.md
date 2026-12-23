@@ -10,7 +10,7 @@ Source: https://learn.microsoft.com/en-gb/credentials/certifications/resources/s
 | Topic id | Skill area | Weight | Status |
 |---|---|---|---|
 | plan-and-manage | Plan and manage an Azure AI solution | 25–30% | 125 questions (ids 121–150, 186–195, 316–395, 416–420) |
-| genai-agentic | Implement generative AI and agentic solutions | 30–35% | 120 questions (ids 196–315) |
+| genai-agentic | Implement generative AI and agentic solutions | 30–35% | 150 questions (ids 196–315, 421–450) |
 | computer-vision | Implement computer vision solutions | 10–15% | 61 questions (ids 1–40, 151–165, 410–415) |
 | text-analysis | Implement text analysis solutions | 10–15% | 66 questions (ids 41–80, 166–185, 404–409) |
 | information-extraction | Implement information extraction solutions | 10–15% | 48 questions (ids 81–120, 396–403) |
@@ -103,3 +103,13 @@ grounded in Learn pages fetched on the day (added to the `docs` arrays of `url-l
 
 The Azure AI Search Content Understanding skill does not accept audio or video, so audio/video grounding goes through
 application code that calls the analyzer and pushes results into the index (question 397).
+
+## Generative AI and agents, set 6 (2026-12-23)
+30 questions (ids 421–450, `chunk-genai-agentic-set6.json`: 19 mc_single, 4 mc_multi, 3 sequence, 4 hotspot) fill set 5
+up to 25 and add a full set 6. They use Learn pages that no earlier question in this topic cited: code models, prompt caching,
+predicted outputs, JSON mode, embeddings limits and DPO; hosted agents, browser automation, computer use, structured
+inputs, web and SharePoint grounding, agent-as-tools and compaction; tool, composite and custom evaluators, Prompt
+Optimizer, cluster analysis, external agents and Magentic plan review.
+
+In the earlier questions the correct mc_single option is the longest one about 60% of the time, which gives answers away.
+This chunk spreads the length of the correct option instead; keep doing so in new chunks.

@@ -17869,5 +17869,1279 @@
       "unit": "Set up continuous and scheduled evaluation for agents",
       "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/continuous-scheduled-evaluation"
     }
+  },
+  {
+    "id": 421,
+    "topic": "genai-agentic",
+    "type": "mc_single",
+    "question": "You deploy the code model gpt-5.1-codex in Microsoft Foundry for an internal code-review app. The app already works with a gpt-4.1 deployment by calling client.chat.completions.create(), but the same call fails for the new deployment. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Raise the tokens-per-minute quota on the deployment"
+      },
+      {
+        "id": "B",
+        "text": "Set reasoning_effort to none on the chat completions call"
+      },
+      {
+        "id": "C",
+        "text": "Change the app to call the Responses API, the only API this model supports"
+      },
+      {
+        "id": "D",
+        "text": "Redeploy the model with the Global Batch deployment type"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "The Foundry Models page lists gpt-5.1-codex as \"Responses API only\", so Chat Completions calls to it fail and the app must use client.responses.create(). gpt-4.1 supports Chat Completions, which is why the existing code worked. Quota, reasoning effort and deployment type don't change which API the model supports.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Foundry Models",
+      "unit": "Foundry Models sold by Azure",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure"
+    }
+  },
+  {
+    "id": 422,
+    "topic": "genai-agentic",
+    "type": "mc_single",
+    "question": "A support app sends a 6,000-token system message on every request to a supported Azure OpenAI model. To cut cost you rely on prompt caching, but cached_tokens is always 0. The system message starts with the current date and time, followed by static policy text. What should you change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Move the date and time to the end of the prompt, after the static text"
+      },
+      {
+        "id": "B",
+        "text": "Lower temperature to 0 so that identical prompts give identical responses"
+      },
+      {
+        "id": "C",
+        "text": "Shorten the static policy text so the whole prompt is below 1,024 tokens"
+      },
+      {
+        "id": "D",
+        "text": "Add an instruction that tells the model to reuse its previous answer when possible"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A cache hit needs a prompt of at least 1,024 tokens whose first 1,024 tokens are identical; a single character difference there gives cached_tokens = 0. The changing timestamp at the start breaks the match, so put static content first and dynamic content last. Shortening the prompt below 1,024 tokens makes it ineligible, and temperature has no effect on caching of input tokens.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Azure OpenAI in Foundry Models",
+      "unit": "Prompt caching",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching"
+    }
+  },
+  {
+    "id": 423,
+    "topic": "genai-agentic",
+    "type": "hotspot",
+    "question": "You use prompt caching with a gpt-4.1 deployment, where many requests share the same long prompt prefix. Complete the statements.",
+    "blanks": [
+      {
+        "id": "B1",
+        "prompt": "B1: minimum prompt length for caching",
+        "options": [
+          {
+            "id": "a",
+            "text": "8,192 tokens"
+          },
+          {
+            "id": "b",
+            "text": "1,024 tokens"
+          },
+          {
+            "id": "c",
+            "text": "128 tokens"
+          },
+          {
+            "id": "d",
+            "text": "4,096 tokens"
+          }
+        ],
+        "correct": "b"
+      },
+      {
+        "id": "B2",
+        "prompt": "B2: request parameter that helps route requests with a shared prefix to improve cache hits",
+        "options": [
+          {
+            "id": "a",
+            "text": "safety_identifier"
+          },
+          {
+            "id": "b",
+            "text": "previous_response_id"
+          },
+          {
+            "id": "c",
+            "text": "prompt_cache_key"
+          },
+          {
+            "id": "d",
+            "text": "seed"
+          }
+        ],
+        "correct": "c"
+      },
+      {
+        "id": "B3",
+        "prompt": "B3: usage field that shows how many input tokens were read from the cache",
+        "options": [
+          {
+            "id": "a",
+            "text": "accepted_prediction_tokens"
+          },
+          {
+            "id": "b",
+            "text": "reasoning_tokens"
+          },
+          {
+            "id": "c",
+            "text": "completion_tokens"
+          },
+          {
+            "id": "d",
+            "text": "cached_tokens"
+          }
+        ],
+        "correct": "d"
+      }
+    ],
+    "explanation": "Prompts must be at least 1,024 tokens long, with identical first 1,024 tokens. For models before GPT-5.6, reusing the same prompt_cache_key for requests that share a prefix improves the likelihood of a hit. Hits are reported in cached_tokens under prompt_tokens_details. accepted_prediction_tokens belongs to predicted outputs, a different latency feature.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Azure OpenAI in Foundry Models",
+      "unit": "Prompt caching",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching"
+    }
+  },
+  {
+    "id": 424,
+    "topic": "genai-agentic",
+    "type": "mc_single",
+    "question": "A code editor sends a 400-line file to a gpt-4.1 deployment through the Chat Completions API and asks it to rename one class. Nearly all of the returned file is identical to the input, but users find the response slow. Which feature is designed to reduce latency in this case?",
+    "options": [
+      {
+        "id": "A",
+        "text": "JSON mode, with response_format set to json_object"
+      },
+      {
+        "id": "B",
+        "text": "Prompt caching, with the file at the start of the prompt"
+      },
+      {
+        "id": "C",
+        "text": "Structured outputs, with a JSON schema for the file"
+      },
+      {
+        "id": "D",
+        "text": "Predicted outputs, passing the existing file in the prediction parameter"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Predicted outputs reduce latency when a large part of the response is already known: you pass the known text in the prediction parameter. Prompt caching reuses processed input tokens at the start of the prompt and doesn't shorten generation of the output. JSON mode and structured outputs control the format of the response, not its speed.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Azure OpenAI in Foundry Models",
+      "unit": "How to use predicted outputs",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/predicted-outputs"
+    }
+  },
+  {
+    "id": 425,
+    "topic": "genai-agentic",
+    "type": "mc_multi",
+    "question": "You plan to use predicted outputs with a gpt-4o-mini deployment. Which TWO statements are correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Rejected prediction tokens cost the same as additional output tokens"
+      },
+      {
+        "id": "B",
+        "text": "The prediction parameter can't be combined with function calling"
+      },
+      {
+        "id": "C",
+        "text": "The prediction must match the first 1,024 tokens of the response"
+      },
+      {
+        "id": "D",
+        "text": "Using a prediction always lowers latency, even if most of it is rejected"
+      }
+    ],
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation": "rejected_prediction_tokens have the same cost implication as extra generated output tokens, so a poor prediction can raise cost. Tools/function calling is on the list of features that can't be used with the prediction parameter. Lower latency isn't guaranteed: many rejected tokens can increase it. Unlike prompt caching, predicted outputs aren't constrained by token location.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Azure OpenAI in Foundry Models",
+      "unit": "How to use predicted outputs",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/predicted-outputs"
+    }
+  },
+  {
+    "id": 426,
+    "topic": "genai-agentic",
+    "type": "mc_single",
+    "question": "Your app calls a chat completions deployment with response_format={\"type\": \"json_object\"}. The request fails with HTTP 400 before any output is generated. The messages contain only the user text \"List the three largest cities in Norway with population.\" What is the cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The user message must itself be written as a valid JSON object"
+      },
+      {
+        "id": "B",
+        "text": "The word \"JSON\" doesn't appear anywhere in the messages"
+      },
+      {
+        "id": "C",
+        "text": "JSON mode is available only when streaming is turned on for the request"
+      },
+      {
+        "id": "D",
+        "text": "JSON mode requires a JSON schema in the response_format object"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "JSON mode has two requirements: set response_format to json_object, and include the word \"JSON\" somewhere in the messages, typically in the system message. Without it the service returns a 400 error saying that messages must contain the word json. A schema belongs to structured outputs (json_schema), not to JSON mode.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Azure OpenAI in Foundry Models",
+      "unit": "How to use JSON mode",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/json-mode"
+    }
+  },
+  {
+    "id": 427,
+    "topic": "genai-agentic",
+    "type": "mc_single",
+    "question": "An order-processing app uses JSON mode. Every response parses as JSON, but some omit the orderId property or use another name for it, although the prompt describes the expected format. The app must always receive the same properties. What should you use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A stop sequence that ends output at the closing brace"
+      },
+      {
+        "id": "B",
+        "text": "Structured outputs with a JSON schema that marks orderId as required"
+      },
+      {
+        "id": "C",
+        "text": "JSON mode with a larger max_tokens value"
+      },
+      {
+        "id": "D",
+        "text": "JSON mode with a lower temperature and a longer prompt"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "JSON mode guarantees valid JSON but not that the output matches a specific schema, even if you ask for one in the prompt. Structured outputs constrain the model to the JSON schema that you supply. A larger max_tokens helps only when JSON is cut off (finish_reason is length), and temperature gives no schema guarantee.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Azure OpenAI in Foundry Models",
+      "unit": "How to use JSON mode",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/json-mode"
+    }
+  },
+  {
+    "id": 428,
+    "topic": "genai-agentic",
+    "type": "mc_single",
+    "question": "An ingestion job sends 1,500 text chunks of about 400 tokens each in a single request to a text-embedding-3-small deployment. The request returns HTTP 400. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Split the chunks over several requests, because the total exceeds 300,000 tokens"
+      },
+      {
+        "id": "B",
+        "text": "Change to text-embedding-3-large, which has no request limit"
+      },
+      {
+        "id": "C",
+        "text": "Shorten every chunk to the 256-token input limit"
+      },
+      {
+        "id": "D",
+        "text": "Send chunks one at a time, as arrays aren't supported"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Each embeddings request has an aggregate limit of 300,000 input tokens. Here 1,500 x 400 = 600,000 tokens, so the request fails with HTTP 400 although each chunk is far below the 8,192-token input limit and the array is below the maximum of 2,048 inputs. Splitting the batch fixes it.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Azure OpenAI in Foundry Models",
+      "unit": "Generate embeddings with Azure OpenAI",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/embeddings"
+    }
+  },
+  {
+    "id": 429,
+    "topic": "genai-agentic",
+    "type": "mc_single",
+    "question": "Support managers want a deployed model to answer in the style they like best. For 2,000 customer questions they have two answers each: the one they preferred and the one they rejected. Which fine-tuning method is built for this data?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Reinforcement fine-tuning (RFT) with a string-check grader"
+      },
+      {
+        "id": "B",
+        "text": "Supervised fine-tuning (SFT) on both answers"
+      },
+      {
+        "id": "C",
+        "text": "Direct preference optimization (DPO)"
+      },
+      {
+        "id": "D",
+        "text": "Continued pretraining on the questions"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "DPO learns from preference pairs: each training example has an input, a preferred_output and a non_preferred_output for the same prompt. Supervised fine-tuning would treat both answers as good examples, including the rejected ones. RFT relies on graders that score outputs rather than on pairs of preferred and rejected answers.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Fine-tuning",
+      "unit": "Fine-tune a model with direct preference optimization",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/fine-tuning-direct-preference-optimization"
+    }
+  },
+  {
+    "id": 430,
+    "topic": "genai-agentic",
+    "type": "sequence",
+    "question": "You fine-tune a model with direct preference optimization (DPO) in the Microsoft Foundry portal. Arrange the steps in the correct order.",
+    "items": [
+      {
+        "id": "S1",
+        "text": "Upload the datasets and resolve any validation errors"
+      },
+      {
+        "id": "S2",
+        "text": "Select a training type and keep the default hyperparameters for the first job"
+      },
+      {
+        "id": "S3",
+        "text": "Open Build > Fine-tune and select Fine-tune"
+      },
+      {
+        "id": "S4",
+        "text": "Prepare JSONL training and validation files with an input, a preferred output and a non-preferred output per line"
+      },
+      {
+        "id": "S5",
+        "text": "Select a supported model and Direct Preference Optimization"
+      },
+      {
+        "id": "S6",
+        "text": "Review the configuration and create the job"
+      }
+    ],
+    "correct_order": [
+      "S4",
+      "S3",
+      "S5",
+      "S1",
+      "S2",
+      "S6"
+    ],
+    "explanation": "The how-to starts with preparing separate training.jsonl and validation.jsonl files. In the portal you then open Build > Fine-tune, choose the model and the DPO method, upload the datasets, choose the training type with default hyperparameters, and finally review and create the job. The method is chosen before upload so that the data can be validated against it.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Fine-tuning",
+      "unit": "Fine-tune a model with direct preference optimization",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/fine-tuning-direct-preference-optimization"
+    }
+  },
+  {
+    "id": 431,
+    "topic": "genai-agentic",
+    "type": "mc_single",
+    "question": "You build a hosted agent in Foundry Agent Service that is triggered by Jira webhooks. Jira defines the JSON payload, and you can't change it. Which protocol should the agent container expose?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Invocations"
+      },
+      {
+        "id": "B",
+        "text": "A2A passthrough"
+      },
+      {
+        "id": "C",
+        "text": "Responses"
+      },
+      {
+        "id": "D",
+        "text": "Activity"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The Invocations protocol accepts arbitrary JSON that you define, so it suits webhook receivers whose sender dictates the payload. Responses expects the OpenAI-compatible /responses contract. Activity is for channel messages and events from Microsoft 365 channels, and A2A passthrough is for native agent-to-agent JSON-RPC requests.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Foundry Agent Service",
+      "unit": "Hosted agents in Foundry Agent Service",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents"
+    }
+  },
+  {
+    "id": 432,
+    "topic": "genai-agentic",
+    "type": "hotspot",
+    "question": "You choose the protocol for three hosted agents in Foundry Agent Service. Select the best fit for each one.",
+    "blanks": [
+      {
+        "id": "B1",
+        "prompt": "B1: a chat assistant where the platform should manage conversation history and any OpenAI-compatible SDK can be the client",
+        "options": [
+          {
+            "id": "a",
+            "text": "Invocations (WebSocket)"
+          },
+          {
+            "id": "b",
+            "text": "Responses"
+          },
+          {
+            "id": "c",
+            "text": "Invocations"
+          },
+          {
+            "id": "d",
+            "text": "Activity"
+          }
+        ],
+        "correct": "b"
+      },
+      {
+        "id": "B2",
+        "prompt": "B2: a real-time voice agent with microphone audio in and speech out over one persistent connection",
+        "options": [
+          {
+            "id": "a",
+            "text": "Activity"
+          },
+          {
+            "id": "b",
+            "text": "Invocations (WebSocket)"
+          },
+          {
+            "id": "c",
+            "text": "Responses"
+          },
+          {
+            "id": "d",
+            "text": "Invocations"
+          }
+        ],
+        "correct": "b"
+      },
+      {
+        "id": "B3",
+        "prompt": "B3: an agent whose container handles Teams card actions directly with Microsoft 365 Agents SDK handlers",
+        "options": [
+          {
+            "id": "a",
+            "text": "Responses"
+          },
+          {
+            "id": "b",
+            "text": "Invocations (WebSocket)"
+          },
+          {
+            "id": "c",
+            "text": "Activity"
+          },
+          {
+            "id": "d",
+            "text": "Invocations"
+          }
+        ],
+        "correct": "c"
+      }
+    ],
+    "explanation": "With Responses, the platform manages conversation history, streaming and session lifecycle, and OpenAI-compatible SDKs work as clients. Invocations (WebSocket) gives bidirectional streaming over a single connection for real-time voice. Activity is for containers that host native channel message, event or card-action handlers. When you aren't sure, the guidance is to start with Responses.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Foundry Agent Service",
+      "unit": "Hosted agents in Foundry Agent Service",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents"
+    }
+  },
+  {
+    "id": 433,
+    "topic": "genai-agentic",
+    "type": "mc_single",
+    "question": "A hosted agent in Foundry Agent Service calls Foundry models without problems, but gets an authorization error when its code reads blobs from your own Azure Storage account. Which identity needs the Storage Blob Data Reader role?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The Foundry project's system-assigned managed identity"
+      },
+      {
+        "id": "B",
+        "text": "The agent's own Microsoft Entra agent identity, created at deployment"
+      },
+      {
+        "id": "C",
+        "text": "The managed identity of the Azure Container Registry instance"
+      },
+      {
+        "id": "D",
+        "text": "The identity of the developer who deployed the agent version"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Each hosted agent gets a dedicated Microsoft Entra agent identity at deployment, and the container authenticates with it at runtime. It can call models by default, but external resources such as your own storage account need explicit RBAC role assignments. The project managed identity is used by the platform for infrastructure tasks such as pulling the image; it isn't the agent's runtime identity.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Foundry Agent Service",
+      "unit": "Hosted agents in Foundry Agent Service",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents"
+    }
+  },
+  {
+    "id": 434,
+    "topic": "genai-agentic",
+    "type": "mc_multi",
+    "question": "You plan sessions and scaling for a hosted agent in Foundry Agent Service that uses ordinary volume-backed sessions. Which TWO statements are correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An endpoint can split its traffic between two agent versions"
+      },
+      {
+        "id": "B",
+        "text": "You set a minimum and maximum replica count to handle load"
+      },
+      {
+        "id": "C",
+        "text": "Files in $HOME are restored when an idle session is resumed"
+      },
+      {
+        "id": "D",
+        "text": "CPU and memory settings on the agent version apply to each session"
+      }
+    ],
+    "correct": [
+      "C",
+      "D"
+    ],
+    "explanation": "Hosted agents scale per session: every session runs in its own VM-isolated sandbox, so the CPU and memory values describe a single session. When a session goes idle the compute is released, and $HOME and /files are restored when the session resumes. There is no replica count to configure, and an endpoint routes 100% of its traffic to one version.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Foundry Agent Service",
+      "unit": "Hosted agents in Foundry Agent Service",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents"
+    }
+  },
+  {
+    "id": 435,
+    "topic": "genai-agentic",
+    "type": "mc_single",
+    "question": "A Foundry agent must submit forms in a supplier's web portal that has no API or connector. You want Microsoft to provide the isolated browser sessions, so that you don't host a browser or execute the UI actions in your own code. Which tool should you add?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The Browser automation tool"
+      },
+      {
+        "id": "B",
+        "text": "An OpenAPI tool that targets the portal's URL"
+      },
+      {
+        "id": "C",
+        "text": "Web search with a custom domain list"
+      },
+      {
+        "id": "D",
+        "text": "The computer use tool"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The Browser automation tool lets agents work with websites in a managed remote browser that runs on Playwright Workspaces, so no local browser is needed. With computer use, your application must supply the environment, execute the actions and return the screenshots. Web search only retrieves public information, and an OpenAPI tool needs an API to call.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Foundry Agent Service tools",
+      "unit": "Automate browser tasks with Foundry agents",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/browser-automation"
+    }
+  },
+  {
+    "id": 436,
+    "topic": "genai-agentic",
+    "type": "sequence",
+    "question": "An agent uses the computer use tool, and your application manages the interaction loop. Arrange the steps of one cycle in the correct order.",
+    "items": [
+      {
+        "id": "S1",
+        "text": "Your application captures a screenshot of the resulting state"
+      },
+      {
+        "id": "S2",
+        "text": "Your application validates the call and checks whether user approval is required"
+      },
+      {
+        "id": "S3",
+        "text": "Your application sends a computer_call_output item with the matching call_id and the screenshot"
+      },
+      {
+        "id": "S4",
+        "text": "Your application executes the approved actions in order"
+      },
+      {
+        "id": "S5",
+        "text": "Your application sends the task to the model"
+      },
+      {
+        "id": "S6",
+        "text": "The model returns a computer_call item"
+      }
+    ],
+    "correct_order": [
+      "S5",
+      "S6",
+      "S2",
+      "S4",
+      "S1",
+      "S3"
+    ],
+    "explanation": "The model only proposes actions in a computer_call; it never controls the device itself. Your application validates and approves the actions, executes them in order, captures the new UI state and returns it in a computer_call_output with the same call_id. The cycle repeats until the task finishes, the user stops it or a limit is reached.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Foundry Agent Service tools",
+      "unit": "Use the computer use tool for agents",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/computer-use"
+    }
+  },
+  {
+    "id": 437,
+    "topic": "genai-agentic",
+    "type": "mc_single",
+    "question": "You serve 40 customers with the same Foundry prompt agent. The company name in the instructions and the vector store used by file search differ per customer. You want to supply these values with each request and avoid maintaining 40 agent versions. What should you use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Structured inputs with {{placeholder}} templates in the agent definition"
+      },
+      {
+        "id": "B",
+        "text": "A separate Foundry project for each customer"
+      },
+      {
+        "id": "C",
+        "text": "A memory store that is scoped to each customer"
+      },
+      {
+        "id": "D",
+        "text": "Conversation metadata that names the customer"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Structured inputs are handlebar placeholders in the agent definition that get their values at runtime through the Responses API. They work in instructions and in tool resources such as vector_store_ids for file search. Memory stores what the agent learns about users; it doesn't configure tools. Don't pass secrets as structured inputs, because logs or traces might capture them.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Foundry Agent Service",
+      "unit": "Customize agent behavior at runtime with structured inputs",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/structured-inputs"
+    }
+  },
+  {
+    "id": 438,
+    "topic": "genai-agentic",
+    "type": "mc_multi",
+    "question": "You add public web grounding to a prompt agent in a Foundry project that is secured with private endpoints. Which TWO statements about the web grounding tools are correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "They act as public endpoints and don't respect private endpoints"
+      },
+      {
+        "id": "B",
+        "text": "Web Search needs a Grounding with Bing Search resource for general search"
+      },
+      {
+        "id": "C",
+        "text": "Queries stay inside the Azure compliance boundary when private endpoints are used"
+      },
+      {
+        "id": "D",
+        "text": "Web Search needs a Bing Custom Search instance to limit results to chosen domains"
+      }
+    ],
+    "correct": [
+      "A",
+      "D"
+    ],
+    "explanation": "Web grounding tools don't respect VPN or private endpoints and act as public endpoints, and data might be sent outside the Azure compliance boundary. General Web Search needs no extra Azure resource. To restrict it to specific domains you configure custom_search_configuration, which requires a Bing Custom Search resource and instance.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Foundry Agent Service tools",
+      "unit": "Overview of web grounding capabilities in Foundry",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/web-overview"
+    }
+  },
+  {
+    "id": 439,
+    "topic": "genai-agentic",
+    "type": "mc_single",
+    "question": "A web app calls a Foundry agent that has the SharePoint tool attached. The app authenticates with its managed identity, and the SharePoint tool calls fail. Users must see only documents they're allowed to read. What should you change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Store a SharePoint API key in the Foundry project connection"
+      },
+      {
+        "id": "B",
+        "text": "Grant the managed identity read access to the SharePoint site"
+      },
+      {
+        "id": "C",
+        "text": "Call the agent with the delegated identity of the signed-in user"
+      },
+      {
+        "id": "D",
+        "text": "Register a service principal and give it access to every document"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "The SharePoint tool uses identity passthrough (On-Behalf-Of) and requires user identity authentication; app-only, managed identity and service principal authentication aren't supported. With the user's delegated identity, SharePoint applies that user's own permissions to every request. Giving an application identity access wouldn't work and would bypass per-user permission trimming.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Foundry Agent Service tools",
+      "unit": "Use SharePoint with the Foundry Agent Service API",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/sharepoint"
+    }
+  },
+  {
+    "id": 440,
+    "topic": "genai-agentic",
+    "type": "mc_single",
+    "question": "You design a multi-agent travel solution. A main agent must stay responsible for the whole task, call a flight agent and a hotel agent for subtasks, and pass each one only the information it needs. Control must return to the main agent after each subtask. Which pattern fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Sequential orchestration"
+      },
+      {
+        "id": "B",
+        "text": "Concurrent orchestration"
+      },
+      {
+        "id": "C",
+        "text": "Agent-as-tools"
+      },
+      {
+        "id": "D",
+        "text": "Handoff orchestration"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "With agent-as-tools, a primary agent delegates subtasks, keeps overall responsibility and context, and gets control back after each subtask. In handoff orchestration the receiving agent takes full ownership of the task with the full context, and there is no central authority. Concurrent and sequential orchestration follow a fixed parallel or ordered structure instead of delegation by a main agent.",
+    "source": {
+      "path": "Microsoft Agent Framework documentation",
+      "module": "Workflow orchestrations",
+      "unit": "Handoff",
+      "url": "https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/handoff"
+    }
+  },
+  {
+    "id": 441,
+    "topic": "genai-agentic",
+    "type": "mc_single",
+    "question": "A Microsoft Agent Framework agent runs on the Foundry Agent Service, which stores its conversation context. You configure a compaction strategy to reduce token use in long conversations, but nothing changes. Why?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Compaction works only for agents that have no tools attached to them"
+      },
+      {
+        "id": "B",
+        "text": "Compaction requires a separate model deployment for summarizing the history"
+      },
+      {
+        "id": "C",
+        "text": "Compaction starts only when a conversation has more than 128 messages"
+      },
+      {
+        "id": "D",
+        "text": "Compaction affects only agents that keep their own history in memory, not service-managed ones"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Compaction applies only to agents that manage their own conversation history in memory and send the full history on each call. For service-managed agents, such as Foundry agents or the Responses API with store enabled, the service already handles context and a compaction strategy has no effect. Strategies such as truncation need no model at all.",
+    "source": {
+      "path": "Microsoft Agent Framework documentation",
+      "module": "Agents",
+      "unit": "Compaction",
+      "url": "https://learn.microsoft.com/en-us/agent-framework/agents/conversations/compaction"
+    }
+  },
+  {
+    "id": 442,
+    "topic": "genai-agentic",
+    "type": "hotspot",
+    "question": "You evaluate how an agent uses its tools in Microsoft Foundry. Select the evaluator that answers each question.",
+    "blanks": [
+      {
+        "id": "B1",
+        "prompt": "B1: Did the agent choose the necessary tools and no unnecessary ones?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tool Input Accuracy"
+          },
+          {
+            "id": "b",
+            "text": "Tool Selection"
+          },
+          {
+            "id": "c",
+            "text": "Tool Call Success"
+          },
+          {
+            "id": "d",
+            "text": "Tool Output Utilization"
+          }
+        ],
+        "correct": "b"
+      },
+      {
+        "id": "B2",
+        "prompt": "B2: Did any tool call end in a timeout, exception or other technical error?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tool Input Accuracy"
+          },
+          {
+            "id": "b",
+            "text": "Tool Call Success"
+          },
+          {
+            "id": "c",
+            "text": "Tool Output Utilization"
+          },
+          {
+            "id": "d",
+            "text": "Tool Selection"
+          }
+        ],
+        "correct": "b"
+      },
+      {
+        "id": "B3",
+        "prompt": "B3: Were all parameters grounded, correctly typed and correctly formatted?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tool Output Utilization"
+          },
+          {
+            "id": "b",
+            "text": "Tool Input Accuracy"
+          },
+          {
+            "id": "c",
+            "text": "Tool Call Success"
+          },
+          {
+            "id": "d",
+            "text": "Tool Selection"
+          }
+        ],
+        "correct": "b"
+      },
+      {
+        "id": "B4",
+        "prompt": "B4: Did the agent interpret the returned results correctly in its final answer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tool Call Success"
+          },
+          {
+            "id": "b",
+            "text": "Tool Selection"
+          },
+          {
+            "id": "c",
+            "text": "Tool Output Utilization"
+          },
+          {
+            "id": "d",
+            "text": "Tool Input Accuracy"
+          }
+        ],
+        "correct": "c"
+      }
+    ],
+    "explanation": "These are process evaluators that each look at one part of tool use. Tool Selection judges the choice of tools, Tool Input Accuracy strictly checks the parameters, Tool Call Success detects technical failures, and Tool Output Utilization checks how the results are used in the reasoning and response. Tool Call Accuracy gives an overall 1-5 assessment of tool call quality.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Evaluation",
+      "unit": "Agent evaluators",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators"
+    }
+  },
+  {
+    "id": 443,
+    "topic": "genai-agentic",
+    "type": "mc_single",
+    "question": "An agent books meeting rooms. You must measure whether it delivers a finished, usable booking that meets everything the user asked for. How well it follows its system message is measured separately. Which built-in evaluator should you add?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Intent Resolution"
+      },
+      {
+        "id": "B",
+        "text": "Task Adherence"
+      },
+      {
+        "id": "C",
+        "text": "Task Completion"
+      },
+      {
+        "id": "D",
+        "text": "Task Navigation Efficiency"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Task Completion measures whether the agent completed the requested task with a usable deliverable that meets all user requirements. Task Adherence checks compliance with rules and constraints in the system message. Intent Resolution checks only whether the intent was identified correctly, and Task Navigation Efficiency compares the tool sequence with an expected one.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Evaluation",
+      "unit": "Agent evaluators",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators"
+    }
+  },
+  {
+    "id": 444,
+    "topic": "genai-agentic",
+    "type": "mc_single",
+    "question": "You run Fluency, Coherence, Intent Resolution, Task Adherence, Groundedness and Task Completion as separate evaluators on each agent response. You want to lower judge cost and latency but keep a score and reason for each dimension. What should you use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A continuous evaluation rule that samples a smaller share of the responses"
+      },
+      {
+        "id": "B",
+        "text": "The Tool Use Quality composite evaluator (preview), with tool definitions"
+      },
+      {
+        "id": "C",
+        "text": "The Quality Grader evaluator, configured with the same six dimensions"
+      },
+      {
+        "id": "D",
+        "text": "The Output Quality composite evaluator (preview)"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Output Quality (builtin.output_quality) batches exactly these six evaluators into one LLM judge call and still returns a score, result and reason per component. Tool Use Quality batches the tool evaluators instead. Quality Grader is deprecated and can no longer be run. Sampling fewer responses cuts cost by evaluating less, not by making each evaluation cheaper.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Evaluation",
+      "unit": "Agent evaluators",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators"
+    }
+  },
+  {
+    "id": 445,
+    "topic": "genai-agentic",
+    "type": "hotspot",
+    "question": "You extend the built-in evaluators in Microsoft Foundry with custom ones. Select the recommended type of custom evaluator for each need.",
+    "blanks": [
+      {
+        "id": "B1",
+        "prompt": "B1: an LLM judge scores answers against several weighted, organization-specific criteria, and you want to generate the criteria from the agent's context",
+        "options": [
+          {
+            "id": "a",
+            "text": "Prompt-based evaluator"
+          },
+          {
+            "id": "b",
+            "text": "Endpoint-based evaluator"
+          },
+          {
+            "id": "c",
+            "text": "Rubric evaluator"
+          }
+        ],
+        "correct": "c"
+      },
+      {
+        "id": "B2",
+        "prompt": "B2: one focused criterion, such as \"the tutor doesn't reveal the answer too early\", written directly as a judge prompt",
+        "options": [
+          {
+            "id": "a",
+            "text": "Prompt-based evaluator"
+          },
+          {
+            "id": "b",
+            "text": "Endpoint-based evaluator"
+          },
+          {
+            "id": "c",
+            "text": "Rubric evaluator"
+          }
+        ],
+        "correct": "a"
+      },
+      {
+        "id": "B3",
+        "prompt": "B3: scoring calls your organization's existing scoring API and external data",
+        "options": [
+          {
+            "id": "a",
+            "text": "Prompt-based evaluator"
+          },
+          {
+            "id": "b",
+            "text": "Endpoint-based evaluator"
+          },
+          {
+            "id": "c",
+            "text": "Rubric evaluator"
+          }
+        ],
+        "correct": "b"
+      }
+    ],
+    "explanation": "Rubric evaluators are the recommended starting point for LLM-as-judge scoring with several domain-specific criteria, and a rubric can be auto-generated from the agent's context. Prompt-based evaluators give direct control over a single criterion. Endpoint-based evaluators run on infrastructure you control, so they can use custom code, external data and existing scoring services. All of them can run together with built-in evaluators.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Evaluation",
+      "unit": "Custom evaluators",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/custom-evaluators"
+    }
+  },
+  {
+    "id": 446,
+    "topic": "genai-agentic",
+    "type": "mc_multi",
+    "question": "You use Prompt Optimizer in the Microsoft Foundry portal to improve an agent. Which TWO statements are correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It also rewrites tool definitions and knowledge source settings"
+      },
+      {
+        "id": "B",
+        "text": "It saves each earlier version of the instructions automatically"
+      },
+      {
+        "id": "C",
+        "text": "It explains the reason for each paragraph that it changes"
+      },
+      {
+        "id": "D",
+        "text": "Its result is lost if you close the dialog without selecting Use prompt"
+      }
+    ],
+    "correct": [
+      "C",
+      "D"
+    ],
+    "explanation": "Prompt Optimizer gives paragraph-level reasoning for every change. Results are ephemeral, so you must select Use prompt before closing the dialog. It works only on text-based instructions, not on tool definitions or knowledge sources, and it keeps no version history, so copy the original instructions first if you might want them back.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Observability",
+      "unit": "Optimize agent prompts with Prompt Optimizer",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/prompt-optimizer"
+    }
+  },
+  {
+    "id": 447,
+    "topic": "genai-agentic",
+    "type": "sequence",
+    "question": "You improve an existing agent's instructions with Prompt Optimizer and want to follow the best practices. Arrange the steps in the correct order.",
+    "items": [
+      {
+        "id": "S1",
+        "text": "Copy the current instructions so that you can go back to them"
+      },
+      {
+        "id": "S2",
+        "text": "Run an evaluation with your own dataset to check whether the agent improved"
+      },
+      {
+        "id": "S3",
+        "text": "Review the reasoning for the changed paragraphs"
+      },
+      {
+        "id": "S4",
+        "text": "Select Use prompt to apply the new instructions"
+      },
+      {
+        "id": "S5",
+        "text": "Select Optimize"
+      },
+      {
+        "id": "S6",
+        "text": "Open Prompt Optimizer from the Instructions section and enter a specific suggestion"
+      }
+    ],
+    "correct_order": [
+      "S1",
+      "S6",
+      "S5",
+      "S3",
+      "S4",
+      "S2"
+    ],
+    "explanation": "The optimizer keeps no version history, so you save the original first. You then give a specific suggestion, optimize, review the reasoning and apply the result with Use prompt. The optimizer applies general best practices, so a full evaluation on your own data is what shows whether the change helps in your scenario.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Observability",
+      "unit": "Optimize agent prompts with Prompt Optimizer",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/prompt-optimizer"
+    }
+  },
+  {
+    "id": 448,
+    "topic": "genai-agentic",
+    "type": "mc_single",
+    "question": "An evaluation run in Microsoft Foundry has 400 samples and many failures. Before you change the agent, you want to group failures with similar causes and get suggested next steps, without reading every row. Which feature should you use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The run comparison view"
+      },
+      {
+        "id": "B",
+        "text": "Cluster analysis"
+      },
+      {
+        "id": "C",
+        "text": "Prompt Optimizer"
+      },
+      {
+        "id": "D",
+        "text": "Scheduled red teaming runs"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Evaluation cluster analysis groups samples with similar problems by semantic similarity, and describes the likely cause and recommendations for each cluster. The comparison view shows score differences between runs, Prompt Optimizer rewrites instructions without analyzing evaluation failures, and red teaming runs adversarial tests. The analysis isn't stored, so download it before leaving the page.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Observability",
+      "unit": "Evaluation cluster analysis",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/cluster-analysis"
+    }
+  },
+  {
+    "id": 449,
+    "topic": "genai-agentic",
+    "type": "mc_single",
+    "question": "An agent runs in your own Kubernetes cluster, outside Microsoft Foundry. You want to see its traces in Foundry and run trace-based evaluations on them, without moving the agent. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Recreate it as a prompt agent and turn on continuous evaluation"
+      },
+      {
+        "id": "B",
+        "text": "Register it as an external agent and send its OpenTelemetry traces to the project's Application Insights resource"
+      },
+      {
+        "id": "C",
+        "text": "Export its log files to Blob Storage and connect the account to the project"
+      },
+      {
+        "id": "D",
+        "text": "Package it as a container image and deploy it as a hosted agent in the project"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Foundry can monitor agents that run elsewhere: register the agent as an external agent and send its OpenTelemetry traces to the Application Insights resource connected to the project. Its traces then appear in Foundry, and trace-based evaluations can use them. Deploying it as a hosted agent or rebuilding it as a prompt agent would move the agent, which the scenario rules out.",
+    "source": {
+      "path": "Microsoft Foundry documentation",
+      "module": "Observability",
+      "unit": "Monitor agents with the Agent Monitoring Dashboard",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/how-to-monitor-agents-dashboard"
+    }
+  },
+  {
+    "id": 450,
+    "topic": "genai-agentic",
+    "type": "mc_single",
+    "question": "You build a Magentic orchestration in Python with Microsoft Agent Framework. A person must be able to approve the manager's plan, or send feedback that makes the manager replan, before any agent starts to work. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Handle only the PLAN_CREATED event, because the workflow then waits for a reply"
+      },
+      {
+        "id": "B",
+        "text": "Do nothing, because Magentic workflows in Python always pause for approval of the plan"
+      },
+      {
+        "id": "C",
+        "text": "Add a reviewer agent as the first participant, because participants always run in order"
+      },
+      {
+        "id": "D",
+        "text": "Enable plan review when you build the workflow, because it's off by default in Python"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "In Python, plan review is off by default (enable_plan_review=False), so you opt in when building the workflow. The workflow then pauses with a MagenticPlanReviewRequest, and you answer with approve() or revise(...) with feedback. The PLAN_CREATED event only reports that a plan exists. The manager selects participants dynamically, so their listed order isn't an approval step.",
+    "source": {
+      "path": "Microsoft Agent Framework documentation",
+      "module": "Workflow orchestrations",
+      "unit": "Magentic",
+      "url": "https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/magentic"
+    }
   }
 ]

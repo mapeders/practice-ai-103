@@ -200,7 +200,27 @@
       "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/latency",
       "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning",
       "https://learn.microsoft.com/en-us/azure/foundry/openai/monitor-openai-reference",
-      "https://learn.microsoft.com/en-us/azure/foundry/reference/rest/chat-create-chat-completion"
+      "https://learn.microsoft.com/en-us/azure/foundry/reference/rest/chat-create-chat-completion",
+      "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure",
+      "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching",
+      "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/predicted-outputs",
+      "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/json-mode",
+      "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/embeddings",
+      "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/fine-tuning-direct-preference-optimization",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/browser-automation",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/computer-use",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/structured-inputs",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/web-overview",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/sharepoint",
+      "https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/handoff",
+      "https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/magentic",
+      "https://learn.microsoft.com/en-us/agent-framework/agents/conversations/compaction",
+      "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators",
+      "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/custom-evaluators",
+      "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/prompt-optimizer",
+      "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/cluster-analysis",
+      "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/how-to-monitor-agents-dashboard"
     ]
   },
   "computer-vision": {
